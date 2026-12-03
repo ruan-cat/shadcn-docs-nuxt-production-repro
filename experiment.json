@@ -1,15 +1,5 @@
 {
-	"id": "R45",
-	"reason": "Nuxt 4 同代迁移候选：把 docs 链整组迁移到 Nuxt 4 世代（nuxt 4.6.3 + shadcn-docs-nuxt 1.2.2 + @ztl-uwu/nuxt-content 2.14.1 + root override nuxt-og-image 6.10.2 + vue-router 5.4.0 + vue 3.5.44 + tailwindcss 4.3.3 + @iconify-json/lucide 1.2.149），并整体删除 pnpm-workspace.yaml 的 4 条 h3@1.15.11 packageExtensions（R-3）。⚠️ 2026-10-30 实测修订：Nuxt 4.6.3 的服务端运行时仍是 nitropack 2.13.5 + h3 1.15.11（v1 世代），因此 h3 保持 1.15.11 不动，apps/docs/server 下 3 处也不做 h3 v2 API 迁移；本条不包含 h3 世代跃迁。注意 vue-router / vue / tailwindcss / lucide 不在 control.docsDependencies 管控键内，其版本变更对契约门不可见，靠实验自身取证。",
-	"expected": {
-		"docsDependencies": {
-			"nuxt": "4.6.3",
-			"shadcn-docs-nuxt": "1.2.2",
-			"@ztl-uwu/nuxt-content": "2.14.1"
-		},
-		"rootOverrides": {
-			"@ztl-uwu/nuxt-content": "2.14.1",
-			"nuxt-og-image": "6.10.2"
-		}
+	"allowedSafetyPatterns": {
+		"nuxtConfig": ["trace: false"]
 	}
 }
