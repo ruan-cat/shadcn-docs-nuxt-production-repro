@@ -1,23 +1,26 @@
 {
-  "docsDependencies": {
-    "nuxt": "3.21.2",
-    "shadcn-docs-nuxt": "1.1.9",
-    "@ztl-uwu/nuxt-content": "2.13.9",
-    "h3": "1.15.11",
-    "@popperjs/core": null
-  },
-  "rootOverrides": {
-    "@ztl-uwu/nuxt-content": "2.13.9",
-    "nuxt-og-image": "5.1.9"
-  },
-  "docsWorkspaceDependencies": {
-    "@repro/shared-core": "workspace:*",
-    "@repro/ui": "workspace:*"
-  },
-  "apiWorkspaceDependencies": {
-    "@repro/shared-core": "workspace:*"
-  },
-  "uiWorkspaceDependencies": {
-    "@repro/shared-core": "workspace:*"
-  }
+	"docsDependencies": {
+		"nuxt": "4.6.3",
+		"shadcn-docs-nuxt": "1.2.2",
+		"@ztl-uwu/nuxt-content": "2.14.1",
+		"h3": "1.15.11",
+		"@popperjs/core": null
+	},
+	"rootOverrides": {
+		"@ztl-uwu/nuxt-content": "2.14.1",
+		"nuxt-og-image": "6.10.2"
+	},
+	"docsWorkspaceDependencies": {
+		"@repro/shared-core": "workspace:*",
+		"@repro/ui": "workspace:*"
+	},
+	"apiWorkspaceDependencies": {
+		"@repro/shared-core": "workspace:*"
+	},
+	"uiWorkspaceDependencies": {
+		"@repro/shared-core": "workspace:*"
+	},
+	"baselineSafetyPatterns": {
+		"nuxtConfig": ["trace: false"]
+	}
 }

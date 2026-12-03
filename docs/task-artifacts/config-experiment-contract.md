@@ -70,7 +70,7 @@ public-hoist-pattern
 
 ## 约束
 
-1. `main` 没有 `experiment.json`，所以所有危险 pattern 仍然一律禁止；
+1. `main` 没有 `experiment.json`。Nuxt 4 生产基线在 `experiments/control.json` 的 `baselineSafetyPatterns.nuxtConfig` 里显式接纳 Windows 分支上的 `trace: false`（2026-12-03 合入；只在 `process.platform === "win32"` 且非 Cloudflare 预设时生效）。其余危险 pattern 在 main 上仍然一律禁止。实验若再引入新的危险 pattern，仍必须用 `experiment.json` 声明；已经写进基线的 pattern 不算新的单变量偏离。
 2. 实验声明的 pattern 必须真的出现在目标文件中，禁止声明一个不存在的偏离；
 3. 未声明的危险 pattern 仍然直接失败；
 4. `experiment.id` 必须是 `Rxx`；

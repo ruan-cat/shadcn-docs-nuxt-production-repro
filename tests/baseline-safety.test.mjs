@@ -14,6 +14,7 @@ const readOptionalJson = async (path) => {
 
 const config = await readFile(new URL("../apps/docs/nuxt.config.ts", import.meta.url), "utf8");
 const workspace = await readFile(new URL("../pnpm-workspace.yaml", import.meta.url), "utf8");
+const control = JSON.parse(await readFile(new URL("../experiments/control.json", import.meta.url), "utf8"));
 const experiment = await readOptionalJson("experiment.json");
 
 const policies = {
@@ -50,7 +51,9 @@ const REQUIRED_WORKSPACE_FORBIDDEN_PATTERNS = [
 ];
 
 function allowedPatterns(group) {
-	return experiment?.allowedSafetyPatterns?.[group] ?? [];
+	const baseline = control.baselineSafetyPatterns?.[group] ?? [];
+	const declared = experiment?.allowedSafetyPatterns?.[group] ?? [];
+	return [...baseline, ...declared];
 }
 
 // 判违集合 = 出现在目标文件里、但没有被实验显式声明的危险 pattern

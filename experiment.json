@@ -1,5 +1,0 @@
-{
-	"allowedSafetyPatterns": {
-		"nuxtConfig": ["trace: false"]
-	}
-}
