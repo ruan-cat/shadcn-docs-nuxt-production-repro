@@ -2,6 +2,9 @@ packages:
   - "apps/*"
   - "packages/*"
 
+allowBuilds:
+  simple-git-hooks: false
+
 packageExtensions:
   "@ztl-uwu/nuxt-content@2.13.9":
     dependencies:
