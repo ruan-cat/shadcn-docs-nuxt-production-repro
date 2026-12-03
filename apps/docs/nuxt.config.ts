@@ -1,4 +1,8 @@
+const cloudflareWorkerBuild =
+	process.env.NITRO_PRESET === "cloudflare-module" || process.env.NITRO_PRESET === "cloudflare_module";
+
 export default defineNuxtConfig({
+	buildDir: ".nuxt",
 	extends: ["shadcn-docs-nuxt"],
 
 	css: ["@repro/ui/styles.css"],
@@ -23,9 +27,35 @@ export default defineNuxtConfig({
 		serverBundle: {
 			collections: ["lucide"],
 		},
+		clientBundle: {
+			scan: true,
+			sizeLimitKb: 512,
+		},
+	},
+
+	vite: {
+		optimizeDeps: {
+			exclude: ["@tailwindcss/oxide", "@tailwindcss/oxide-win32-x64-msvc"],
+		},
+		ssr: {
+			optimizeDeps: {
+				exclude: ["@tailwindcss/oxide", "@tailwindcss/oxide-win32-x64-msvc"],
+			},
+		},
 	},
 
 	nitro: {
+		...(cloudflareWorkerBuild || process.platform !== "win32"
+			? {
+					externals: {
+						inline: ["element-plus", "@popperjs/core", "@sxzz/popperjs-es"],
+					},
+				}
+			: {
+					externals: {
+						trace: false,
+					},
+				}),
 		prerender: {
 			crawlLinks: true,
 			// F47 机制：content 模块把带时间戳的 API 变体（cache.<ts>.json / search-<ts>）

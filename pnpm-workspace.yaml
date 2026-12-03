@@ -5,16 +5,7 @@ packages:
 allowBuilds:
   simple-git-hooks: false
 
-packageExtensions:
-  "@ztl-uwu/nuxt-content@2.13.9":
-    dependencies:
-      h3: 1.15.11
-  "@nuxtjs/mdc@*":
-    dependencies:
-      h3: 1.15.11
-  "@nuxt/icon@*":
-    dependencies:
-      h3: 1.15.11
-  "nuxt-og-image@5.1.9":
-    dependencies:
-      h3: 1.15.11
+# R45：4 条 h3@1.15.11 packageExtensions 已整体删除（不是改版本）。
+# 依据：@ztl-uwu/nuxt-content@2.14.1 自身不声明 h3 依赖（h3 由 packageExtensions 注入），
+# 继续钉 h3@1.15.11 会在 Nuxt 4 链路上人为制造 h3 v1/v2 反向世代错配。
+# 删除后 Content 的 h3 由其自身依赖解析到 v2 世代，与 Nuxt 4 / Nitro 3 同代。
