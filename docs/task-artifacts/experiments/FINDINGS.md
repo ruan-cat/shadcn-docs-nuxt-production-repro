@@ -422,3 +422,33 @@
 - **影响**：①F50 证据链**全实测无推断环节**——上游 issue #36792 的「为什么 setItem 没落盘」答辩答案就绪（**增补评论待用户授权**）；②N3/N4 prerender storage 形态差异（fs 直连 vs 内存态）= 世代适配缺口的最终机理层。
 - **证据**：[R54.md](./R54.md)、[evidence/2026-10-31-r54-prerender-write-loss.md](../../../evidence/2026-10-31-r54-prerender-write-loss.md)；原始日志 `%TEMP%\r54-probe-control.log` / `r54-probe-nuxt4.log`。
 - **交叉引用**：`failure-catalog.md` **F50**（证据链增补）；[FINDINGS #35](./FINDINGS.md)（R52 断点——本条补最后一环）/ [#36](./FINDINGS.md)（同批 R53）；[R52.md](./R52.md) 次级环节 ✝️ 闭合。
+
+## 38. 当前基线上 nodeLinker: hoisted 能完成本地构建，依赖是 HardLink；这不是 Vercel NFT 闭包实验（R55）
+
+> R55 在 main 基线 `da8945e` 的工作树 `.worktrees/r55` 上仅追加 `pnpm-workspace.yaml` 的 `nodeLinker: hoisted`（分支 `experiment/r55-node-linker-hoisted-nft`，未 push、变量未提交 main）。
+
+- **与 R19 / F20 的对照**：R19 在 `4b5ff91` 上 clean 重测时 `pnpm install` 失败，报错找不到 `apps/docs/node_modules/nuxt/bin/nuxt.mjs`，并连带 `build:packages` / docs `prebuild` 全 exit 1——该结论仍作为 F20「不可构建」的历史实证保留。R55 在同一设置、但**当前 main** 上：`pnpm install` **exit 0**（51.7s），`pnpm --filter @repro/docs build` **exit 0** 且日志含 **Build complete**；`Test-Path apps/docs/node_modules/nuxt/bin/nuxt.mjs` 仍为 **False**，根侧 `node_modules/nuxt/bin/nuxt.mjs` 为 **True**；安装布局为 **HardLink**，`.pnpm` 下子目录数为 **0**（hoisted 扁平形态）。
+- **契约与合并纪律**：`tests/baseline-safety.test.mjs` 仍匹配 `nodeLinker: hoisted` → **预期判违**；实验分支**不得合并**入 control（见 [failure-catalog F20](./../failure-catalog.md) ✝️ 2026-12-03 订正节）。
+- **范围局限（刻意未做 Vercel）**：本实验只验证本地 install 布局与 node-server 构建链，**未部署 Vercel**、未跑 NFT/trace 闭包——因此**不能**把「本地 build 全绿」当作 PR #27 / F16 类「Vercel 生产缺包」的修复证据；若要做 hoisted 与 NFT 的因果链，须单独开部署额度实验。
+- **证据**：[R55.md](./R55.md)、[evidence/2026-12-03-r55-node-linker-hoisted.md](../../../evidence/2026-12-03-r55-node-linker-hoisted.md)。
+
+## 39. shamefully-hoist 仍是 Junction，且契约看不到 .npmrc（R56）
+
+> R56 在 main 基线 `da8945e` 的工作树 `.worktrees/r56` 上仅在仓库根追加 `.npmrc` 一行 `shamefully-hoist=true`（分支 `experiment/r56-shamefully-hoist`，未 push、变量未提交 main）。
+
+- **布局实测**：`pnpm install` exit 0（35.8s）；抽查 `vue` / `h3` / `nuxt` 在根 `node_modules` 下 **LinkType 仍为 Junction**，Target 指向 `.pnpm` 虚拟 store；`.pnpm` 目录数 **1208**（与 control 同级），**不是** R55 的 HardLink/零 `.pnpm` 形态——`shamefully-hoist` 提升可见性但**未把链接形态改成扁平硬链**。
+- **构建**：首次长等待未捕获 Build complete 信号后，**前台续跑** docs build **exit 0** 且 **Build complete**。**未部署 Vercel**。
+- **契约盲区**：`tests/baseline-safety.test.mjs` 只对 `pnpm-workspace.yaml` 做字面子串匹配，**不读取 `.npmrc`** → 根目录 `shamefully-hoist=true` **不会**被现有契约拒绝（exit 0 属预期）；若要把 `.npmrc` hoist 类开关纳入基线纪律，须单独改契约（本实验未做）。
+- **合并评价**：不改变 isolated linker 的形态结论，亦无 Vercel 缺包实证 → **不合并**（见 [BRANCH-MERGE-EVALUATION §2](./BRANCH-MERGE-EVALUATION.md) `r56-shamefully-hoist` 行）。
+- **证据**：[R56.md](./R56.md)、[evidence/2026-12-03-r56-shamefully-hoist.md](../../../evidence/2026-12-03-r56-shamefully-hoist.md)。
+
+## 40. `buildDir: ".nuxt"` 让 Nuxt 4.6.3 的内容库回到 5 条并在本地 query 返回 11927 字节（R57）
+
+> 唯一变量加在 `experiment/nuxt4-generation-migration` @ `7714f5d`。先补跑 `build:packages`，否则缺 `@repro/ui` 产物，那一次 exit 1 不计入本条。
+
+- **发现 1**：docs build exit 0，`Nuxt 4.6.3 (with Nitro 2.13.5)`。`.nuxt/content-cache` 是已解析 JSON。`node_modules/.cache/nuxt/.nuxt` 没有出现。
+- **发现 2**：产物 `nitro:bundled:cache:content` 为 5 条。R45 同代现场是 0 条。
+- **发现 3**：本地 `GET /api/_content/query` 为 200 / 11927 字节，含「指南」。
+- **发现 4**：本仓 Nuxt 3 的 `apps/docs/nuxt.config.ts` 没有 `noExternal`、`appManifest: false` 和那组 alias。生产同路径也是 11927 字节。Nuxt 3 不是靠那串 hack 才有内容。
+- **发现 5**：eams-component-lib 的 `packages/vue-element-cui-nuxt/nuxt.config.ts` 与 SmallAliceWeb 的 `packages/ai-vue-doc/nuxt.config.ts` 都用 `buildDir: ".nuxt"` 挡住 Nuxt 4.6 的 buildDir 迁移。两边文档站是 Nuxt 4.6.4。本仓这一行加在 4.6.3 现场，内容库恢复。它们的 inline / `trace: false` 不在本条变量里。
+- **证据**：[R57.md](./R57.md)、[evidence/2026-12-03-r57-builddir-dot-nuxt.md](../../../evidence/2026-12-03-r57-builddir-dot-nuxt.md)。

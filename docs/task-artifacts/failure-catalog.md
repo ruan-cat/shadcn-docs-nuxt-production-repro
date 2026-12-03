@@ -180,6 +180,10 @@ CI 必须实际启动 `.output/server/index.mjs` 并发送 HTTP 请求。
 
 **影响**：①PR #27 评估 hoisted 风险的严重级需重判——由「性能风险」升为「不可构建」；②首轮 R19 的 exit 124（timeout）是误诊，掩盖了真实失败模式；③F20 的实验方向**已终止**——hoisted 不再是待评估选项，结论是「**禁止作为 workaround 使用**」；④「12 分钟重装」这一流传说法被证伪（warm store 下 21s），**真正危险的是工具链断裂，不是重装时长**。
 
+### ✝️ 2026-12-03 R55 订正
+
+R19 在基线 `4b5ff91` 上的「不可构建」结论**保留**（install 失败、找不到 `apps/docs/node_modules/nuxt/bin/nuxt.mjs`）。R55 在**当前 main**（`da8945e`）上重测同一 `nodeLinker: hoisted` 设置：`pnpm install` 与 docs build 均为 **exit 0**，依赖布局为 **HardLink**（`.pnpm` 虚拟 store 子目录数为 0）；`apps/docs/node_modules/nuxt/bin/nuxt.mjs` 仍不存在，但根 `node_modules` 侧 nuxt 可执行路径可用。契约测试仍预期判违（禁止合入控制组）。**未部署 Vercel**，不能将本次结果当作 NFT 缺包场景的修复证据。详见 [R55.md](./experiments/R55.md) 与 [FINDINGS #38](./experiments/FINDINGS.md)。
+
 ## F21：targeted `publicHoistPattern` 只作为 fallback
 
 只 hoist `@popperjs/core` 等精确逻辑包，比较与 app-local direct dependency 的差异。
@@ -447,3 +451,4 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 - **表象**（R45 / R51 臂 2 / R52 B 轮三度复现）：build exit 0、Prerendered 11 routes（页面渲染成功——prerender 期 `sourceBase` 指向 `content/` 源目录不受错位影响）、产物 `nitro:bundled:cache:content:*` **零条**、`.nuxt/content-cache/parsed/*` 停留预热裸 markdown、缺 `content-index.json`。
 - **机理铁证**（R52 插桩）：双实例 `cacheContentBase` 对比——第 1 实例 `…/apps/docs/.nuxt/content-cache`（读到预热 4 条）vs 第 2 实例（主 bundle）`…/apps/docs/node_modules/.cache/nuxt/.nuxt/content-cache`（读空）；`node_modules/.cache/nuxt/` 整体不存在 ⇒ prerender 期 `setItem` 回写丢失并被 content `storage.js:163` 的 `.catch(() => {})` 吞（workerd 内确切去向待深挖）。**✝️ 2026-10-31：R54 已闭合**——去向 = prerender 专属内存态 storage（回写随构建消亡），workerd 前提有误（双世代均主进程 in-process），见 [R54.md](experiments/R54.md) / [FINDINGS #37](experiments/FINDINGS.md)。
 - 与 [F48](#f48unstorage-1176-的-key-校验与-content-v2-的-key-约定冲突)（Nuxt 3 世代 unstorage 校验，构建级 500）互补：**F50 = Nuxt 4 世代的数据级空集合**——Nuxt 4 迁移的两大世代适配缺口。相关档案：[R52.md](experiments/R52.md)（verified）/ [R45.md](experiments/R45.md)（阳性）；上游双靶点：nuxt（buildDir 改写语义）+ @nuxt/content（预热未对齐 nitro 实际 buildDir）。
+- ✝️ **2026-12-03 R57**：在 `7714f5d` 上只加 `buildDir: ".nuxt"` 后，bundled content 回到 5 条，本地 `/api/_content/query` 为 200 / 11927 字节。内容缓存写在 `.nuxt/content-cache`，没有再出现 `node_modules/.cache/nuxt/.nuxt`。见 [R57.md](experiments/R57.md) / [FINDINGS #40](experiments/FINDINGS.md)。

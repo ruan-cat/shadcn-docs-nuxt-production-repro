@@ -1,6 +1,6 @@
 # 交接待办：AI Agent 会话接力入口
 
-> **定位**：**短期临时交接/待办文档**——只放「最短入 + 当前快照 + 开放项」。**已完成事项不写在这里**（长期记忆 = `progress.md` / `experiments/QUEUE.md` / `experiments/FINDINGS.md` / `failure-catalog.md` / `evidence/` / `experiments/R{xx}.md`）。维护方式 = **整体重写为当前态**，禁止追加历史条目（纪律见 `.agents/skills/experiment-ledger-sop/SKILL.md` §4 第 9 项）。本版 = **2026-11-10 隔离区物理删除收口后的当前态**（承接 2026-11-08 交叉复核审计；`D:\code\ruan-cat\_repro-nm-quarantine` 已不存在）。
+> **定位**：**短期临时交接/待办文档**——只放「最短入 + 当前快照 + 开放项」。**已完成事项不写在这里**（长期记忆 = `progress.md` / `experiments/QUEUE.md` / `experiments/FINDINGS.md` / `failure-catalog.md` / `evidence/` / `experiments/R{xx}.md`）。维护方式 = **整体重写为当前态**，禁止追加历史条目（纪律见 `.agents/skills/experiment-ledger-sop/SKILL.md` §4 第 9 项）。本版 = **2026-12-03 R55/R56 落档后的当前态**（承接 2026-11-08 交叉复核审计；`D:\code\ruan-cat\_repro-nm-quarantine` 已不存在）。
 
 ## 0. 30 秒上手
 
@@ -14,8 +14,8 @@ memorix resume "<任务关键词>" --refresh never
 
 ## 1. 当前快照（2026-11-10）
 
-- main @ `fca8c00`（origin 同步；2026-11-06/07 三笔 config/skills 提交：`f819989` prettier 格式化 / `77a8ae7` 双子包 homepage 字段 / `fca8c00` record-bug-fix-memory 挪到扁平技能目录；挪位后 `.agents/skills/` 下 experiment-ledger-sop 与 record-bug-fix-memory（含 4 案例文件）均在位，AGENTS.md 引用不悬空）
-- 台账态：契约 26/26；QUEUE 表 3 仅 R11；FINDINGS 至 **#37**；failure-catalog **F01-F50 连续（含 F49 本体）**；status-matrix F01-F50；BRANCH-MERGE §2 含 r52/r53/r54 三行；evidence 索引 21 行齐
+- main @ `da8945e`（与 origin/main 同步）。R55 / R56 已做 Vercel 预览部署，未提升生产。R57 在 Nuxt 4 分支上验证 `buildDir: ".nuxt"`，未合入 main。
+- 台账态：QUEUE 表 3 仅 R11；FINDINGS 至 **#40**；failure-catalog **F01-F50**。对照 eams-component-lib / SmallAliceWeb 修内容为空尚未开始。
 - **隔离区**：`D:\code\ruan-cat\_repro-nm-quarantine` **已物理删除**（2026-11-10 用户授权；删除前顶层 **58** 个 stale 目录；首用 `Remove-Item` 因 5 处 `parser.win32-x64-msvc.node` DLL 硬链接占用仅删 **53/58**，余下用 `pnpm dlx rimraf@6` 清尾；`Test-Path` 终态 **False**）
 - memorix 坐标：最新 obs 仍为 **#6160**（落档后应有本轮新增）；台账 `bc1b3527-3223-4f6e-bd46-b493fa6191c1`（**open** 未关，requirements 含过时「main 6cfae72 待推送」表述）；交接序列 obs:6159 ← 6158 ← 6155 ← 6141
 - 工作区：仅用户自有 `docs/prompts/01.prompts.md` 修改（勿提交）
