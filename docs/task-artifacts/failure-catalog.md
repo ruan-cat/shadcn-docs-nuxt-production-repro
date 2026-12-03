@@ -2,6 +2,8 @@
 
 本文件列出仓库计划复现、观察或形成防回归门禁的故障。每一项都必须在后续 PR 中标注“已复现 / 未复现 / 仅历史证据 / 已排除”。
 
+本文件属于已归档的 Nuxt 3 实验纲领，见 [归档说明](./archive/nuxt3-program/README.md)。现行控制组的精确版本只认 `experiments/control.json`。下面各条里的版本号是该故障立项时的控制臂，不是当前契约。未完成的复现项不再排期。
+
 ## F01：`shadcn-docs-nuxt` Layer 传递依赖面过大
 
 **现象**：应用表面只写 `extends: ["shadcn-docs-nuxt"]`，实际继承 Content、MDC、i18n、OG Image、Icon、Tailwind、Mermaid、Nitro 服务端能力等大量运行时和构建期依赖。
@@ -10,17 +12,17 @@
 
 ## F02：theme minor 漂移跨 Nuxt 世代
 
-**控制**：`shadcn-docs-nuxt@1.1.9`。
+**控制**：立项时为 `shadcn-docs-nuxt@1.1.9`。现行精确版本以 `experiments/control.json` 为准。
 
-**实验**：把精确版本改成 `^1.1.9`，fresh install，记录实际解析版本及其开发/传递 Nuxt 世代。
+**实验**：当时把精确版本改成 `^1.1.9`，fresh install，记录实际解析版本及其开发/传递 Nuxt 世代。该实验已结束，结论在 R04。
 
 **风险**：1.1.x 使用 Nuxt 3 预期，而 1.2.x 已进入 Nuxt 4 预期；应用只看到同一 major 的主题版本变化。
 
 ## F03：Nuxt Content minor 漂移跨 Nuxt 世代
 
-**控制**：`@ztl-uwu/nuxt-content@2.13.9`。
+**控制**：立项时为 `@ztl-uwu/nuxt-content@2.13.9`。现行精确版本以 `experiments/control.json` 为准，本条不再表示契约必须停在 `2.13.9`。
 
-**实验**：改成 `^2.13.9`，fresh lockfile。
+**实验**：当时把精确版本改成 `^2.13.9`，fresh lockfile。该实验已结束，结论在 R03。
 
 **预期重点**：观察是否解析到 `2.14.x`，并记录其 Nuxt 4 开发依赖背景。
 
@@ -28,7 +30,7 @@
 
 **现象模型**：Content 运行时代码直接 `import` H3 API，但 package manifest 未完整约束 H3 dependency / peer。
 
-**实验**：从 docs manifest 删除显式 `h3@1.15.11`，保持其他变量不变，记录 Content runtime 实际解析到的 H3。
+**实验**：从 docs manifest 删除显式 h3 精确版本（立项时是 `1.15.11`），保持其他变量不变，记录 Content runtime 实际解析到的 H3。现行 h3 版本以 `experiments/control.json` 为准。
 
 **风险**：pnpm 严格依赖会让幽灵 import 的解析结果依赖 workspace topology，而不是 Content 自己的契约。
 

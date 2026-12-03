@@ -2,6 +2,8 @@
 
 最后更新：2026-10-31（2026-10-30 全表同步说明与 2026-08-28 初版原文保留，见文末「初版快照说明」）。
 
+> **2026-12-03**：本表随 Nuxt 3 纲领归档，见 [归档说明](./archive/nuxt3-program/README.md)。表内版本号是该行实验当时的控制臂。现行契约以 `experiments/control.json` 为准。未完成行不再排期。
+
 > **2026-10-31 行态追记**：F09 / F26 / F38 / F39 / F40 / F42 / F43 七行此前停留在「待实验」态，而对应实验（R41 / R22 / R35-R38 / R42-R44）早已完成落档——属「索引滞后于台账」同款缺口，本轮按 [experiments/QUEUE.md](./experiments/QUEUE.md) 表 1 逐行订正。
 
 > **2026-10-30 全表同步说明**：初版（2026-08-28）的状态列大量停留在「待单变量实验」，而彼时之后 **R02–R21、R27–R31-family 共 20 个实验已按 SOP 执行并落档 verified**。本次据 [experiments/QUEUE.md](./experiments/QUEUE.md) 表 1 与 [experiments/FINDINGS.md](./experiments/FINDINGS.md) 逐行订正，**仍待实验的行原样保留**。权威执行状态以 QUEUE 为准，本表只映射「故障条目 ↔ 实验」的对应关系。
