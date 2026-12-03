@@ -1,4 +1,5 @@
-const cloudflareWorkerBuild = process.env.NITRO_PRESET === "cloudflare-module";
+const cloudflareWorkerBuild =
+	process.env.NITRO_PRESET === "cloudflare-module" || process.env.NITRO_PRESET === "cloudflare_module";
 
 export default defineNuxtConfig({
 	buildDir: ".nuxt",
