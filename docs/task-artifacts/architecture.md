@@ -6,11 +6,10 @@
 repository root
 │
 ├─ apps/docs
-│  ├─ Nuxt 3
-│  ├─ Nitro 2
-│  ├─ H3 v1
-│  ├─ shadcn-docs-nuxt 1.1.9
-│  ├─ @ztl-uwu/nuxt-content 2.13.9
+│  ├─ Nuxt（世代与精确版本见 experiments/control.json）
+│  ├─ 文档站服务端运行时：Nitro 2 / H3 v1
+│  ├─ shadcn-docs-nuxt
+│  ├─ @ztl-uwu/nuxt-content
 │  └─ consume packages/ui + packages/shared-core
 │
 ├─ apps/api
@@ -97,20 +96,9 @@ repository root
 
 ## 4. 稳定基线策略
 
-控制组采用精确版本思路：
+控制组采用精确版本，但版本号只维护在 `experiments/control.json`，并与 `apps/docs/package.json`、根 `package.json` 的 `pnpm.overrides` 对齐。本文件不复制那份清单。
 
-```json
-{
-  "nuxt": "3.21.2",
-  "shadcn-docs-nuxt": "1.1.9",
-  "@ztl-uwu/nuxt-content": "2.13.9",
-  "h3": "1.15.11"
-}
-```
-
-并在根级 `pnpm.overrides` 中固定 Nuxt 3 已验证的 `nuxt-og-image` 版本。
-
-这些版本不是宣称“生态唯一正确组合”，只是作为复现实验的 control。后续每个版本漂移实验必须相对于这个 control 做比较。
+这些版本不是宣称“生态唯一正确组合”，只是作为复现实验的 control。版本漂移实验相对于当时的 control 比较。control 换代之后，实验档案里的旧版本号是当时现场，不再表示现行契约。
 
 ## 5. 依赖关系限制
 

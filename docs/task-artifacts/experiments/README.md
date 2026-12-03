@@ -1,6 +1,6 @@
 # 实验执行管理体系（总入口）
 
-本目录是"实验执行层"：负责逐实验的执行记录、复现自检与发现沉淀。设计态权威仍在 [pr-roadmap.md](../pr-roadmap.md)、[failure-catalog.md](../failure-catalog.md) 与 [status-matrix.md](../status-matrix.md)——上层文档不动，本层只做执行与回写。
+本目录是实验执行层：负责已完成实验的记录、复现自检与发现沉淀。Nuxt 3 纲领已归档，未完成项不再从 [pr-roadmap.md](../pr-roadmap.md) 接任务。归档入口：[archive/nuxt3-program/README.md](../archive/nuxt3-program/README.md)。新实验从 `experiments/control.json` 的 Nuxt 4 快照设计。
 
 ## 文件导航
 
@@ -21,7 +21,7 @@
 
 ## 与既有文档的关系
 
-- **设计层（只读）**：[pr-roadmap.md](../pr-roadmap.md) 定义 R01-R45 的单变量与判读标准；[failure-catalog.md](../failure-catalog.md) 定义 F01-F47 故障本体；[status-matrix.md](../status-matrix.md) 记录每个 F 的当前状态。本层不修改这三份文档的结论，只在档案中引用其编号。
+- **设计层（已归档）**：[pr-roadmap.md](../pr-roadmap.md)、[failure-catalog.md](../failure-catalog.md)、[status-matrix.md](../status-matrix.md) 保留 Nuxt 3 纲领的原设计。新任务不从这三份文件接。归档入口见上文。
 - **审计层（事实来源）**：[总检报告](../../reports/2026-10-17-branch-pr-fault-reproduction-audit.md)（2026-10-17）是本轮复现的 SOP 原始出处与队列排序依据（其 §3.3 / §4 / §5），本层文档从其扩展而成。
 - **执行层（本目录，可写）**：R{xx}.md 档案承接实验证据；QUEUE.md 回写执行进度；FINDINGS.md 沉淀跨实验方法论发现（如隐藏提升层伪信号、bulk-delete 守卫约束）。
 - **原则层**：实验执行仍受 [任务工件总入口](../README.md) 的四项重要原则约束（绿色 main 为 control、单变量、不归咎单一上游、build green 不是验收）。

@@ -14,18 +14,19 @@
 
 ## 开始工作前必须阅读
 
-1. `docs/task-artifacts/README.md`
-2. `docs/task-artifacts/failure-catalog.md`
-3. `docs/task-artifacts/experiment-matrix.md`
-4. `docs/task-artifacts/pr-roadmap.md`
-5. `docs/task-artifacts/acceptance-gates.md`
-6. `docs/task-artifacts/evidence-policy.md`
+1. `docs/task-artifacts/HANDOFF.md`
+2. `docs/task-artifacts/archive/nuxt3-program/README.md`
+3. `docs/task-artifacts/acceptance-gates.md`
+4. `docs/task-artifacts/evidence-policy.md`
+
+`failure-catalog.md`、`experiment-matrix.md`、`pr-roadmap.md` 是 Nuxt 3 纲领的历史设计。不要从里面挑「待实验」行当当前任务。
 
 ## 基线纪律
 
-- `main` 应保持 control 状态。
-- 不得在基线随意加入 `trace:false`、blanket `noExternal`、blanket `inline`、`routes.clear()`、hoisted linker 等 workaround。
-- 核心依赖升级必须作为独立实验，Nuxt 3 -> Nuxt 4 必须按整体兼容矩阵迁移。
+- `main` 应保持 control 状态。当前控制组是 Nuxt 4 生产基线，精确版本只认 `experiments/control.json`。
+- Nuxt 3 单变量队列已归档。未完成项不再启动。新实验从当前 Nuxt 4 快照出发。
+- 不得在基线随意加入 `trace:false`、blanket `noExternal`、blanket `inline`、`routes.clear()`、hoisted linker 等 workaround。`trace: false` 仅限文档站里已经写明的 Windows 且非 Cloudflare 分支，并记在 `experiments/control.json` 的 `baselineSafetyPatterns`。
+- 核心依赖变动必须作为独立实验。不要再把「Nuxt 3 到 Nuxt 4 的整组迁移」当作未完成前置。
 - 不允许手改 `node_modules` 作为修复。
 - 不允许只用 Turbo cache hit 作为 fresh build 证据。
 

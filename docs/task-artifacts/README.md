@@ -8,7 +8,7 @@
 
 建立一个生产级 pnpm monorepo，至少同时包含：
 
-- 一个基于 Nuxt 3 + `shadcn-docs-nuxt` + Nuxt Content 的文档应用；
+- 一个基于 Nuxt + `shadcn-docs-nuxt` + Nuxt Content 的文档应用（世代与精确版本以 `experiments/control.json` 为准）；
 - 一个完全独立的 Nitro 3 API 应用；
 - 一个共享的纯 TypeScript workspace 包；
 - 一个 Vue + Element Plus workspace UI 包；
@@ -31,7 +31,8 @@
 
 ## 任务工件
 
-- [AI 会话交接入口（HANDOFF）](./HANDOFF.md) ← **新会话起点**：memorix 命令 + 推进状态 + 遗留清单
+- [Nuxt 3 实验纲领归档](./archive/nuxt3-program/README.md) ← 旧路线已关闭，不要从中接未完成项
+- [AI 会话交接入口（HANDOFF）](./HANDOFF.md) ← **新会话起点**：memorix 命令 + 当前待办
 - [架构与边界](./architecture.md)
 - [完整故障目录](./failure-catalog.md)
 - [F01-F50 当前状态矩阵](./status-matrix.md)

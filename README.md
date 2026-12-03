@@ -23,14 +23,16 @@
 
 ## 当前架构
 
+文档站是 Nuxt 4 生产基线。精确版本只认 [`experiments/control.json`](./experiments/control.json)，本文件不抄一份会过期的版本号。Nuxt 3 锁版本实验纲领已归档，见 [`docs/task-artifacts/archive/nuxt3-program/README.md`](./docs/task-artifacts/archive/nuxt3-program/README.md)。
+
 ```text
 repository root
 │
 ├─ apps/docs
-│  ├─ Nuxt 3.21.2
-│  ├─ shadcn-docs-nuxt 1.1.9
-│  ├─ @ztl-uwu/nuxt-content 2.13.9
-│  ├─ H3 1.15.11（控制组显式声明）
+│  ├─ Nuxt 4（版本见 experiments/control.json）
+│  ├─ shadcn-docs-nuxt
+│  ├─ @ztl-uwu/nuxt-content
+│  ├─ H3 v1（文档站服务端仍是这一代；补丁号见控制组文件）
 │  ├─ SSR 渲染 workspace UI
 │  └─ Content cache/search
 │
@@ -56,8 +58,8 @@ repository root
 │  ├─ Content HTTP
 │  └─ standalone artifact HTTP smoke
 │
-├─ apps/docs/wrangler.jsonc + .github/workflows/deploy-cloudflare.yaml
-│  └─ Cloudflare Workers（NITRO_PRESET=cloudflare_module）git 触发部署
+├─ apps/docs/wrangler.jsonc
+│  └─ Cloudflare Workers Builds（跟 main；不是 GitHub Actions）
 │
 └─ docs/task-artifacts
    └─ 完整故障目录、实验矩阵、PR 路线、门禁、证据规范
@@ -87,25 +89,11 @@ repository root
 
 Install 均为 `pnpm install --frozen-lockfile`（仓库根执行），Build 均为 `turbo run build --filter=@repro/<pkg>...`（Turbo DAG 表达 workspace 依赖闭包），Output 均为 `.vercel/output`，Node 22.x。E2E：`Cloning github` 日志 + SHA 精确匹配 + 冒烟——api `/v1/health` 返回健康 JSON；docs 页面/SCSS/UI 全部存活，**Content API 200 + 404 shell 假阳性（F47 双平台复现，见下）**。完整证据：[`evidence/2026-09-30-vercel-deploy-e2e.md`](./evidence/2026-09-30-vercel-deploy-e2e.md)。部署 URL 受团队 SSO 保护；公网访问需接入自定义域名（用户决策）。
 
-## 控制组核心版本
+## 控制组
 
-```json
-{
-	"nuxt": "3.21.2",
-	"shadcn-docs-nuxt": "1.1.9",
-	"@ztl-uwu/nuxt-content": "2.13.9",
-	"h3": "1.15.11"
-}
-```
+现行精确版本只认 [`experiments/control.json`](./experiments/control.json)，并与 `apps/docs/package.json`、根 `package.json` 的 `pnpm.overrides` 对齐。它是 Nuxt 4 生产基线的当前快照，用来防止清单悄悄漂移。它不是「必须锁回 Nuxt 3」的设计。新的版本变动从这份快照起新开实验。
 
-根 workspace 还将：
-
-- `@ztl-uwu/nuxt-content` 固定在 `2.13.9`；
-- `nuxt-og-image` 固定在 Nuxt 3 已验证线 `5.1.9`。
-
-这些版本只是实验 control，不代表生态唯一正确组合。
-
-## 首个冻结控制组已经成立
+## 初始化冻结控制组（已退役）
 
 正式 control 使用 committed `pnpm-lock.yaml`，普通 CI 全部执行：
 
@@ -138,11 +126,11 @@ Linux docs build 基线：
 18.6 MB Nitro output
 ```
 
-完整证据见 [`evidence/2026-08-28-init-control-baseline.md`](./evidence/2026-08-28-init-control-baseline.md)。
+上面的 SHA256、run `33171057923` 和模块计数只属于 2026-08-28 的 Nuxt 3 初始化快照，不再是现行契约。完整证据见 [`evidence/2026-08-28-init-control-baseline.md`](./evidence/2026-08-28-init-control-baseline.md)。
 
 ## 故障目录
 
-当前任务工件已经登记 **F01-F46**，覆盖：
+故障目录登记了 F01 起的历史故障。Nuxt 3 时期的待办实验已归档，不再从下面的清单挑未做项。目录覆盖：
 
 1. Layer 传递依赖复杂度；
 2. theme / Content minor 漂移；
@@ -175,6 +163,7 @@ Linux docs build 基线：
 
 ## 任务工件
 
+- [Nuxt 3 实验纲领归档](./docs/task-artifacts/archive/nuxt3-program/README.md) ← 旧路线不再执行
 - [任务总入口](./docs/task-artifacts/README.md)
 - [AI 会话交接入口（HANDOFF）](./docs/task-artifacts/HANDOFF.md) ← 新会话起点：memorix 取回命令 + 推进状态 + 遗留清单
 - [架构与边界](./docs/task-artifacts/architecture.md)

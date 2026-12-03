@@ -1,6 +1,6 @@
 # 初始化与实验进度
 
-最后更新：2026-11-10
+最后更新：2026-12-03
 
 ## 初始化 PR
 
@@ -44,15 +44,16 @@
 
 ## 已建立的控制事实
 
-- Docs：Nuxt 3.21.2 / Nitro 2.13.4 / shadcn-docs-nuxt 1.1.9 / Content 2.13.9 / H3 1.15.11。
-- API：独立 Nitro 3 beta，运行时事件 API 从 `nitro/h3` 使用。
-- frozen lockfile SHA256：`1373193329c18cd55e6c6d81da08683ec39ce6c34bd8da1db96730b55be752a8`。
-- Content 物理包 context -> H3 v1；Nitro 3 package context -> H3 v2。
-- dependency tree 已观察到 `@nuxt/kit` 3.x 与 4.5.2 并存，但 control runtime 全绿。
-- Linux fresh docs production：5005 client modules / 3581 SSR modules / 18.6 MB Nitro output。
-- Docs `/`、Content cache、Content search、Nitro API `/v1/health` 均通过 standalone HTTP 200。
+现行精确版本只认 `experiments/control.json`。本段不抄一份会过期的版本清单。
+
+- ✝️ 2026-12-03：初始化快照「Docs：Nuxt 3.21.2 / Nitro 2.13.4 / shadcn-docs-nuxt 1.1.9 / Content 2.13.9 / H3 1.15.11」以及当时的 `nuxt-og-image@5.1.9` override **不再是契约**。文档站已换成合入 `main` 的 Nuxt 4 生产基线。文档站 H3 仍是 v1，补丁号以控制组文件为准。API 仍是独立 Nitro 3，运行时事件 API 从 `nitro/h3` 使用，世代与文档站分开。
+- 初始化 frozen lockfile SHA256 `1373193329c18cd55e6c6d81da08683ec39ce6c34bd8da1db96730b55be752a8` 只属于上面那份已退役快照。
+- 初始化测量：Content 物理包 context 指向 H3 v1，Nitro 3 package context 指向 H3 v2；dependency tree 曾观察到 `@nuxt/kit` 多代并存；Linux fresh docs production 当时为 5005 client modules / 3581 SSR modules / 18.6 MB Nitro output。这些数字不是现行产物规格。
+- 初始化时 Docs `/`、Content cache、Content search、Nitro API `/v1/health` 均通过 standalone HTTP 200。现行验收以最新 CI 与生产冒烟为准。
 
 ## 后续实验
+
+这份勾选清单是 2026-08 的立项草稿，不是现行待办。执行状态以 `experiments/QUEUE.md` 为准。未完成的 Nuxt 3 项已于 2026-12-03 归档，见 [归档说明](./archive/nuxt3-program/README.md)。
 
 ### 依赖世代
 

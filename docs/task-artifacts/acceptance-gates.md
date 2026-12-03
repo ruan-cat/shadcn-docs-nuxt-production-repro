@@ -23,7 +23,7 @@ Windows workaround 绿色 != Vercel 可部署
 - workspace dependency 明确；
 - 不依赖未提交生成文件；
 - 不包含密钥；
-- control 版本符合任务工件声明。
+- control 版本与 `experiments/control.json` 一致。散文工件里的旧版本号不是第二份契约。
 
 ## G1：fresh install 门
 
