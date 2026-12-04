@@ -455,3 +455,13 @@
 - **发现 5**：eams-component-lib 的 `packages/vue-element-cui-nuxt/nuxt.config.ts` 与 SmallAliceWeb 的 `packages/ai-vue-doc/nuxt.config.ts` 都用 `buildDir: ".nuxt"` 挡住 Nuxt 4.6 的 buildDir 迁移。两边文档站是 Nuxt 4.6.4。本仓这一行加在 4.6.3 现场，内容库恢复。它们的 inline / `trace: false` 不在本条变量里。
 - **证据**：[R57.md](./R57.md)、[evidence/2026-12-03-r57-builddir-dot-nuxt.md](../../../evidence/2026-12-03-r57-builddir-dot-nuxt.md)。
 - ✝️ **2026-12-05**：`.worktrees/r57` 已删除。删除前检出的是已进入 main 的 `experiment/r58-nuxt4-production-align` @ `492e652`。`buildDir: ".nuxt"` 在 main 上。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
+
+## 41. Nuxt 4 文档站生产对齐已在 main（R58）
+
+> 合并提交 `bc0c017`，第二父提交 `492e652`（分支 `experiment/r58-nuxt4-production-align`）。本条是合入记录，不是 2026-12-05 新跑的单变量实验。
+
+- **仓库现状**：`apps/docs/package.json` 为 nuxt `4.6.3`、shadcn-docs-nuxt `1.2.2`、`@ztl-uwu/nuxt-content` `2.14.1`、h3 `1.15.11`、vue `3.5.44`、tailwindcss `4.3.3`。与 `experiments/control.json` 的 `docsDependencies` 一致。
+- **配置**：`apps/docs/nuxt.config.ts` 固定 `buildDir: ".nuxt"`。Cloudflare 预设名同时认 `cloudflare-module` 与 `cloudflare_module`。Windows 且非该 Cloudflare 分支时 `nitro.externals.trace` 为 `false`；其余环境 inline `element-plus`、`@popperjs/core`、`@sxzz/popperjs-es`。
+- **合入说明**：`bc0c017` 写明 Vercel 与 Cloudflare 预览的页面和内容接口都已通过。本条没有在 2026-12-05 重跑这些请求。
+- **版本文件**：`experiment.json` 在 `bc0c017` 上还在，HEAD 上已经没有。现行版本只认 `experiments/control.json`。`a09c6ee` 把控制组契约改到这个 Nuxt 4 快照。
+- **证据**：[R58.md](./R58.md)、[evidence/2026-12-05-r58-nuxt4-production-align.md](../../../evidence/2026-12-05-r58-nuxt4-production-align.md)。

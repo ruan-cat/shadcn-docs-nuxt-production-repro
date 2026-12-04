@@ -87,10 +87,13 @@
 | `r55-node-linker-hoisted-nft`    | R55         | 当前 main 追加 nodeLinker: hoisted                                                           | ✅ verified（本地构建通过；契约判违）                                               | F20        | pnpm-workspace.yaml                                             | 不合并：契约禁止该键；未做 Vercel NFT 验证（FINDINGS #38）                                                                                                                                         | 🔴   |
 | `r56-shamefully-hoist`           | R56         | 根 .npmrc shamefully-hoist=true                                                              | ✅ verified（仍是 Junction；本地构建通过）                                          | —          | .npmrc                                                          | 不合并：不改变 isolated 链接形态，也没有 Vercel 缺包证据（FINDINGS #39）                                                                                                                           | 🔴   |
 | `r57-builddir-dot-nuxt`          | R57         | Nuxt 4.6.3 上只加 buildDir: ".nuxt"                                                          | ✅ verified（内容库 5 条，query 11927 字节）                                        | F50        | apps/docs/nuxt.config.ts                                        | 不合并：变量在 Nuxt 4 实验分支上，main 仍是 Nuxt 3（FINDINGS #40）                                                                                                                                 | 🔴   |
+| `r58-nuxt4-production-align`     | R58         | Nuxt 4 文档站生产对齐                                                                        | ✅ 已合入 main `bc0c017`                                                            | F50        | `nuxt.config.ts`、`tailwind.css`、lockfile                      | 已合并。分支保留。工作树已于 2026-12-05 删除（FINDINGS #41）                                                                                                                                       | 🟢   |
 
 > ✝️ **2026-10-31 补登记追记**：上句「无分支的实验」为历史快照，已过时——R22 / R32 / R34–R45 均已完成且各自有分支（`r22-linux-trace-false` / `r32-debug-esm-cjs` / `nuxt4-generation-migration` 等，见 [QUEUE.md](./QUEUE.md) 表 1）。§2 总表现已**全量登记**：`r46`（上一会话漏）+ `r48` / `r49` / `r50`（本批）+ `r22` / `r32` / `r45`（回查补齐）共七行均为 2026-10-31 补登记。
 >
 > ✝️ **2026-11-08 补登记追记**：§2 总表补 `r52-content-cache-axis` / `r53-f41-symlink-audit` / `r54-prerender-write-probe` 三行（R52/R53/R54 分支此前**零登记**），并为 r49 / r50 两行补 ✝️ **G12 Linux closure 已达成** 注记（与 r48 行口径对齐，run 号见 progress 2026-10-31 第四轮⑤）。⚠️ r52 / r53 / r54 三分支仍无 origin 远端备份（单点证据风险），push 需用户授权。
+>
+> ✝️ **2026-12-05**：补登记 `r58-nuxt4-production-align`。`bc0c017` 已把该分支合入 main。r57 行里「main 仍是 Nuxt 3」是合入前的评价。
 
 ---
 

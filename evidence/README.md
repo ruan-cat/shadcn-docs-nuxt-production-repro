@@ -44,6 +44,7 @@ YYYY-MM-DD-rXX-实验名称.md
 | `2026-12-03-r56-shamefully-hoist.md`                            | R56：shamefully-hoist 仍为 Junction（本地构建通过，契约不扫 .npmrc）                                      | ✅ 现行                                        |
 | `2026-12-03-r57-builddir-dot-nuxt.md`                           | R57：Nuxt 4 只加 buildDir .nuxt，内容库恢复 5 条                                                          | ✅ 现行                                        |
 | `2026-12-05-worktree-retirement.md`                             | 五棵历史 worktree 退场：删除前状态、隔离目录、删除后核验                                                  | ✅ 现行                                        |
+| `2026-12-05-r58-nuxt4-production-align.md`                      | R58：Nuxt 4 生产对齐合入 `bc0c017` 的提交说明与 main 上的版本                                             | ✅ 现行                                        |
 
 > **2026-10-30 索引补登记追记**：上表建立时只登记了 9 份，仓内实际已有 16 份 —— **R22 / R32 / R34 / R35-R36 / R42-R44 / R45 / R46 七份漏登记**（文件本身都在，缺的是索引行）。本次按「索引即目录」的约定补齐，避免「证据存在但检索不到」。
 >
