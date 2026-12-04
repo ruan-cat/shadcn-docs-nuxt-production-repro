@@ -19,7 +19,7 @@ memorix resume "<任务关键词>" --refresh never
 - 实验结论仍看各 `Rxx.md` 与 `evidence/`。分支未删。
 - Nuxt 3 锁版本实验纲领已归档：`docs/task-artifacts/archive/nuxt3-program/README.md`。QUEUE 表 5 收了不再继续的 R11。表 1 的已完成档案保留，不改写。
 - 基线 CI 在 `a09c6ee` 已转绿。那次提交把控制组契约从 Nuxt 3 快照改到现行 Nuxt 4 快照。
-- 生产文档站已在 Vercel 与 Cloudflare 提供服务。Cloudflare 生产脚本 `shadcn-docs-nuxt-production-repro-docs` 与 `shadcn-docs-nuxt-production-repro-api` 仍在。预览脚本 `shadcn-docs-nuxt-production-repro-docs-r58` 已于 2026-12-05 删除。再 push `main` 会再触发两边的生产部署。
+- 生产文档站已在 Vercel 与 Cloudflare 提供服务。Cloudflare 生产脚本 `shadcn-docs-nuxt-production-repro-docs` 与 `shadcn-docs-nuxt-production-repro-api` 仍在。预览脚本 `shadcn-docs-nuxt-production-repro-docs-r58` 已于 2026-12-05 删除。用户已授权 push `main`，这次会再触发两边的生产部署。
 - `init-shadcn-docs-nuxt` 技能源与已安装副本都是 `1.9.5`。容器居中写在 CSS `@utility container`。已安装路径：`C:\Users\pc\.agents\skills\init-shadcn-docs-nuxt`。
 - 不写 `memorix.toml`。本会话没有约定的检索配置。
 - issue #36792 的 R54 增补已发出：https://github.com/nuxt/nuxt/issues/36792#issuecomment-7421951062 。`buildDir: ".nuxt"` 仍只说明本仓恢复，不等于上游已修。
@@ -28,9 +28,9 @@ memorix resume "<任务关键词>" --refresh never
 
 ## 2. 开放项
 
-| #   | 待办                  | 备注                                                                |
-| --- | --------------------- | ------------------------------------------------------------------- |
-| 1   | 本仓本地提交尚未 push | push `main` 会触发 Vercel 与 Cloudflare 生产部署。等用户说再 push。 |
+| #   | 待办 | 备注                                                                    |
+| --- | ---- | ----------------------------------------------------------------------- |
+| 1   | 无   | 2026-12-05 用户授权把 `main` push 到 `origin`。这次会触发两边生产部署。 |
 
 已明确不做：R11，以及路线图里其余未完成的 Nuxt 3 单变量。不要把它们重新放回表 3。不新增 `memorix.toml`。不删实验分支。
 
