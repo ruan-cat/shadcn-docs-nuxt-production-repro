@@ -455,3 +455,4 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 - 与 [F48](#f48unstorage-1176-的-key-校验与-content-v2-的-key-约定冲突)（Nuxt 3 世代 unstorage 校验，构建级 500）互补：**F50 = Nuxt 4 世代的数据级空集合**——Nuxt 4 迁移的两大世代适配缺口。相关档案：[R52.md](experiments/R52.md)（verified）/ [R45.md](experiments/R45.md)（阳性）；上游双靶点：nuxt（buildDir 改写语义）+ @nuxt/content（预热未对齐 nitro 实际 buildDir）。
 - ✝️ **2026-12-03 R57**：在 `7714f5d` 上只加 `buildDir: ".nuxt"` 后，bundled content 回到 5 条，本地 `/api/_content/query` 为 200 / 11927 字节。内容缓存写在 `.nuxt/content-cache`，没有再出现 `node_modules/.cache/nuxt/.nuxt`。见 [R57.md](experiments/R57.md) / [FINDINGS #40](experiments/FINDINGS.md)。
 - ✝️ **2026-12-05 R58**：该行已在 main 的 `apps/docs/nuxt.config.ts`，合入提交 `bc0c017`。见 [R58.md](experiments/R58.md) / [FINDINGS #41](experiments/FINDINGS.md)。上游是否已修，本条不声称。
+- ✝️ **2026-12-05**：R54 结论已作为 #36792 增补发出：[issuecomment-7421951062](https://github.com/nuxt/nuxt/issues/36792#issuecomment-7421951062)。

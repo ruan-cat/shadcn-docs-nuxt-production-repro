@@ -5,6 +5,7 @@
 - [x] **工作树退场（2026-12-05）**：`.worktrees/r22`、`r32`、`r55`、`r56`、`r57` 已 `git worktree remove --force`。Nuxt 4 已在 main，这些是过渡现场。文字档案保留，分支未删。隔离区 `wt-*-20261205-025352` 共 43 个目录已按用户确认物理删除。见 [evidence/2026-12-05-worktree-retirement.md](../../evidence/2026-12-05-worktree-retirement.md)。
 - [x] **R58 合入记录（2026-12-05）**：`bc0c017` 把 `experiment/r58-nuxt4-production-align` 合入 main。档案 [R58.md](experiments/R58.md)，[FINDINGS #41](experiments/FINDINGS.md)。本条不新跑构建。
 - [x] **隔离区 r58 构建目录（2026-12-05）**：`r58-.nuxt-20261203-201711`、`r58-.output-20261203-201711`、`r58-center-.nuxt-20261203-203510`、`r58-center-.output-20261203-203510` 已物理删除。隔离区目录为空。
+- [x] **清单收口（2026-12-05）**：不写 `memorix.toml`。#36792 增补 [issuecomment-7421951062](https://github.com/nuxt/nuxt/issues/36792#issuecomment-7421951062)。预览 Worker `shadcn-docs-nuxt-production-repro-docs-r58` 已删除，生产 docs/api 脚本仍在。技能源 `init-shadcn-docs-nuxt` 在 monorepo 改为 `1.9.5`，已安装副本未同步。
 
 ## 初始化 PR
 
