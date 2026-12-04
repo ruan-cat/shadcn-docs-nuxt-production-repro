@@ -419,7 +419,7 @@
 - **发现 3（F50 最后一环闭合）**：「写丢失去向」= **prerender 专属内存态 storage 随构建结束消亡**（全盘无痕实锤：`node_modules/.cache/` 无 nuxt 目录、全仓无 N4 时代 content-index）——F50 的「回写 → 快照」双向断裂全实测：回写进内存（不落 fs）、`_snapshot` 读 fs（空目录）。
 - **发现 4（执行模型定案 + 前提订正）**：双世代 prerender 均**主进程 in-process**（pid 与构建一致实测）——R52「workerd 内 fs 写」的前提**有误已订正**（nitro 的 `#initWorker` 是 dev 模式 worker，与 prerender 无关）；N3 执行体 = `.nuxt/prerender` 独立 bundle（报错栈 `nitro.mjs:3913` 实锤）。
 - **发现 5（工具链 gotcha）**：`defineNitroPlugin` 在 prerender bundle 中**不可自动导入**（`is not defined` @ `nitro.mjs:3913`）——nitro 插件需在 prerender 生效必须显式 `import … from "#imports"`。
-- **影响**：①F50 证据链**全实测无推断环节**——上游 issue #36792 的「为什么 setItem 没落盘」答辩答案就绪（**增补评论待用户授权**）；②N3/N4 prerender storage 形态差异（fs 直连 vs 内存态）= 世代适配缺口的最终机理层。
+- **影响**：①F50 证据链**全实测无推断环节**——上游 issue #36792 的「为什么 setItem 没落盘」答辩答案就绪（**增补评论待用户授权**。✝️ 2026-12-05 已发出 [issuecomment-7421951062](https://github.com/nuxt/nuxt/issues/36792#issuecomment-7421951062)，本句不再表示还没发）；②N3/N4 prerender storage 形态差异（fs 直连 vs 内存态）= 世代适配缺口的最终机理层。
 - **证据**：[R54.md](./R54.md)、[evidence/2026-10-31-r54-prerender-write-loss.md](../../../evidence/2026-10-31-r54-prerender-write-loss.md)；原始日志 `%TEMP%\r54-probe-control.log` / `r54-probe-nuxt4.log`。
 - **交叉引用**：`failure-catalog.md` **F50**（证据链增补）；[FINDINGS #35](./FINDINGS.md)（R52 断点——本条补最后一环）/ [#36](./FINDINGS.md)（同批 R53）；[R52.md](./R52.md) 次级环节 ✝️ 闭合。
 
