@@ -43,6 +43,7 @@ YYYY-MM-DD-rXX-实验名称.md
 | `2026-12-03-r55-node-linker-hoisted.md`                         | R55：当前 main 重测 nodeLinker hoisted（本地构建通过，HardLink，未上 Vercel）                             | ✅ 现行                                        |
 | `2026-12-03-r56-shamefully-hoist.md`                            | R56：shamefully-hoist 仍为 Junction（本地构建通过，契约不扫 .npmrc）                                      | ✅ 现行                                        |
 | `2026-12-03-r57-builddir-dot-nuxt.md`                           | R57：Nuxt 4 只加 buildDir .nuxt，内容库恢复 5 条                                                          | ✅ 现行                                        |
+| `2026-12-05-worktree-retirement.md`                             | 五棵历史 worktree 退场：删除前状态、隔离目录、删除后核验                                                  | ✅ 现行                                        |
 
 > **2026-10-30 索引补登记追记**：上表建立时只登记了 9 份，仓内实际已有 16 份 —— **R22 / R32 / R34 / R35-R36 / R42-R44 / R45 / R46 七份漏登记**（文件本身都在，缺的是索引行）。本次按「索引即目录」的约定补齐，避免「证据存在但检索不到」。
 >
@@ -59,3 +60,5 @@ YYYY-MM-DD-rXX-实验名称.md
 > **2026-10-31 字节保真纪律追记（obs 6121 落档）**：`.prettierignore` 中排除的两份 2026-08-29 移植证据（`2026-08-29-r15-element-plus-popper-alias.md` / `2026-08-29-r18-targeted-public-hoist-insufficient.md`）**不得移出排除清单**——prettier 重排会破坏「移植副本 == 被删分支原件」的唯一字节级凭据（上游旧分支已删，副本即原件）。该纪律此前只存在于 `.prettierignore` 注释（配置非文档），2026-10-31 总盘点时发现未落任何 markdown，特此补记。
 >
 > **2026-11-08 补登记追记**：`2026-10-31-cf-deploy-10500-transient.md` 补登记——2026-10-31 批次 5 份证据中该份漏登记（磁盘 21 份 vs 索引 20 行，「证据存在但索引检索不到」同款缺口第 5 次发生形态），由 2026-11-08 memorix ↔ markdown 交叉复核审计捕获。证据本体：CF deploy 阶段 `code 10500`（`Internal authentication error: internal server error`）= CF API 服务端瞬时内部错误——同 commit docs worker deploy success、前后 push 的 api deploy 均 success、docs-only push 期间 api 构建输入不变 ⇒ 非本仓代码/配置问题，后继 push（ddff7a0）自愈。
+>
+> **2026-12-05 工作树退场**：`2026-12-05-worktree-retirement.md` 登记五棵 `.worktrees` 的删除前状态与删除后核验。R22 / R32 / R55 / R56 / R57 的文字证据仍是历史结论，对应工作树路径不再是现行现场。

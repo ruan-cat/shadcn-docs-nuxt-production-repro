@@ -1,6 +1,8 @@
 # 初始化与实验进度
 
-最后更新：2026-12-03
+最后更新：2026-12-05
+
+- [x] **工作树退场（2026-12-05）**：`.worktrees/r22`、`r32`、`r55`、`r56`、`r57` 已 `git worktree remove --force`。Nuxt 4 已在 main，这些是过渡现场。文字档案保留，分支未删。隔离区 `wt-*-20261205-025352` 共 43 个目录已按用户确认物理删除。见 [evidence/2026-12-05-worktree-retirement.md](../../evidence/2026-12-05-worktree-retirement.md)。
 
 ## 初始化 PR
 

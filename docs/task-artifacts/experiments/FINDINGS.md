@@ -431,6 +431,7 @@
 - **契约与合并纪律**：`tests/baseline-safety.test.mjs` 仍匹配 `nodeLinker: hoisted` → **预期判违**；实验分支**不得合并**入 control（见 [failure-catalog F20](./../failure-catalog.md) ✝️ 2026-12-03 订正节）。
 - **范围局限（刻意未做 Vercel）**：本实验只验证本地 install 布局与 node-server 构建链，**未部署 Vercel**、未跑 NFT/trace 闭包——因此**不能**把「本地 build 全绿」当作 PR #27 / F16 类「Vercel 生产缺包」的修复证据；若要做 hoisted 与 NFT 的因果链，须单独开部署额度实验。
 - **证据**：[R55.md](./R55.md)、[evidence/2026-12-03-r55-node-linker-hoisted.md](../../../evidence/2026-12-03-r55-node-linker-hoisted.md)。
+- ✝️ **2026-12-05**：`.worktrees/r55` 已删除。未提交的 `nodeLinker: hoisted` 没有合入 main。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
 
 ## 39. shamefully-hoist 仍是 Junction，且契约看不到 .npmrc（R56）
 
@@ -441,6 +442,7 @@
 - **契约盲区**：`tests/baseline-safety.test.mjs` 只对 `pnpm-workspace.yaml` 做字面子串匹配，**不读取 `.npmrc`** → 根目录 `shamefully-hoist=true` **不会**被现有契约拒绝（exit 0 属预期）；若要把 `.npmrc` hoist 类开关纳入基线纪律，须单独改契约（本实验未做）。
 - **合并评价**：不改变 isolated linker 的形态结论，亦无 Vercel 缺包实证 → **不合并**（见 [BRANCH-MERGE-EVALUATION §2](./BRANCH-MERGE-EVALUATION.md) `r56-shamefully-hoist` 行）。
 - **证据**：[R56.md](./R56.md)、[evidence/2026-12-03-r56-shamefully-hoist.md](../../../evidence/2026-12-03-r56-shamefully-hoist.md)。
+- ✝️ **2026-12-05**：`.worktrees/r56` 已删除。未跟踪的 `shamefully-hoist=true` 没有合入 main。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
 
 ## 40. `buildDir: ".nuxt"` 让 Nuxt 4.6.3 的内容库回到 5 条并在本地 query 返回 11927 字节（R57）
 
@@ -452,3 +454,4 @@
 - **发现 4**：本仓 Nuxt 3 的 `apps/docs/nuxt.config.ts` 没有 `noExternal`、`appManifest: false` 和那组 alias。生产同路径也是 11927 字节。Nuxt 3 不是靠那串 hack 才有内容。
 - **发现 5**：eams-component-lib 的 `packages/vue-element-cui-nuxt/nuxt.config.ts` 与 SmallAliceWeb 的 `packages/ai-vue-doc/nuxt.config.ts` 都用 `buildDir: ".nuxt"` 挡住 Nuxt 4.6 的 buildDir 迁移。两边文档站是 Nuxt 4.6.4。本仓这一行加在 4.6.3 现场，内容库恢复。它们的 inline / `trace: false` 不在本条变量里。
 - **证据**：[R57.md](./R57.md)、[evidence/2026-12-03-r57-builddir-dot-nuxt.md](../../../evidence/2026-12-03-r57-builddir-dot-nuxt.md)。
+- ✝️ **2026-12-05**：`.worktrees/r57` 已删除。删除前检出的是已进入 main 的 `experiment/r58-nuxt4-production-align` @ `492e652`。`buildDir: ".nuxt"` 在 main 上。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。

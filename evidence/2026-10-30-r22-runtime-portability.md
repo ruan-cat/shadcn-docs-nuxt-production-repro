@@ -145,3 +145,5 @@ HTTP /no-such-page-xyz    -> code=404 bytes=159
 | `%TEMP%\r22-runtime\portable-isolated.home.html`                           | 隔离轮未产出响应体（进程未起来）                                    |
 
 > 仓内保留物：`.worktrees/r22/apps/docs/.output`（R22 产物本体）、`.worktrees/r22/apps/docs/.nuxt`（均 gitignored，保留作证据）。
+>
+> ✝️ **2026-12-05**：这两个目录已随工作树删除，并改名进 `D:\code\ruan-cat\_repro-nm-quarantine`（`wt-r22-docs-output-20261205-025352`、`wt-r22-docs-nuxt-20261205-025352`）。本文抄录的 `file://` 原文仍是证据。见 [2026-12-05-worktree-retirement.md](./2026-12-05-worktree-retirement.md)。
