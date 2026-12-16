@@ -183,7 +183,7 @@ Linux docs build 基线：
 要求：
 
 ```text
-Node 22
+Node 24.24.0 或更高版本
 pnpm 10.33.0
 ```
 

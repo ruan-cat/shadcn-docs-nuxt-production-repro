@@ -4,7 +4,7 @@
 
 ## 环境前提
 
-- 本机复现基线是 Windows / Node 22.23.1 / pnpm 10.33.0，工具链以 [根清单](../../../package.json) 为准。构建、清理、启服都在前台串行执行。同一工作区禁止并行写入 `.output` 或 `.nuxt`。被 `SAFE_DELETE_BULK_CONFIRM_REQUIRED` 拦截时停下来定位，按本 SOP 改名隔离。
+- 此前的本机复现使用 Windows / Node 22.23.1 / pnpm 10.33.0。新复现的工具链以 [根清单](../../../package.json) 为准。构建、清理、启服都在前台串行执行。同一工作区禁止并行写入 `.output` 或 `.nuxt`。被 `SAFE_DELETE_BULK_CONFIRM_REQUIRED` 拦截时停下来定位，按本 SOP 改名隔离。
 - 开工前确认 Git 工作区干净、目标分支和唯一变量已明确，再独立检查 `.pnpm` 虚拟 store、`apps/docs/node_modules/nuxt/bin/nuxt.mjs` 和 `packages/shared-core/node_modules/typescript/bin/tsc`。上次报告的环境状态不能代替此次检查。
 
 ## 0.5 node_modules 隔离与重建 SOP（切分支专用）
