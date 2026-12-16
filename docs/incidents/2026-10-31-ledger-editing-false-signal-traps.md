@@ -46,5 +46,5 @@
 
 ## 关联
 
-- [FINDINGS #33](../../../docs/task-artifacts/experiments/FINDINGS.md)（R48/R49/R50 批次本体）；progress.md 2026-10-31「落档批次独立复核审计」条。
+- [FINDINGS #33](../task-artifacts/experiments/FINDINGS.md)（R48/R49/R50 批次本体）；progress.md 2026-10-31「落档批次独立复核审计」条。
 - 同源先例：[2026-10-30-f47-content-api-false-positive.md](./2026-10-30-f47-content-api-false-positive.md)（探针假信号家族的第三/四个成员——前两个是「判据恒 0」「路径写错」「端口被占」，本案例是「日志提取静默零输出」与「记录工具静默改写」）。

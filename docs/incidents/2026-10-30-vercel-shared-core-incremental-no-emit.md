@@ -1,6 +1,6 @@
 # 2026-10-30 Vercel 生产构建失败：TypeScript 增量缓存导致 tsc 零 emit
 
-> 本案例是本仓 `record-bug-fix-memory` 的**首个**事故记录（索引见 SKILL.md §13）。
+> 本案例是本仓 `record-bug-fix-memory` 的**首个**事故记录（索引见 [README.md](./README.md)）。
 
 ## 1. 问题现象
 

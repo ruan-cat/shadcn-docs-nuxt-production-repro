@@ -11,7 +11,7 @@
 - 实验开工、验收、落档、批次收口走 [实验台账技能](.agents/skills/experiment-ledger-sop/SKILL.md)。每个 PR 优先只改变一个主要变量，说明 control SHA、唯一变量、首个失败门、解析结果与跨平台证据。失败实验可关闭，不为过 CI 改实验变量。
 - [复现 SOP](docs/task-artifacts/experiments/SOP.md)包含原 §0.5 依赖隔离与重建、七步复现、污染判废与台账同步。前台串行并记录实际超时和退出码。独立体检 `.pnpm`、Nuxt、tsc；必要时改名隔离根和四个包的 `node_modules`，禁止删除隔离目录。
 - 根命令见 [package.json](package.json)。构建用 `pnpm build:fresh` 或 `pnpm build:packages` 配合对应站点构建，基线契约用 `pnpm test:contracts`。构建成功后须检查 Content cache/search、standalone 启动、HTTP 响应体、实际 H3 和 @nuxt/kit 解析，记录 Windows/Linux 差异与缺失证据。
-- 工件、实验报告、PR 和 Conventional Commits 默认中文，提交 type/emoji 以 `git-commit` 的 `commit-types.ts` 为准。已解决问题的专项复盘见 [事故记录技能](.agents/skills/record-bug-fix-memory/SKILL.md)。
+- 工件、实验报告、PR 和 Conventional Commits 默认中文，提交 type/emoji 以 `git-commit` 的 `commit-types.ts` 为准。已解决问题见 [事故索引](docs/incidents/README.md)。新增复盘用全局 `record-bug-fix-memory` 技能记录。
 
 ## 云端触发与取证
 
