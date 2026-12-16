@@ -32,7 +32,7 @@
 		"clean": "rimraf apps/**/.nuxt apps/**/.output apps/**/.vercel packages/**/dist packages/**/node_modules/.cache .turbo"
 	},
 	"devDependencies": {
-		"@ruan-cat/commitlint-config": "5.2.0",
+		"@ruan-cat/commitlint-config": "5.2.1",
 		"@commitlint/cli": "^20.5.0",
 		"commitizen": "^4.3.1",
 		"cz-git": "^1.13.1",
