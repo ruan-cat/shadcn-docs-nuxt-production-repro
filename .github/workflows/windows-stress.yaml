@@ -30,7 +30,7 @@ jobs:
       - name: 安装 Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "24.24.0"
 
       - name: 安装冻结依赖
         run: pnpm install --frozen-lockfile

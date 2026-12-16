@@ -4,6 +4,9 @@
 	"private": true,
 	"homepage": "shadcn-docs-nuxt-production-repro-api.cf.ruan-cat.com",
 	"type": "module",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"dev": "nitro dev",
 		"build": "nitro build",
