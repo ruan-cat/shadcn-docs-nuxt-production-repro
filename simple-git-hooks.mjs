@@ -14,9 +14,7 @@ export default {
 	 * @see https://fabric.modyqyw.top/zh-Hans/guide/git/commitlint.html#%E6%95%B4%E5%90%88-simple-git-hooks
 	 */
 	"pre-commit": "pnpm exec lint-staged",
-	// 仅当项目已有有效 commitlint 配置时启用：
-	// 本仓（2026-10-17）无 commitlint 配置，按 init-prettier-git-hooks 技能 §3 契约不生成 commit-msg。
-	// "commit-msg": "pnpm exec commitlint --edit ${1}",
+	"commit-msg": 'pnpm exec commitlint --edit "${1}"',
 
 	/**
 	 * [可选，默认关闭] post-commit：只恢复本次提交里「内容相同、仅行尾不同」的文件。

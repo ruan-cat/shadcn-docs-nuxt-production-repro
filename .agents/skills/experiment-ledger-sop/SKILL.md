@@ -1,3 +1,8 @@
+---
+name: experiment-ledger-sop
+description: 在本仓开展实验、复现问题、验证构建或归档证据时，按实验台账核对开工、验收和收口步骤。
+---
+
 # Skill: experiment-ledger-sop
 
 # 实验全流程台账 SOP——验证、复现、CLI 跟踪、数据 markdown 化的强制闭环
