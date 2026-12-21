@@ -358,12 +358,12 @@ Nuxt、Nitro、H3、Content、shadcn-docs-nuxt、OG Image 应按世代组合审�
 
 **三 preset 四平台对比矩阵**（同构建链路）：
 
-| preset            | 平台                                             | Content API        | 证据                                                        |
-| ----------------- | ------------------------------------------------ | ------------------ | ----------------------------------------------------------- |
-| node-server       | 本地 Windows + CI Linux artifact smoke           | ✅ 200 且非空      | control                                                     |
-| vercel            | Vercel 生产                                      | ❌ 200 + 404 shell | `evidence/2026-09-30-vercel-deploy-e2e.md` §4-5             |
-| cloudflare_module | workerd 本地（wrangler dev）                     | ❌ 200 + 404 shell | `evidence/2026-09-29-scss-ui-cloudflare-worker-baseline.md` |
-| cloudflare_module | workerd 远端（CF Workers 生产，run 36998783811） | ❌ 200 + 404 shell | 同上文件「远端部署证据」节                                  |
+| preset            | 平台                                             | Content API        | 证据                                                     |
+| ----------------- | ------------------------------------------------ | ------------------ | -------------------------------------------------------- |
+| node-server       | 本地 Windows + CI Linux artifact smoke           | ✅ 200 且非空      | control                                                  |
+| vercel            | Vercel 生产                                      | ❌ 200 + 404 shell | `evidence/26-0930-vercel-deploy-e2e.md` §4-5             |
+| cloudflare_module | workerd 本地（wrangler dev）                     | ❌ 200 + 404 shell | `evidence/26-0929-scss-ui-cloudflare-worker-baseline.md` |
+| cloudflare_module | workerd 远端（CF Workers 生产，run 36998783811） | ❌ 200 + 404 shell | 同上文件「远端部署证据」节                               |
 
 **要表达的风险**：仅凭状态码 200 与空错误日志会把 Content API 故障误判为通过；且该失效跨双 serverless 平台复现，**不是** workerd 原生模块边界特有。
 

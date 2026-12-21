@@ -9,11 +9,11 @@
 - 🆕 **未启动**：分支未建，任务未开始（路线图既定长期状态）。Nuxt 3 纲领里的未启动项已整体作废，不再使用本状态接新活。
 - 🚫 **判废待重测**：污染态结果无效，按 SOP clean 重测后才可采信。
 
-> 队列排序依据：[总检报告 §4/§5](../../reports/2026-10-17-branch-pr-fault-reproduction-audit.md)（2026-10-17）。
+> 队列排序依据：[总检报告 §4/§5](../../reports/26-1017-branch-pr-fault-reproduction-audit.md)（2026-10-17）。
 
 > **分支合并评价**：所有 `experiment/*` 分支的「试验情况 + 合并到 main 的评价 + 评估状态」统一登记于 [BRANCH-MERGE-EVALUATION.md](./BRANCH-MERGE-EVALUATION.md)。本表只跟踪**实验执行状态**，不承担合并评价职责；**评价 ≠ 合并**，实际合并另行授权。
 
-> ✝️ **2026-12-05 工作树退场**：`.worktrees/r22`、`r32`、`r55`、`r56`、`r57` 已删除。Nuxt 4 已在 main，这些目录是过渡现场。表 1 里写到的工作树路径是删除前的执行位置，实验结论不改写。分支未删。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
+> ✝️ **2026-12-05 工作树退场**：`.worktrees/r22`、`r32`、`r55`、`r56`、`r57` 已删除。Nuxt 4 已在 main，这些目录是过渡现场。表 1 里写到的工作树路径是删除前的执行位置，实验结论不改写。分支未删。见 [evidence/26-1205-worktree-retirement.md](../../../evidence/26-1205-worktree-retirement.md)。
 
 ## 表 1：已完成实验
 
@@ -84,7 +84,7 @@
 > - ✅ **远端备份已确认存在（2026-10-30 独立复核订正）**：原文写「两者分支当前仅存在于本机（`experiment/r13-*` 未推送）」**与实测不符**。实测 `git for-each-ref refs/remotes/origin/experiment/`：`origin/experiment/r01-remove-nitro3-sibling` = `42098c6`、`origin/experiment/r13-precise-nitro-inline` = `824410e` —— **两者的提交本就在远端**，不存在「仅存本机」的证据丢失风险。B1 的「推送作备份」对这两个分支**实为空操作**（B1 实际推送的是 r21 / r27 / r28 / r29 四个分支）。
 > - R01 行「随下一里程碑 push 创建」为旧承诺，**以本注记为准**：不再以「补 PR」形式闭环。
 >
-> - 🗑️ **两个上游旧分支已于 2026-10-30 删除（登记）**：`experiment/r18-targeted-public-hoist`（`d319177`）/ `experiment/r19-node-linker-hoisted`（`916c0cb`）本地 + 远端均已删除（PR #27 亦因 head 分支被删而由 GitHub 自动关闭）。删除依据：①前提已证伪；②基线为 2026-08-28 旧 main（不含 F47 修复），结论过时；③结论已被 **retry 分支** `experiment/r18-retry-public-hoist` / `experiment/r19-retry-node-linker-hoisted` 完整替代。**删除前已先移植其唯一证据归档**（`evidence/2026-08-29-r15-element-plus-popper-alias.md`、`evidence/2026-08-29-r18-targeted-public-hoist-insufficient.md`）入 main——直接删等于销毁唯一证据载体。**两个 retry 分支不受影响、仍保留**（本地/远端 `experiment/*` 计数 25 − 2 = **23**）。详见 [BRANCH-MERGE-EVALUATION.md §3.1.1](./BRANCH-MERGE-EVALUATION.md) 与 [总检报告 §6 追记](../../reports/2026-10-17-branch-pr-fault-reproduction-audit.md)。
+> - 🗑️ **两个上游旧分支已于 2026-10-30 删除（登记）**：`experiment/r18-targeted-public-hoist`（`d319177`）/ `experiment/r19-node-linker-hoisted`（`916c0cb`）本地 + 远端均已删除（PR #27 亦因 head 分支被删而由 GitHub 自动关闭）。删除依据：①前提已证伪；②基线为 2026-08-28 旧 main（不含 F47 修复），结论过时；③结论已被 **retry 分支** `experiment/r18-retry-public-hoist` / `experiment/r19-retry-node-linker-hoisted` 完整替代。**删除前已先移植其唯一证据归档**（`evidence/26-0829-r15-element-plus-popper-alias.md`、`evidence/26-0829-r18-targeted-public-hoist-insufficient.md`）入 main——直接删等于销毁唯一证据载体。**两个 retry 分支不受影响、仍保留**（本地/远端 `experiment/*` 计数 25 − 2 = **23**）。详见 [BRANCH-MERGE-EVALUATION.md §3.1.1](./BRANCH-MERGE-EVALUATION.md) 与 [总检报告 §6 追记](../../reports/26-1017-branch-pr-fault-reproduction-audit.md)。
 
 ## 表 2：待重测（首轮结果不可采信）
 

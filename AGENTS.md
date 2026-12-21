@@ -16,6 +16,6 @@
 ## 云端触发与取证
 
 - `main` 推送进入 Vercel Git Integration 与 Cloudflare Workers Builds，涉及 docs、api 两套生产目标。按验收里程碑推送，操作云资源前确认目标与动作。Cloudflare 部署由 Workers Builds 负责，禁止改回 GitHub Actions。
-- [Vercel 双项目证据](evidence/2026-09-30-vercel-deploy-e2e.md)记录团队 `ruancat-projects`、`apps/docs`（Nuxt）和 `apps/api`（Nitro）独立根目录和 link 单槽。勿用根 `vercel.json`。SSO 环境的取证、零额度配置作用域回读及产物路径见 [R35/R36](evidence/2026-10-30-r35-r36-root-vercel-json-no-cross-contamination.md) 和 [R37](docs/task-artifacts/experiments/R37.md)。零额度取证用仓库外沙箱。
+- [Vercel 双项目证据](evidence/26-0930-vercel-deploy-e2e.md)记录团队 `ruancat-projects`、`apps/docs`（Nuxt）和 `apps/api`（Nitro）独立根目录和 link 单槽。勿用根 `vercel.json`。SSO 环境的取证、零额度配置作用域回读及产物路径见 [R35/R36](evidence/26-1030-r35-r36-root-vercel-json-no-cross-contamination.md) 和 [R37](docs/task-artifacts/experiments/R37.md)。零额度取证用仓库外沙箱。
 - Cloudflare 配置见 [docs Worker](apps/docs/wrangler.jsonc)和 [api Worker](apps/api/nitro.config.ts)。自定义域名用 `routes.custom_domain` 声明。Workers Builds 按 script-tag 寻址，使用 `cf builds repos connections upsert`、`cf builds workers create` / `update` 管理，勿用 Dashboard 改配置。
-- F47 的 200 假阳性结论见 [跨平台证据](evidence/2026-10-30-f47-content-api-false-positive-fix.md)。Vercel 与 Cloudflare，以及本地 node-server 对照，都应断言路由响应体，不能只记录状态码。
+- F47 的 200 假阳性结论见 [跨平台证据](evidence/26-1030-f47-content-api-false-positive-fix.md)。Vercel 与 Cloudflare，以及本地 node-server 对照，都应断言路由响应体，不能只记录状态码。

@@ -76,7 +76,7 @@ repository root
 - docs：`apps/docs/wrangler.jsonc`（worker `shadcn-docs-nuxt-production-repro-docs`，入口 `.output/server/index.mjs` + ASSETS 资产绑定 + 自定义域名 route `shadcn-docs-nuxt-production-repro-docs.cf.ruan-cat.com`）
 - api：`apps/api/nitro.config.ts` 的 `cloudflare.wrangler` 配置（worker `shadcn-docs-nuxt-production-repro-api`，nitro 3 生成 `.output/server/wrangler.json`，含自定义域名 route `…-api.cf.ruan-cat.com`）
 
-历史记录：2026-09-30 曾以 GitHub Actions + wrangler-action 完成一版部署（F47 远端 workerd 证据产生于此），后按方向修正整体回退，GHA 工作流与运行记录已删除； Workers Builds 连接在 Dashboard 完成。已知边界：**F47** Content API 200 + 404 shell 假阳性在 workerd 本地/远端与 Vercel 三处一致复现（node-server control 正常），详见 [`evidence/2026-09-29-scss-ui-cloudflare-worker-baseline.md`](./evidence/2026-09-29-scss-ui-cloudflare-worker-baseline.md)。
+历史记录：2026-09-30 曾以 GitHub Actions + wrangler-action 完成一版部署（F47 远端 workerd 证据产生于此），后按方向修正整体回退，GHA 工作流与运行记录已删除； Workers Builds 连接在 Dashboard 完成。已知边界：**F47** Content API 200 + 404 shell 假阳性在 workerd 本地/远端与 Vercel 三处一致复现（node-server control 正常），详见 [`evidence/26-0929-scss-ui-cloudflare-worker-baseline.md`](./evidence/26-0929-scss-ui-cloudflare-worker-baseline.md)。
 
 ### Vercel（docs + api 双 Project，已验收）
 
@@ -87,7 +87,7 @@ repository root
 | shadcn-docs-nuxt-production-repro-docs | apps/docs      | nuxtjs    | 生产 READY（SHA `e710f86`，3m）  |
 | shadcn-docs-nuxt-production-repro-api  | apps/api       | nitro     | 生产 READY（SHA `e710f86`，50s） |
 
-Install 均为 `pnpm install --frozen-lockfile`（仓库根执行），Build 均为 `turbo run build --filter=@repro/<pkg>...`（Turbo DAG 表达 workspace 依赖闭包），Output 均为 `.vercel/output`，Node 22.x。E2E：`Cloning github` 日志 + SHA 精确匹配 + 冒烟——api `/v1/health` 返回健康 JSON；docs 页面/SCSS/UI 全部存活，**Content API 200 + 404 shell 假阳性（F47 双平台复现，见下）**。完整证据：[`evidence/2026-09-30-vercel-deploy-e2e.md`](./evidence/2026-09-30-vercel-deploy-e2e.md)。部署 URL 受团队 SSO 保护；公网访问需接入自定义域名（用户决策）。
+Install 均为 `pnpm install --frozen-lockfile`（仓库根执行），Build 均为 `turbo run build --filter=@repro/<pkg>...`（Turbo DAG 表达 workspace 依赖闭包），Output 均为 `.vercel/output`，Node 22.x。E2E：`Cloning github` 日志 + SHA 精确匹配 + 冒烟——api `/v1/health` 返回健康 JSON；docs 页面/SCSS/UI 全部存活，**Content API 200 + 404 shell 假阳性（F47 双平台复现，见下）**。完整证据：[`evidence/26-0930-vercel-deploy-e2e.md`](./evidence/26-0930-vercel-deploy-e2e.md)。部署 URL 受团队 SSO 保护；公网访问需接入自定义域名（用户决策）。
 
 ## 控制组
 
@@ -126,7 +126,7 @@ Linux docs build 基线：
 18.6 MB Nitro output
 ```
 
-上面的 SHA256、run `33171057923` 和模块计数只属于 2026-08-28 的 Nuxt 3 初始化快照，不再是现行契约。完整证据见 [`evidence/2026-08-28-init-control-baseline.md`](./evidence/2026-08-28-init-control-baseline.md)。
+上面的 SHA256、run `33171057923` 和模块计数只属于 2026-08-28 的 Nuxt 3 初始化快照，不再是现行契约。完整证据见 [`evidence/26-0828-init-control-baseline.md`](./evidence/26-0828-init-control-baseline.md)。
 
 ## 故障目录
 

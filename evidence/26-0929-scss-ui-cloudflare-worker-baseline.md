@@ -96,12 +96,12 @@ GET /api/_content/search 200 OK
 
 **内容断言（非状态码断言，按 F18/技能记忆 #17 纪律）**：
 
-| 路由 | HTTP | 响应体断言 | 判定 |
-| --- | --- | --- | --- |
-| `/guide/baseline` | 200 | `<title>绿色控制组 - shadcn-docs-nuxt 生产复现实验室</title>`（真实内容） | ✅ 预渲染静态资产在 workerd 正常 |
-| `/` | 200 | 真实首页标题（非 404 shell） | ✅ |
-| `/api/_content/cache.json` | **200** | **404 错误页 HTML**（catch-all 假象） | ❌ Content 运行时 API 失效 |
-| `/api/_content/search` | **200** | **404 错误页 HTML**（catch-all 假象） | ❌ 同上 |
+| 路由                       | HTTP    | 响应体断言                                                                | 判定                             |
+| -------------------------- | ------- | ------------------------------------------------------------------------- | -------------------------------- |
+| `/guide/baseline`          | 200     | `<title>绿色控制组 - shadcn-docs-nuxt 生产复现实验室</title>`（真实内容） | ✅ 预渲染静态资产在 workerd 正常 |
+| `/`                        | 200     | 真实首页标题（非 404 shell）                                              | ✅                               |
+| `/api/_content/cache.json` | **200** | **404 错误页 HTML**（catch-all 假象）                                     | ❌ Content 运行时 API 失效       |
+| `/api/_content/search`     | **200** | **404 错误页 HTML**（catch-all 假象）                                     | ❌ 同上                          |
 
 wrangler dev 日志全程零错误输出——Content API 失效是静默 fall-through：服务端 API 路由在 workerd 上未按预期响应，nitro catch-all 渲染 404 shell 并以 200 返回。
 
@@ -121,9 +121,9 @@ wrangler dev 的 workerd 孤儿进程树（PID 11440 → 18744 → 23140）已 t
 
 ## 4. 部署矩阵新增：D08
 
-| 编号 | 目标 | 触发方式 | 凭据 |
-| --- | --- | --- | --- |
-| D08 | Cloudflare Workers（docs） | GitHub Actions push main（`deploy-cloudflare.yaml`） | `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` secrets；缺失时守门步骤写 `CF_CREDENTIALS_PRESENT=false` 优雅跳过，main 保持绿色 |
+| 编号 | 目标                       | 触发方式                                             | 凭据                                                                                                                              |
+| ---- | -------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| D08  | Cloudflare Workers（docs） | GitHub Actions push main（`deploy-cloudflare.yaml`） | `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` secrets；缺失时守门步骤写 `CF_CREDENTIALS_PRESENT=false` 优雅跳过，main 保持绿色 |
 
 本地验证形态：`--dry-run`（闭包校验，不上传）+ `wrangler dev`（workerd 运行时冒烟）。**不使用本地直接 `wrangler deploy`**——正式部署链只允许 git 提交触发，符合任务约束。
 
@@ -131,7 +131,7 @@ wrangler dev 的 workerd 孤儿进程树（PID 11440 → 18744 → 23140）已 t
 
 1. ~~`CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` GitHub secrets 待用户配置~~ → **2026-09-30 已配置**（账号级 API Token + Account ID；R2 S3 凭据不用于本工作流，未入库）。
 2. F47 根因证实实验（native sqlite 绑定加载 vs 路由未注册）待独立实验 PR。
-3. Vercel 部署（use-vercel-deploy-in-monorepo 技能、Git Integration 主链、两个 Project 分别验收）按用户授权延后。→ 已于 2026-09-30 完成，见 `evidence/2026-09-30-vercel-deploy-e2e.md`。
+3. Vercel 部署（use-vercel-deploy-in-monorepo 技能、Git Integration 主链、两个 Project 分别验收）按用户授权延后。→ 已于 2026-09-30 完成，见 `evidence/26-0930-vercel-deploy-e2e.md`。
 4. status-matrix 中 F01-F46 与 27 个 PR 的历史状态存在滞后（初始化 PR #1 已 MERGED 但复选框未勾选；R02-R18 实验 PR 已 CLOSED 未回填），本次仅做接力核对备注，不擅自改写历史状态矩阵。
 
 ## 6. 远端部署证据（2026-09-30 补记）

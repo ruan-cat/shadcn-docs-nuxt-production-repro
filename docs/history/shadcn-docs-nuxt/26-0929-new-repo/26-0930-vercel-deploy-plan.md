@@ -8,10 +8,10 @@
 > - 阶段 5 ✅ 两次里程碑 push（`e710f86` E2E 触发 / `c97ec3d` 收口）：Cloning+SHA+READY；api `/v1/health` 健康 JSON；docs 页面/SCSS/UI 存活；**Content API 双平台失效 → F47 升级 L3 三 preset 矩阵**
 > - 阶段 6 ✅ 双 Project `envs: []` 审计 + Settings 终审
 > - 阶段 7 ✅ README/AGENTS/evidence/progress 收口 + dev/main 同步（`c97ec3d` 双分支同 SHA）
-> - 证据：仓库 `evidence/2026-09-30-vercel-deploy-e2e.md`
+> - 证据：仓库 `evidence/26-0930-vercel-deploy-e2e.md`
 > - 部署额度纪律执行：共 2 次 push / 4 次生产部署，批量变更均本地 commit 沉淀
 
-> 前置文档：[2026-09-30-vercel-deploy-spec.md](./2026-09-30-vercel-deploy-spec.md)（决策与依据）
+> 前置文档：[26-0930-vercel-deploy-spec.md](./26-0930-vercel-deploy-spec.md)（决策与依据）
 > 指导技能：`use-vercel-deploy-in-monorepo` v2.2.0
 
 ## 附：2026-09-30 CF 机制修正与四域名任务（用户方向修正后追加）
@@ -144,7 +144,7 @@ cat .vercel/project.json        # 同上与阶段 3 记录精确比对
 
 - 仓库 `README.md` 增补最小 Vercel 部署章节（Project 名/用途、Git 主链/分支/Root Directory、framework/Node 选择理由、Install/Build/Output、变量状态、link 纪律、生产 URL + 最后 E2E commit/状态/日期）；
 - `AGENTS.md` 等价更新（`CLAUDE.md`/`GEMINI.md` 若存在同步更新；三份全无则转 init-ai-md）；
-- 新增 `evidence/2026-09-30-vercel-deploy-e2e.md`（双 Project 完整证据包：创建回读、双 ID gate、E2E 日志关键行、冒烟断言、deployment ID/SHA）；
+- 新增 `evidence/26-0930-vercel-deploy-e2e.md`（双 Project 完整证据包：创建回读、双 ID gate、E2E 日志关键行、冒烟断言、deployment ID/SHA）；
 - 更新仓库 `docs/task-artifacts/progress.md` + 工作区计划文档状态；提交推送（该 push 同时构成一次新的 Git 触发部署，顺势复验）；
 - 未完成项一律标 `candidate/needs_check`。
 

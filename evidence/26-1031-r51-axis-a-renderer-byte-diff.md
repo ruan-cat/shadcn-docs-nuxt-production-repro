@@ -26,7 +26,7 @@ probe 验收（control 健康）：`probe:content apps/docs/.output/server/index
 sha256 = 2d9f1565788e6ec7a46dec169c354fcab262afddcafa4bc08a664598634e225b
 ```
 
-payload 写入关键行（与 [R48 取证](2026-10-31-r48-r50-r46-mitigation-directions.md) 的 R48 现场摘录 :108/:188/:331/:390 **逐字一致** ⇒ nitro 2.13.4 与 2.13.5 的生成 renderer 同构，R46 已证）：
+payload 写入关键行（与 [R48 取证](26-1031-r48-r50-r46-mitigation-directions.md) 的 R48 现场摘录 :108/:188/:331/:390 **逐字一致** ⇒ nitro 2.13.4 与 2.13.5 的生成 renderer 同构，R46 已证）：
 
 ```js
 108: const NUXT_PAYLOAD_EXTRACTION = true;

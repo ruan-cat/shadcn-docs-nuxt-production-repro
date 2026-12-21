@@ -22,6 +22,6 @@
 ## 与既有文档的关系
 
 - **设计层（已归档）**：[pr-roadmap.md](../pr-roadmap.md)、[failure-catalog.md](../failure-catalog.md)、[status-matrix.md](../status-matrix.md) 保留 Nuxt 3 纲领的原设计。新任务不从这三份文件接。归档入口见上文。
-- **审计层（事实来源）**：[总检报告](../../reports/2026-10-17-branch-pr-fault-reproduction-audit.md)（2026-10-17）是本轮复现的 SOP 原始出处与队列排序依据（其 §3.3 / §4 / §5），本层文档从其扩展而成。
+- **审计层（事实来源）**：[总检报告](../../reports/26-1017-branch-pr-fault-reproduction-audit.md)（2026-10-17）是本轮复现的 SOP 原始出处与队列排序依据（其 §3.3 / §4 / §5），本层文档从其扩展而成。
 - **执行层（本目录，可写）**：R{xx}.md 档案承接实验证据；QUEUE.md 回写执行进度；FINDINGS.md 沉淀跨实验方法论发现（如隐藏提升层伪信号、bulk-delete 守卫约束）。
 - **原则层**：实验执行仍受 [任务工件总入口](../README.md) 的四项重要原则约束（绿色 main 为 control、单变量、不归咎单一上游、build green 不是验收）。

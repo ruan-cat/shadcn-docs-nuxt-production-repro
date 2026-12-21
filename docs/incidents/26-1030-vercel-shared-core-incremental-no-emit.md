@@ -68,7 +68,7 @@ shared-core 的 `dist/**` 由 turbo 缓存还原，**tsc 从未执行过**。13 
 2. **"同一 commit 的 api / CF / CI 都绿 ⇒ 不是代码问题" 是最大的误导。** 这三个环境之所以绿，是因为它们**不还原陈旧 tsbuildinfo**；本地绿是因为 `dist/` 一直在。**根因在仓库代码（构建不幂等），Vercel 只是唯一会触发它的平台。** 环境差异是**症状**，不是**病因**。
 3. **CI 全绿是结构性假阴性。** CI 的 `pnpm build:fresh` = `turbo run build --concurrency=1 --force`——`--force` 只强制重跑 task，**不清 tsbuildinfo**；而 CI runner 全新 checkout，本就没有陈旧 tsbuildinfo。该缺陷在 CI 里**不可见**。
 4. **本地全绿是假阴性。** `pnpm clean` 删了 `packages/**/dist`，**却没删 `packages/**/node_modules/.cache`**——陈旧 tsbuildinfo 活下来了。所以本地要 `pnpm clean` 后再 build 才可能现形（前提是 dist 确实缺失）。
-5. **13 天前预警被放过。** `docs/reports/2026-10-17-init-skills-audit-and-apply.md` §4 验证证据里写着「**turbo outputs WARNING 为既有提示非失败**」——那个 WARNING 就是本次故障的先兆；且同一份报告的验证**只跑了 `tsc --noEmit`（typecheck），从未验证过 emit build**。
+5. **13 天前预警被放过。** `docs/reports/26-1017-init-skills-audit-and-apply.md` §4 验证证据里写着「**turbo outputs WARNING 为既有提示非失败**」——那个 WARNING 就是本次故障的先兆；且同一份报告的验证**只跑了 `tsc --noEmit`（typecheck），从未验证过 emit build**。
 6. **turbo 的 "no output files found" 是 warning 不是 error。** turbo 仍把该 task 计为成功并**可以上传缓存**——一次「成功但无产物」的构建可能被缓存并长期复用。
 
 ## 4. 有效修复

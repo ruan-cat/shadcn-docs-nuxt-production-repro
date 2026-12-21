@@ -14,20 +14,20 @@
 
 ## 2. 平台门禁
 
-| 证据轨 | 结果 |
-| --- | --- |
-| Ubuntu 静态契约 / 依赖树 / H3 实际解析 | ✅ |
-| Ubuntu fresh production build | ✅ |
-| Ubuntu docs standalone 首页 HTTP | ✅ |
-| Ubuntu Content cache standalone HTTP | ✅ |
-| Ubuntu Content search standalone HTTP | ✅ |
-| Ubuntu Nitro 3 API standalone HTTP | ✅ |
-| Windows frozen install | ✅ |
-| Windows workspace packages build | ✅ |
-| Windows Nuxt prepare | ✅ |
-| Windows 依赖树 / H3 实际解析 | ✅ |
-| Windows Nitro 3 build | ✅ |
-| Windows Nitro 3 artifact HTTP | ✅ |
+| 证据轨                                 | 结果 |
+| -------------------------------------- | ---- |
+| Ubuntu 静态契约 / 依赖树 / H3 实际解析 | ✅   |
+| Ubuntu fresh production build          | ✅   |
+| Ubuntu docs standalone 首页 HTTP       | ✅   |
+| Ubuntu Content cache standalone HTTP   | ✅   |
+| Ubuntu Content search standalone HTTP  | ✅   |
+| Ubuntu Nitro 3 API standalone HTTP     | ✅   |
+| Windows frozen install                 | ✅   |
+| Windows workspace packages build       | ✅   |
+| Windows Nuxt prepare                   | ✅   |
+| Windows 依赖树 / H3 实际解析           | ✅   |
+| Windows Nitro 3 build                  | ✅   |
+| Windows Nitro 3 artifact HTTP          | ✅   |
 
 因此控制组已经具备 Windows/Linux 两条独立执行证据，而不是只在本地或单一 CI 平台成立。
 
@@ -69,10 +69,10 @@ Docs manifest 的控制版本：
 
 ```json
 {
-  "nuxt": "3.21.2",
-  "shadcn-docs-nuxt": "1.1.9",
-  "@ztl-uwu/nuxt-content": "2.13.9",
-  "h3": "1.15.11"
+	"nuxt": "3.21.2",
+	"shadcn-docs-nuxt": "1.1.9",
+	"@ztl-uwu/nuxt-content": "2.13.9",
+	"h3": "1.15.11"
 }
 ```
 
@@ -80,8 +80,8 @@ Docs manifest 的控制版本：
 
 ```json
 {
-  "@ztl-uwu/nuxt-content": "2.13.9",
-  "nuxt-og-image": "5.1.9"
+	"@ztl-uwu/nuxt-content": "2.13.9",
+	"nuxt-og-image": "5.1.9"
 }
 ```
 

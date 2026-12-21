@@ -1,6 +1,6 @@
 # 关键技术发现台账
 
-> 收录具有横向价值（跨实验有效）的技术发现。全部来自 2026-10-17 本机复现会话实证，证据可溯源至 [总检报告](../../reports/2026-10-17-branch-pr-fault-reproduction-audit.md) 或对应 R{xx}.md 档案。只收录实证，不做推测性扩写。
+> 收录具有横向价值（跨实验有效）的技术发现。全部来自 2026-10-17 本机复现会话实证，证据可溯源至 [总检报告](../../reports/26-1017-branch-pr-fault-reproduction-audit.md) 或对应 R{xx}.md 档案。只收录实证，不做推测性扩写。
 
 ## 1. 跨分支隐藏提升层残留制造伪故障信号
 
@@ -146,7 +146,7 @@
 - **证据**：①模块源码 `@ztl-uwu/nuxt-content@2.13.9` `dist/module.mjs:207/238/243`（`buildIntegrity = nuxt.options.dev ? void 0 : Date.now()`，路由名按 dev/生产二分）；②产物路由表 `.output/server/chunks/_/nitro.mjs:9932-9949` 实锤——注册的是 `/api/_content/cache.1793336652904.json`、`/api/_content/search-1793336652904`、`/api/_content/query/:qid/**:params`、`/api/_content/navigation`，**没有** canonical 两条，catch-all `/**` 位于 handlers 末位；③带指纹路径在本机 node-server 与 Vercel 生产**均返回 200 + 真实 JSON**（cache `contents` 3 篇；search `documentCount:8`、`documentIds` 8 条、命中「绿色控制组」）；④canonical 路径在本机 / Vercel / Cloudflare 远端**三处逐字一致**均为 200 + 404shell；⑤`runtimeConfig.public.content.integrity` 暴露指纹、应用客户端据此拼路径（产物自洽，只有外部探针在用 dev 路径）；⑥`probes/artifact-smoke.ts` 仅断言 `response.ok` → 对 404 shell 恒绿；⑦`ci.yaml:90-94` 两条 smoke step 打的正是 dev-only URL → **必然假绿**。
 - **影响**：①F47 第二层从「平台运行时故障」重定义为「**验收契约假阳性**」，矩阵的 preset 维度结论作废（node-server 与 serverless 表现一致）；②`failure-catalog.md` 原第 326 行的实验方向（node:sqlite / better-sqlite3 / serverAsset 初始化路径对比）**打偏**，不再作为后续方向；③连带订正 `acceptance-gates.md` G4 与 `failure-catalog.md` F29 两处把 dev 路径写成硬性契约的规格缺陷；④附带暴露第二个潜在假阳性门——`/api/_content/query/index.md` 无 `_params` 时回退空 query 返回**全部文档**，它根本不校验 `index.md` 本身。
 - **沉淀动作**：①`apps/docs/server/api/_content/[...].ts` 守卫——未注册的 Content API 路径返回**真实 404**，从机制上消除 200 假阳性；②`probes/content-smoke.ts` 升级为**从构建产物发现指纹路由 + 响应体内容级断言**（`JSON.parse` 成功 + 具体 `_path`/`title`，并对 canonical 路径断言真 404）；③`ci.yaml` 删除两条 dev-only URL 的 smoke step；④`acceptance-gates.md` G4 / `failure-catalog.md` F29 / 本文件 #9 同步订正；⑤探针**不得硬编码构建指纹**（`Date.now()` 每次构建都变）；⑥另立独立契约断言把 shared-core 的 `--incremental false` 固化，防 Vercel 增量零 emit 类缺陷复归。
-- **交叉引用**：证据文件 `evidence/2026-10-30-f47-content-api-false-positive-fix.md`；事故档案 `docs/incidents/2026-10-30-f47-content-api-false-positive.md`；本条与 #9 的「定案」标注一致，#9 原文保留为嫌疑发现记录不改写。
+- **交叉引用**：证据文件 `evidence/26-1030-f47-content-api-false-positive-fix.md`；事故档案 `docs/incidents/26-1030-f47-content-api-false-positive.md`；本条与 #9 的「定案」标注一致，#9 原文保留为嫌疑发现记录不改写。
 - ⚠️ **编号保留说明（2026-10-30 独立复核发现）**：本条占用 **#19**，而待合并分支 `experiment/integrate-r18-r19`（`155063d`，BRANCH-MERGE-EVALUATION 标 🟢 可合并待授权）已在其 `FINDINGS.md` 中占用 **#19**（条目：`R19→F20 复现：hoisted 爆炸半径实锤`）。两条内容不同，**合并时必须重编号，否则出现重号 #19**（该台账自身的检查项「FINDINGS 编号 1–N 连续、无重号」即会失败，且会让 5 处「FINDINGS #19」引用指向歧义）。重编号方案与操作顺序见 [BRANCH-MERGE-EVALUATION.md §4](./BRANCH-MERGE-EVALUATION.md) 第 7 步。**推荐取方案②**（本分支那条改为 `#20` 并同步其 5 处「FINDINGS #19」引用）：main 侧 `#19` 已被 15 处**已发布**引用指向（含 `evidence/` 与 `progress.md` 归档件），改 main 的编号等于改写历史指称、且要把 15 处引用一起翻面，成本与风险都远高于在分支侧一次性重编号；且本仓编号约定是「先到先得」，main 的 `#19` 先于该分支占用，方案②与该约定一致。→ **已执行（2026-10-30，用户授权）**：分支侧该条已重编号为 **#20**（`experiment/integrate-r18-r19` @ `6bab1ba`），其 `R18.md`（3 处）与 `R19.md`（2 处）的「FINDINGS #19」引用同步改号；该分支的 `R18.md` / `R19.md` 终版档案亦已并入 main（对应本文件紧邻的 **#20** 条目）。**撞号已消解**——main 条目号 1–22 连续、无重号（#21 = F17 机理、#22 = R31-family，均于 2026-10-30 补建）。
 
 ## 20. R19→F20 复现：hoisted 爆炸半径实锤（不可构建，非仅性能）+ R18 `publicHoistPattern` 契约检测事实
@@ -177,7 +177,7 @@
 - **发现 3（因果链由三段对照实验锁定）**：R15（阳性：runtime 500）/ R16（docs 直加 Popper npm alias → 200 + 内容命中 + content API 200）/ R17（Nitro `traceAlias` → 200 + 内容命中，无 `@popperjs`/alias 错误），三者同为「同一首页 SSR 路径 + 同一 SOP 干净重测协议」，**唯一自变量**为配置差异 → 可断言：externalize Element Plus 破坏 `@popperjs/core` alias 链；docs 直加 alias 与 Nitro `traceAlias` **二者均可**完成 alias runtime closure、修复该破坏。
 - **发现 4（污染态首轮掩盖了真实信号）**：R15 / R16 / R17 首轮**全部**是 `exit 1 + Invalid URL`（污染态伪信号，若按首轮判读会得到「三个同结论」的假象）；SOP 干净重测后才分离出 R15 阳性 / R16·R17 阴性。**「首轮不可信」不等于「变量无关」**——干净重测可能翻转为真阳性（本例即 R15）。
 - **影响**：①F17 在 FINDINGS 台账中长期**无独立条目**（机理只沉淀在 R15/R16/R17 三份档案与 `evidence/`），本条补齐该缺口；`BRANCH-MERGE-EVALUATION.md` §3.5 原写「机理沉淀于 FINDINGS #19」为**错误指针**（main #19 是 F47、原分支 #19 是 R19→F20，两条都与 F17 无关），已订正为本条。②**R16 / R17 不得并入基线**——它们修的是一个**基线并不存在的病**，合并即等于给基线加无证据驱动的 workaround（违反基线纪律）；二者的价值是**机理证据**，不需要靠代码合并承载。③若基线将来主动 externalize `element-plus`（F17 成为基线故障），**必须同时落地 alias 闭包**（`traceAlias` 或 docs 直加 alias），否则首次真实请求即 500。
-- **证据**：[R15.md](./R15.md)（阳性 runtime 500）、[R16.md](./R16.md)、[R17.md](./R17.md)、`evidence/2026-08-29-r15-element-plus-popper-alias.md`（自上游旧分支移植入 main）；`failure-catalog.md` 的 F17 条目与 F18 / F19 的分界。
+- **证据**：[R15.md](./R15.md)（阳性 runtime 500）、[R16.md](./R16.md)、[R17.md](./R17.md)、`evidence/26-0829-r15-element-plus-popper-alias.md`（自上游旧分支移植入 main）；`failure-catalog.md` 的 F17 条目与 F18 / F19 的分界。
 - **交叉引用**：`BRANCH-MERGE-EVALUATION.md` §3.5（R15 🔴 不可合并 / R16·R17 🟡「条件合并」实为默认不合并）、`QUEUE.md` 表 1 的 R15 / R16 / R17 行。
 
 ## 22. R31-family 收敛定案：mermaid 单触发块覆盖 R30/R33（✝️ R32 因前提证伪回未启动池），F30 在当前链路判为 clean negative
@@ -243,7 +243,7 @@
 - **影响**：①**本仓 `trace:false` 的净收益为负**（Linux -3.5s 换产物自包含性确定被破坏）⇒ **不应引入基线**（与 F38 同类治理逻辑：不得用单平台证据引入跨平台风险）；②F26 的真实触发面比 R21 描述的更宽（manifest + 拷贝层**双缺**，而非「拷贝层变小」）；③R21 与 R22 的行为差异（Windows「零裸导入」vs Linux chunk 变大 124%）**在 R21 提交字节级复核前应视为「待解释」，不得写成「Windows 与 Linux 行为不同」**——`experiment/r21-windows-only-trace-false`（`d7a0113`）仅本地未推送，其实际改动的配置键路径无法字节验证（若它写的是 `nitro.trace` 顶层键而非 `nitro.externals.trace`，差异可由此完全解释，无需引入平台假设）。
 - **证据**：[R22.md](./R22.md)；GitHub run `41039962323`（实验，job `124010065894`）vs run `41036747720`（main control，job `123999345078`）；本地完整 job 日志 `%TEMP%\r22-linux.log`、`%TEMP%\r22-main-linux.log`；实验分支 `experiment/r22-linux-trace-false`（`8be7e3c`，仅改 `apps/docs/nuxt.config.ts` + 新增根 `experiment.json`）；**契约红绿差分自证**：移走 `experiment.json` → `tests/baseline-safety.test.mjs` 变红（exit 1），装回 → 全量契约 15/15。
 - **交叉引用**：`failure-catalog.md` F18 / F25 / F26；[FINDINGS #13](./FINDINGS.md)（R21 机制与「R22 价值下降」判断，本条已订正后者）；[R21.md](./R21.md)（本条订正其「F26 缺包链未触发」判读）；`R22.md` 的「遗留验证项」（运行时 500 尚未实测——CI 在 manifest 门已 exit 1，未走到运行时门；本机实测需等 R42–R44 完成，避免并发构建污染其内存水位测量，F43）。
-- ✝️ **发现 7（2026-10-30 本机补测：遗留项的准确答案 —— 「不是运行时 500，而是「换机即启动崩溃」）**（见 [R22.md](./R22.md)「遗留验证项 · 已闭合」与 [evidence/2026-10-30-r22-runtime-portability.md](../../../evidence/2026-10-30-r22-runtime-portability.md)）：
+- ✝️ **发现 7（2026-10-30 本机补测：遗留项的准确答案 —— 「不是运行时 500，而是「换机即启动崩溃」）**（见 [R22.md](./R22.md)「遗留验证项 · 已闭合」与 [evidence/26-1030-r22-runtime-portability.md](../../../evidence/26-1030-r22-runtime-portability.md)）：
   - **本机运行时不是 500**：在 `.worktrees/r22` 内以 `trace:false` 做完整生产构建（exit 0 / 98s），启动 `.output/server/index.mjs` → `Listening on http://127.0.0.1:3413` → `GET /` = **200 / 107359 B**（与 control 的 Linux CI 值 **逐字节同量**）、`GET /api/_content/query` = **200 / 11927 B**、`GET /no-such-page-xyz` = **404** JSON。⇒ **「trace:false 会导致运行时 500」在本机不成立**。
   - **真正的失败面 = 产物不可移植**：产物内**所有**外部依赖都被写成 **`file://` 绝对路径**，而非 control 的裸包名 ——
     - control `search.mjs`：`import 'unified'; import 'remark-parse'; …`
@@ -269,7 +269,7 @@
 - **发现 9（`r44b` 是 F36 孤儿进程的真实样本）**：并发采集脚本只 `WaitForExit()` 了 api 进程就记录 `parallel_wall_s=1.8`（docs 当时**尚未完成** → 1.8s 是被 api 提前结束打断的**假墙钟**），并把 docs 构建留成**后台孤儿进程**。处置：整轮判废，由 `r44c` 取代；以**轮询等待该孤儿进程自然结束**（18:26:30→18:29:13）后才启动下一轮，**未无差别杀 node**。⇒ **通用纪律：并发采集脚本必须等待全部子进程，墙钟必须在所有子进程结束后再落笔。**
 - **发现 10（一次产物快照配对错误，已定位改正）**：分析阶段曾把 R42 的产物目录误配为 `.output.stale-r42`（实为**开工前的旧产物 O0**）→ 与 R43 比对出现 12 个残差并误导出「CSS 实质差异」结论。改正后残差降为 6，且与另两个配对**签名一致**。⇒ **纪律：产物快照必须带轮次指纹（`buildIntegrity` / `buildId` / `nitro.json date`）做配对校验，不能靠目录名顺序推断。**
 - **影响**：①**本仓的「构建顺序 / 并发度」维度已实测收敛**，后续不必再以该维度开实验（除非 api 侧体量变化）；②**产物等价判据应固定为分层口径**，「字节相同」在本仓 docs 侧是**伪门**；③**F43 的资源竞争担忧在本拓扑下不成立**，但结论绑定「api 极小」这一前提；④**探针口径自证必须进 SOP**——本次差点把「判据失效」写成「现象不存在」。
-- **证据**：[R42.md](./R42.md)、[R43.md](./R43.md)、[R44.md](./R44.md)、[evidence/2026-10-30-r42-r44-build-order-parallel.md](../../../evidence/2026-10-30-r42-r44-build-order-parallel.md)；本地 `%TEMP%\r4244\`（`r42/r43/r44*-mem.log`、`r42/r43/r44*-cim.log`、`r44c-race.log`（并发原文）、`snap-r42/43/44.json`、构建与冒烟日志全套）。
+- **证据**：[R42.md](./R42.md)、[R43.md](./R43.md)、[R44.md](./R44.md)、[evidence/26-1030-r42-r44-build-order-parallel.md](../../../evidence/26-1030-r42-r44-build-order-parallel.md)；本地 `%TEMP%\r4244\`（`r42/r43/r44*-mem.log`、`r42/r43/r44*-cim.log`、`r44c-race.log`（并发原文）、`snap-r42/43/44.json`、构建与冒烟日志全套）。
 - **交叉引用**：`failure-catalog.md` F35 / F42 / F43 / F36；[FINDINGS #23](./FINDINGS.md)（本条是其机理级深化：残差签名、字面合取不可达、噪声底噪清单）；[FINDINGS #24](./FINDINGS.md)（R41，H3 世代结构不变）；`AGENTS.md` §0.5.7（隔离命名与 `.gitignore` 覆盖坑，本条的隔离物命名直接受其约束）；`probes/`（`collect-environment.ts` **无任何内存采样**——原记忆有误，采样靠临时脚本）。
 
 ## 27. `debug` 真实入场后功能影响为零（F30 clean negative）+ **上游主题 `optimizeDeps.include` 悬空声明是系统性症状（10 条）而非个案**（R32）
@@ -286,7 +286,7 @@
 - **发现 8（环境可比性：worktree 噪声不可跨环境对照）**：`.worktrees/r32` 自身带 **6 条** `ERROR Pre-transform error: Failed to resolve import "#app-manifest"`（`nuxt/dist/app/composables/manifest.js:12` 的 `if (false) { import("#app-manifest") }` 死分支仍被 Vite 静态解析）→ **worktree 与主工作区不是同一环境类**。**处置**：`git -C .worktrees/r32 checkout --detach`（不删目录）释放分支占用，让主工作区切到实验分支，**双臂均在主工作区**。⇒ **「隔离执行」的收益是主工作区不被污染，代价是环境必须成对复现**。
 - **发现 9（dev-only 日志块会污染页面字节比对）**：两臂首页相差 **+1018 B**，逐字定位后**全部**来自 `<script type="application/json" data-nuxt-logs="nuxt-app">` 块（control 为 `[[]]`，实验臂记录了一条 `Vite server hmr 38 files` 日志）。**剥离该块后逐字节相同** ⇒ **任何「页面逐字比对」必须先剥离该块**，否则会得出「页面内容变化」的假结论。
 - **影响**：①**F30 在本拓扑下判为 clean negative**（与 R31-family 同级证据强度）；②「`optimizeDeps.include` 悬空」的**问题面是 10 条而非 1 条**，且源头在上游主题 → **不应在本仓用「加依赖」的方式治**；③任何「`debug` 相关告警已消失」的表述必须限定为「**该告警消失**」，不得写成「optimizeDeps 问题已解决」；④本仓 dev 环境的 `#app-manifest` 预转换错误**只在 worktree 出现**、主工作区 dev **零该错误** → 可作为 worktree 噪声的判别标记。
-- **证据**：[R32.md](./R32.md)、[evidence/2026-10-30-r32-debug-entry-axis.md](../../../evidence/2026-10-30-r32-debug-entry-axis.md)；本地 `%TEMP%\r32probe\`（`r32-dev-probe.ps1`、`A2-control-main/`、`B-r32-debug/`）；实验分支 `experiment/r32-debug-esm-cjs`（`6fc2398`，已推送）。
+- **证据**：[R32.md](./R32.md)、[evidence/26-1030-r32-debug-entry-axis.md](../../../evidence/26-1030-r32-debug-entry-axis.md)；本地 `%TEMP%\r32probe\`（`r32-dev-probe.ps1`、`A2-control-main/`、`B-r32-debug/`）；实验分支 `experiment/r32-debug-esm-cjs`（`6fc2398`，已推送）。
 - **交叉引用**：`failure-catalog.md` F30；[FINDINGS #22](./FINDINGS.md)（`debug` 非 mermaid 依赖 → R32 回池，本条为其实验闭环）；[FINDINGS #26](./FINDINGS.md) 发现 4 / 7（探针判据与路径自证，同源教训）；`shadcn-docs-nuxt@1.1.9` 的 `nuxt.config.ts:96-98`（10 条悬空声明的源头）；`R32.md`「关键约束」节（该变量在生产链路上不可观测）。
 
 ## 28. Nuxt 4 同代迁移导致**生产内容库为空**（阻断级）+ 「Nuxt 4 = h3 v2」前提证伪 + 探针端口占用假象（F49）（R45）
@@ -306,7 +306,7 @@
 - **发现 7（未归因部分，诚实登记）**：control 为何在**完全相同的 module 代码**下把**已解析 JSON** 写进 `cache:content:parsed:*`，而 R45 写入的是原文——`nitropack` 2.13.4→2.13.5 的 `bundledStorage` 注入代码（`dist/rollup/index.mjs`）与 `createStorage`（`storage`+`devStorage` 合并）逻辑**逐字等价**，但 `dist/core/index.mjs` **整体重构**（`snapshotStorage` 所在行号整体漂移 ≈30 行）⇒ **本轮未逐行定位到具体改动点**。
   - ✝️ **2026-10-30 已闭合（R46）**：根因**不在** nitro 自身，而在其唯一依赖增量 `unstorage@1.17.6` 给 `prefixStorage` 新增的 key 校验——`normalizeKey("/")` 归一为空串 ⇒ `"/"` 被判非法。详见 [FINDINGS #32](./FINDINGS.md) 与 [R46.md](./R46.md)。本条「未归因」状态**到此解除**；上文关于「nitro 逐字等价 ⇒ nitro 无责」的观察**成立**（正是它把排查指向了传递依赖）。
 - **影响**：①**R45 判负（阻断级）**——Nuxt 4 世代迁移在「生产内容库」维度上不可用；②**h3 世代跃迁应从 Nuxt 4 迁移的前置清单里删除**（前提不成立），Nuxt 4 迁移的变量面可**缩小**；③**「构建成功」再次不是验收**（本条与 F47 同源但更重：状态码全绿、数据全空）；④**探针必须加「端口占用即拒绝 / 应答者身份校验」**，否则任何固定端口验收都可能被上一轮的残留服务污染（假 PASS 与假 FAIL 都会发生）；⑤**content 升级可从嫌疑名单里划掉**（运行时实现逐行相同）。
-- **证据**：[R45.md](./R45.md)、[evidence/2026-10-30-r45-nuxt4-generation-migration.md](../../../evidence/2026-10-30-r45-nuxt4-generation-migration.md)；本地 `%TEMP%\r45\`（`install*.log` / `build-docs*.log` / `probe-closure.log` / `probe-content.log` / `probe-content-clean.log`）、`%TEMP%\r45probe\`（`shadcn-docs-nuxt@1.1.9` / `@1.2.2`、`@ztl-uwu/nuxt-content@2.13.9`、`nitropack@2.13.4` 的 npm pack 解包）；实验分支 `experiment/nuxt4-generation-migration`（**未 push**）。
+- **证据**：[R45.md](./R45.md)、[evidence/26-1030-r45-nuxt4-generation-migration.md](../../../evidence/26-1030-r45-nuxt4-generation-migration.md)；本地 `%TEMP%\r45\`（`install*.log` / `build-docs*.log` / `probe-closure.log` / `probe-content.log` / `probe-content-clean.log`）、`%TEMP%\r45probe\`（`shadcn-docs-nuxt@1.1.9` / `@1.2.2`、`@ztl-uwu/nuxt-content@2.13.9`、`nitropack@2.13.4` 的 npm pack 解包）；实验分支 `experiment/nuxt4-generation-migration`（**未 push**）。
 - **交叉引用**：`failure-catalog.md` F47（200 假阳性）/ F30 / F45 / **F48**（R45 内容库为空表象的本体故障，2026-10-31 立号）/ F02 / F03 / F07；[FINDINGS #26](./FINDINGS.md)（探针判据自证）与 [FINDINGS #27](./FINDINGS.md)（探针路径自证）——本条发现 5 是同源的**第三个探针陷阱**（前两个是「判据恒 0」「路径写错」，本条是「端口被占 → 应答者身份错误」）；[FINDINGS #24](./FINDINGS.md)（h3 世代结构）；`R45.md`「✝️ 订正」节（R-3 前提被证伪）。
 
 ## 29. 部署 control 可用「只读核验」固化（零新增部署）+ 自定义域名是绕过 SSO 的公网冒烟入口（R34）
@@ -321,7 +321,7 @@
 - **发现 6（云端 api 的世代与 Node 版本可被外部直接观测）**：`/v1/runtime` 端点直接吐出 `generation: nitro3-h3v2` 与 `node: v22.23.4` ⇒ 云端 api 属 **nitro3 + h3 v2** 世代、Node **22.x**，**不必再靠部署日志推断**；这与本仓 `apps/api` 的 `nitro@3.0.260610-beta`（h3 `2.0.1-rc.22`）世代一致，可作为 R35/R36 对照时的世代锚点。
 - **发现 7（云端与本地的同步边界要显式登记）**：两个部署均指向 `origin/main` = `41cd215`，而本仓本地 main 已领先 **14 笔未 push 提交** ⇒ **云端与本地暂不同步是预期状态**（push 时自动触发新部署）；实验记录必须写清「control 锚定的是哪个 commit」，否则后续 push 后 control 的语义会漂移。
 - **影响**：①**R34 判绿**且**零部署额度消耗** ⇒ R35/R36 的无污染对照基线已就位；②「部署态实验」的默认动作可从「部署」降级为「核验」⇒ 直接缓解本仓的额度约束；③F38 / F39 均获得**不依赖云端写操作**的可核验判据；④F47 的「200 假阳性」纪律在云端同样适用且已落实（内容断言 3 处）。
-- **证据**：[R34.md](./R34.md)、[evidence/2026-10-30-r34-vercel-control-readonly.md](../../../evidence/2026-10-30-r34-vercel-control-readonly.md)；Vercel MCP 只读输出（`list_projects` / `get_project` / `list_deployments` / `list_deployment_events`）+ 自定义域名抓取原文（已抄入 evidence 文件）。
+- **证据**：[R34.md](./R34.md)、[evidence/26-1030-r34-vercel-control-readonly.md](../../../evidence/26-1030-r34-vercel-control-readonly.md)；Vercel MCP 只读输出（`list_projects` / `get_project` / `list_deployments` / `list_deployment_events`）+ 自定义域名抓取原文（已抄入 evidence 文件）。
 - **交叉引用**：`failure-catalog.md` F38（根 `vercel.json`）/ F39（单槽绑定）/ F47（200 假阳性）；`AGENTS.md`「Vercel 部署事实（2026-09-30）」与「Cloudflare Workers 部署事实」；[FINDINGS #28](./FINDINGS.md)（R45 判负 + 探针 stale server 教训——**验收必须做内容断言**在本条再次落实）。
 
 ## 30. 根 `vercel.json` 的作用域由 Project 的 Root Directory 决定；F38 的交叉污染在当前架构下**双向不可复现**（R35/R36）
@@ -333,7 +333,7 @@
 - **发现 3（R35/R36 互为对照 ⇒ 交叉污染面双向关闭）**：两个 Project 的 Root Directory **不同**（`apps/docs` vs `apps/api`），而根配置对**两者都无效** ⇒ 排除「根配置只影响对方 Project」的残余可能。
 - **发现 4（F38 的历史事故形态在当前架构下不可能复发）**：根配置只对 Root Directory = 仓库根的 Project 生效，本仓**无此类 Project** ⇒ F38 已成**历史遗留防御**。
 - **影响**：①**R35 / R36 均判负（阴性确认）**，且**未消耗任何部署额度**；②「部署态实验」新增一条**零额度路径**：配置作用域类问题可先用 `vercel pull` / `vercel deploy --dry` 在沙箱内定案，**不必**真的部署；③**不建议删除 F38 的既有治理决策**——它是对「未来某个 Project 的 Root Directory 被改成仓库根」的防护，删除即失去该防护；④F39（单槽绑定）与 F38 是**两个独立失效面**，本轮沙箱隔离未触碰仓库的 `.vercel/project.json` ⇒ F39 成立性不受影响。
-- **证据**：[R35.md](./R35.md)、[R36.md](./R36.md)、[evidence/2026-10-30-r35-r36-root-vercel-json-no-cross-contamination.md](../../../evidence/2026-10-30-r35-r36-root-vercel-json-no-cross-contamination.md)；原始日志 `%TEMP%\r35-dry-b.log` / `%TEMP%\r35-pull.log` / `%TEMP%\r36-pull.log`；沙箱 `%TEMP%\vc-probe-r35*` / `%TEMP%\vc-probe-r36`。
+- **证据**：[R35.md](./R35.md)、[R36.md](./R36.md)、[evidence/26-1030-r35-r36-root-vercel-json-no-cross-contamination.md](../../../evidence/26-1030-r35-r36-root-vercel-json-no-cross-contamination.md)；原始日志 `%TEMP%\r35-dry-b.log` / `%TEMP%\r35-pull.log` / `%TEMP%\r36-pull.log`；沙箱 `%TEMP%\vc-probe-r35*` / `%TEMP%\vc-probe-r36`。
 - **交叉引用**：`failure-catalog.md` F38 / F39；[FINDINGS #29](./FINDINGS.md)（R34 部署 control 只读固化）；[FINDINGS #31](./FINDINGS.md)（R37/R38 云端组的产物定位与 symlink 语义）。
 
 ## 31. `.vercel/output` 的落点与 symlink 语义：`preserveSymlinks` 不是 Vercel 的开关，搬运到 repo root 是无效操作（R37/R38）
@@ -345,7 +345,7 @@
 - **发现 3（R38：`preserveSymlinks` 不是 Vercel 的开关，原变量不可执行）**：它**不是** `vercel.json` 的键（官方属性表无此键）、**不是** `vercel build` 的 flag（本机 CLI 58.11.0 的 build 选项只有 `prod`/`environment`/`target`/`output`/`yes`/`standalone`/`deployment`/`project`）、**不是** `@vercel/nft` 的选项（nft 默认 realpath ＝ dereference）；它是 **Node 运行时选项**（`NODE_OPTIONS=--preserve-symlinks`）。**Vercel 侧真正可控的变量是 `vercel build --standalone`**（上游 commit `c4667d3`：standalone 下 package-manager symlink 由「跳过」改为「保留」，否则目标在子目录外被跳过 → 运行时 `Cannot find module`，PIPE-6621；该修复自 vercel@54.21.0 默认开启，本机 58.11.0 已含）。
 - **发现 4（本仓的 symlink 风险面真实存在但当前未触发）**：`apps/docs` 依赖 `@repro/shared-core` / `@repro/ui`（`workspace:*`），pnpm 下是**指向 Root Directory 之外 `.pnpm` 虚拟 store 的 symlink**——正是 PIPE-6621 的触发条件；而 R34 实测云端部署 READY、运行时内容断言**全通过** ⇒ 当前 symlink 处理**未造成任何可观测故障**。这是**需监控的脆弱面**，不是已发生的故障。
 - **影响**：①**R37 / R38 均判负（阴性确认）**；②R38 的**变量必须重新界定**为「`vercel build --standalone` vs 非 standalone」+「运行时 `NODE_OPTIONS=--preserve-symlinks`」——照原定义执行会「写一个不存在的键」然后误判实验无效；③**F41（Windows 本地 vs Vercel Linux 的 symlink 差异）本轮未单独验证**，留给 CI 的 Linux job 观察点；④「搬运 `.vercel/output`」这条路在 CLI 层就不成立，不必再投入实验。
-- **证据**：[R37.md](./R37.md)、[R38.md](./R38.md)、[evidence/2026-10-30-r35-r36-root-vercel-json-no-cross-contamination.md](../../../evidence/2026-10-30-r35-r36-root-vercel-json-no-cross-contamination.md)（R37 段）；原始日志 `%TEMP%\r37-prebuilt-dry.log` / `%TEMP%\r37b-prebuilt-dry.log`；R34 的运行时断言见 [evidence/2026-10-30-r34-vercel-control-readonly.md](../../../evidence/2026-10-30-r34-vercel-control-readonly.md)。
+- **证据**：[R37.md](./R37.md)、[R38.md](./R38.md)、[evidence/26-1030-r35-r36-root-vercel-json-no-cross-contamination.md](../../../evidence/26-1030-r35-r36-root-vercel-json-no-cross-contamination.md)（R37 段）；原始日志 `%TEMP%\r37-prebuilt-dry.log` / `%TEMP%\r37b-prebuilt-dry.log`；R34 的运行时断言见 [evidence/26-1030-r34-vercel-control-readonly.md](../../../evidence/26-1030-r34-vercel-control-readonly.md)。
 - **交叉引用**：`failure-catalog.md` F40 / F41；[FINDINGS #29](./FINDINGS.md)（R34 部署 control 只读固化）；[FINDINGS #30](./FINDINGS.md)（R35/R36 根配置作用域）。
 
 ## 32. R45 判负的真实根因是 `unstorage@1.17.6` 的 key 校验收紧（经 nitro 2.13.5 引入）——**不是「Nuxt 4 世代」本身**（R46）
@@ -359,7 +359,7 @@
 - **发现 5（同一个根因、两种表象——取决于该 `setItem` 是否被 catch 包裹）**：content runtime `dist/runtime/server/storage.js:163` 是 `await cache.setItem(id, { parsed, hash }).catch(() => {})`——**异常被静默吞掉**。于是：Nuxt 4（R45）里 JSON 永远写不回缓存位 ⇒ 缓存位停留在 `build:before` 写的**裸 markdown** ⇒ `_snapshot` 抄走原文 ⇒ 生产运行时 `isProduction && cached` ⇒ `return cached.parsed` = **undefined** ⇒ **内容库为空**（构建全绿、数据全空）；Nuxt 3（R46）里 nitro prerender 写根路由 payload（key = `"/"`）的 `setItem` **未被 catch 包裹** ⇒ 直接抛 ⇒ **prerender 500**。（✝️ 2026-10-31：「吞异常」一步系代码路径 + 终态反推，无运行时实录——见 [R45.md](./R45.md)「✝️ 机理链的实测/推断分界」节。✝️ 2026-10-31 R51 轴 A 订正：**「同一个根因」对本条目的 Nuxt 4 侧不成立**——R51 臂 2 实测 content 侧 `prefixStorage` 是 content 自 import 的 unstorage **1.17.5**（无校验；2.13.9/2.14.1 归位相同），且 cache id 非全斜杠、即使走 1.17.6 也不会抛 `Invalid key` ⇒ R45「内容库为空」与 unstorage 1.17.6 key 校验**无关**，真因仍在 content runtime 轴（轴 B，未做）。本条 Nuxt 3 侧（R46/R49 的 500）表述不变——见 [R51.md](./R51.md) / [FINDINGS #34](./FINDINGS.md)。）
 - **发现 6（补上了 [FINDINGS #28](./FINDINGS.md) 发现 4 的触发条件）**：content 侧「构建期写入原文 / 运行期消费 `cached.parsed`」的契约缺口**一直存在**，但在 unstorage 1.17.5 下**从未显形**——因为 `cache.setItem` 能成功，运行时会把 JSON 回写缓存位，把原文覆盖掉。1.17.6 才第一次让这个隐患**显形**。⇒ 「缓存位一旦被原文占据，内容库必然为空」这条判断**成立且精确**。
 - **影响**：①**R46 阳性复现（阻断级，构建级失败）**，根因**精确到 `unstorage@1.17.6`**；②**R45 的判负（阻断级）仍然成立，但归因被修正**——不再意味着「Nuxt 4 世代不可迁移」，而意味着「**nitro 2.13.5 与 content v2 的 key 约定不兼容**」⇒ **Nuxt 4 迁移的变量面应拆开评估**（Nuxt 4 本身 / content 2.14.x / nitro 2.13.5 各自独立）；③**可操作的规避方向**（本轮**未验证**，需独立实验）：钉住 `unstorage` 到 1.17.5；或升级/修补 content 使其避开 `"/"` 作为 key；或在应用层拦截改写该 key；④**验收纪律再次兑现**——「build 绿」既可能是假绿（R45：状态码全绿 + 数据全空），也可能是硬红（R46：构建直接 500），**同一个根因两种表象**，只取决于异常有没有被 `.catch` 吞掉。
-- **证据**：[R46.md](./R46.md)、[evidence/2026-10-30-r46-nitro-2135-attribution.md](../../../evidence/2026-10-30-r46-nitro-2135-attribution.md)；原始日志 `%TEMP%\r46-build.log` / `%TEMP%\r46-nodiag-build.log` / `%TEMP%\r46b-build.log` / `%TEMP%\r46b-probe.log` / `%TEMP%\r46-install.log`；实验分支 `experiment/r46-nitro-2135-bump`（提交 `b1e0bb8`，**未 push**）。
+- **证据**：[R46.md](./R46.md)、[evidence/26-1030-r46-nitro-2135-attribution.md](../../../evidence/26-1030-r46-nitro-2135-attribution.md)；原始日志 `%TEMP%\r46-build.log` / `%TEMP%\r46-nodiag-build.log` / `%TEMP%\r46b-build.log` / `%TEMP%\r46b-probe.log` / `%TEMP%\r46-install.log`；实验分支 `experiment/r46-nitro-2135-bump`（提交 `b1e0bb8`，**未 push**）。
 - **交叉引用**：[FINDINGS #28](./FINDINGS.md)（R45 判负；其「发现 7（未归因部分）」由本条**闭合**）；`failure-catalog.md` **F48**（本条故障的独立编号，2026-10-31 自 F45 拆出）/ F45（升级纪律）/ F47（200 假阳性）/ F02 / F03；`R45.md`「✝️ 归因订正」节（追加式订正，原文不改写）；[FINDINGS #26](./FINDINGS.md)（探针判据自证）。
 
 ## 33. R46 三规避方向的实证结论：钉 unstorage 有效 / content 升级无效 / 字面拦截不可达但调用点消除可行（R48/R49/R50）
@@ -371,7 +371,7 @@
 - **发现 3（方向 C 形态订正，R50 verified）**：字节级取证证明原文「应用层拦截并改写该 key」**结构性不可达**——①校验位于 unstorage 1.17.6 `prefixStorage` 包装器**内联**（`itemKey` 先于 driver 委托抛错 ⇒ 插件/自定义 driver/根 storage 补丁都在下游）；②`payloadCache` 由生成 renderer 的**模块作用域** `useStorage("internal:nuxt:prerender:payload")` 创建且每次调用返回新对象 ⇒ 插件侧无法替换 renderer 持有的引用。可行形态 = **消除调用点**：`experimental.payloadExtraction: false` → 生成器常量 `NUXT_PAYLOAD_EXTRACTION = false` → 模板裁剪写入分支。实测 build exit 0、Prerendered 11 → **7** routes（4 个 payload 文件消失）、探针 13/13、`GET /` = 200 / 107432 B（control 107359 B，SSR 完好）。
 - **发现 4（决策含义）**：要在 Nuxt 3 世代使用 nitro 2.13.5——选 **A**（全保真，唯一语义零代价路径）或 **C**（牺牲 payload 静态化）；**B 直接排除**。Nuxt 4 世代不构成完整规避（R45 的「内容库为空」缺陷独立存在，本批未验证）⇒ **Nuxt 4 迁移的变量面拆分再次兑现**：renderer 模板轴（有利证据）与 content runtime 吞异常轴（仍阻断）必须分开评估。
 - **影响**：①R46 遗留的三规避方向**全部闭环**（A ✅ / B ❌ / C ✅ 订正形态）；②「拦截改写类」规避有了通用判断法——**校验在包装器内联 + 引用被生成代码模块作用域持有时，唯一入口是关闭触发写入的配置常量**；③R45 的「构建全绿」归因闭合，Nuxt 4 变量面两轴拆分获得实证支撑；④lockfile diff 行数（856 行）远大于语义差异（两个 override）⇒ 评估此类实验**以解析结果（版本集合）为准，不以行数为准**。
-- **证据**：[R48.md](./R48.md)、[R49.md](./R49.md)、[R50.md](./R50.md)、[evidence/2026-10-31-r48-r50-r46-mitigation-directions.md](../../../evidence/2026-10-31-r48-r50-r46-mitigation-directions.md)；原始日志 `%TEMP%\r48-build.log` / `%TEMP%\r49-build.log` / `%TEMP%\r50-build.log` / `%TEMP%\r50-server.log`；实验分支 `experiment/r48-pin-unstorage-1175`（`5e458e1`）/ `experiment/r49-content-2141-nitro-2135`（`89c1534`）/ `experiment/r50-payload-extraction-off`（`dac335d`），**均未 push**。
+- **证据**：[R48.md](./R48.md)、[R49.md](./R49.md)、[R50.md](./R50.md)、[evidence/26-1031-r48-r50-r46-mitigation-directions.md](../../../evidence/26-1031-r48-r50-r46-mitigation-directions.md)；原始日志 `%TEMP%\r48-build.log` / `%TEMP%\r49-build.log` / `%TEMP%\r50-build.log` / `%TEMP%\r50-server.log`；实验分支 `experiment/r48-pin-unstorage-1175`（`5e458e1`）/ `experiment/r49-content-2141-nitro-2135`（`89c1534`）/ `experiment/r50-payload-extraction-off`（`dac335d`），**均未 push**。
 - **交叉引用**：[FINDINGS #32](./FINDINGS.md)（R46 根因与三规避方向出处；其影响③「需独立实验」由本条闭合）；[FINDINGS #28](./FINDINGS.md)（R45 判负与本条发现 2 的归因收窄）；`failure-catalog.md` **F48** / F45（升级纪律）/ F47（内容级断言纪律）；[FINDINGS #26](./FINDINGS.md)（探针判据自证）。
 
 ## 34. Nuxt 4 renderer 的 payload 写入键为 `"/.json"`（`getPayloadCacheKey`）——同一 unstorage 1.17.6 校验下 Nuxt 3 炸 / Nuxt 4 活的分歧点（R51 轴 A）
@@ -383,7 +383,7 @@
 - **发现 3（payloadCache 实例链 + 世代布局迁移）**：N4 payloadCache = `runtime.prerender.payloadCache` ← `@nuxt/nitro-server@4.6.3` `utils/renderer/options.mjs:3,34` ← `utils/cache.mjs:10` `useStorage("internal:nuxt:prerender:payload")`（import 自 `nitropack/runtime`）⇒ unstorage 归位（symlink 实测）**nitropack@2.13.5 → 1.17.6**——N4 的 payload 写入**确实穿过 1.17.6 校验**，不是换了无校验实例。renderer 模板 307 行（N3，payload 内联）→ **27 行薄壳**（N4，`createNuxtRenderer("nuxt/internal/renderer")`）；N3 的独立 prerender bundle 落盘布局（`.nuxt/prerender/chunks/_/`）在 N4 **整个消失**。两臂 payload 产物对齐（各 4 个 `_payload.json`）⇒ 「Nuxt 4 payload 机制缺失」的猜测被证伪。
 - **发现 4（[FINDINGS #32](./FINDINGS.md) 发现 5 订正）**：R45「内容库为空」与 unstorage 1.17.6 key 校验**无关**——content 侧 `prefixStorage` 是 content 自 import 的 unstorage **1.17.5**（无校验；2.13.9/2.14.1 归位实测相同），且 cache id 非全斜杠、即使走 1.17.6 也不会抛 `Invalid key`。R45 真因仍在 content runtime 轴（**轴 B**，未做，搜索空间已收窄）。
 - **影响**：①**F48 的因果链零推断环节**（键形态分歧点 + 包裹否定 + 实例归位全部实测）——上游 issue（F48 句柄）可组装；②R51 轴 B 是 R45 内容库空的最后未归因块；③规避方向 A（钉 1.17.5）与 C（`payloadExtraction:false`）的机理解释获得代码级锚点（C 的「调用点消除」在 N4 是**天然形态**）。
-- **证据**：[R51.md](./R51.md)、[evidence/2026-10-31-r51-axis-a-renderer-byte-diff.md](../../../evidence/2026-10-31-r51-axis-a-renderer-byte-diff.md)；原始日志 `%TEMP%\r51-arm1-packages.log` / `r51-arm1-docs.log` / `r51-arm2-install.log` / `r51-arm2-docs.log`；臂 2 用既有分支 `experiment/nuxt4-generation-migration`（无新分支）。
+- **证据**：[R51.md](./R51.md)、[evidence/26-1031-r51-axis-a-renderer-byte-diff.md](../../../evidence/26-1031-r51-axis-a-renderer-byte-diff.md)；原始日志 `%TEMP%\r51-arm1-packages.log` / `r51-arm1-docs.log` / `r51-arm2-install.log` / `r51-arm2-docs.log`；臂 2 用既有分支 `experiment/nuxt4-generation-migration`（无新分支）。
 - **交叉引用**：[FINDINGS #32](./FINDINGS.md)（发现 5 订正）/ [#33](./FINDINGS.md)（发现 2 实锤升级）；`failure-catalog.md` **F48**（键形态分歧点归入本条证据链）/ F45（Nuxt 4 迁移纪律）；[FINDINGS #28](./FINDINGS.md)（R45 判负——轴 B 承接其未归因部分）。
 
 ## 35. Nuxt 4 把 nitro 主 bundle 的 buildDir 改写为 `node_modules/.cache/nuxt/.nuxt` ⇒ content 预热/快照目录错位 ⇒ `_snapshot` 读空 ⇒ 生产内容库为空（R52，R45 真因闭合）
@@ -396,7 +396,7 @@
 - **发现 4（预热是设计行为 + content 版本无罪）**：`.nuxt/content-cache/parsed/*` 的裸 markdown = content `build:before` 预热钩子（module.mjs `:640-670`）写入 source 原文——**设计行为非异常**；content 2.13.9↔2.14.1 `storage.js` 逐字相同、`module.mjs` 仅版本常量差——content 版本无关再次实锤。
 - **发现 5（R45 未归因闭合 + F50 立号）**：R45「control 为何写 JSON」= 不是 content 写入行为差异，是 **N4 快照读取目录错位**（control 的 JSON 被 `_snapshot` 读到、R45 的回写丢失且读错目录）→ **[F50](../failure-catalog.md)** 立号（Nuxt 4 buildDir 改写 × content 预热错位）。次级环节（prerender `setItem` 在 workerd 内的确切去向）登记待深挖。（✝️ 2026-10-31：R54 已闭合本项——prerender storage = 内存态实例，见 [#37](./FINDINGS.md)。）
 - **影响**：①R45 判负的因果链**零推断环节**；②Nuxt 4 迁移的两大世代适配缺口定案（F48 = N3 世代构建级 500 / **F50 = N4 世代数据级空集合**）；③上游 issue 双靶点材料齐备（nuxt buildDir 语义 + @nuxt/content 预热对齐）。
-- **证据**：[R52.md](./R52.md)、[evidence/2026-10-31-r52-content-cache-axis.md](../../../evidence/2026-10-31-r52-content-cache-axis.md)；原始日志 `%TEMP%\r52-arm-control-docs.log` / `r52-probe-control.log` / `r52-probe-nuxt4.log` / `r52-probe-nuxt4b.log`。
+- **证据**：[R52.md](./R52.md)、[evidence/26-1031-r52-content-cache-axis.md](../../../evidence/26-1031-r52-content-cache-axis.md)；原始日志 `%TEMP%\r52-arm-control-docs.log` / `r52-probe-control.log` / `r52-probe-nuxt4.log` / `r52-probe-nuxt4b.log`。
 - **交叉引用**：[FINDINGS #34](./FINDINGS.md)（发现 4 收窄→本条闭合）/ [#32](./FINDINGS.md)（发现 5 的再订正——N4 吞的是错位后的写丢失，非 Invalid key）；`failure-catalog.md` **F50**（本条立号）/ F45（Nuxt 4 迁移纪律）/ F48（N3 世代互补缺口）；[FINDINGS #28](./FINDINGS.md)（R45 判负——本条闭合其未归因部分）。
 
 ## 36. Windows / Linux 产物内 symlink 形态的结构性差异：Linux 相对路径（可移植）/ Windows 构建机绝对路径（换机即断）——workspace 包零产物 symlink（R53，F41 专项定案）
@@ -420,7 +420,7 @@
 - **发现 4（执行模型定案 + 前提订正）**：双世代 prerender 均**主进程 in-process**（pid 与构建一致实测）——R52「workerd 内 fs 写」的前提**有误已订正**（nitro 的 `#initWorker` 是 dev 模式 worker，与 prerender 无关）；N3 执行体 = `.nuxt/prerender` 独立 bundle（报错栈 `nitro.mjs:3913` 实锤）。
 - **发现 5（工具链 gotcha）**：`defineNitroPlugin` 在 prerender bundle 中**不可自动导入**（`is not defined` @ `nitro.mjs:3913`）——nitro 插件需在 prerender 生效必须显式 `import … from "#imports"`。
 - **影响**：①F50 证据链**全实测无推断环节**——上游 issue #36792 的「为什么 setItem 没落盘」答辩答案就绪（**增补评论待用户授权**。✝️ 2026-12-05 已发出 [issuecomment-7421951062](https://github.com/nuxt/nuxt/issues/36792#issuecomment-7421951062)，本句不再表示还没发）；②N3/N4 prerender storage 形态差异（fs 直连 vs 内存态）= 世代适配缺口的最终机理层。
-- **证据**：[R54.md](./R54.md)、[evidence/2026-10-31-r54-prerender-write-loss.md](../../../evidence/2026-10-31-r54-prerender-write-loss.md)；原始日志 `%TEMP%\r54-probe-control.log` / `r54-probe-nuxt4.log`。
+- **证据**：[R54.md](./R54.md)、[evidence/26-1031-r54-prerender-write-loss.md](../../../evidence/26-1031-r54-prerender-write-loss.md)；原始日志 `%TEMP%\r54-probe-control.log` / `r54-probe-nuxt4.log`。
 - **交叉引用**：`failure-catalog.md` **F50**（证据链增补）；[FINDINGS #35](./FINDINGS.md)（R52 断点——本条补最后一环）/ [#36](./FINDINGS.md)（同批 R53）；[R52.md](./R52.md) 次级环节 ✝️ 闭合。
 
 ## 38. 当前基线上 nodeLinker: hoisted 能完成本地构建，依赖是 HardLink；这不是 Vercel NFT 闭包实验（R55）
@@ -430,8 +430,8 @@
 - **与 R19 / F20 的对照**：R19 在 `4b5ff91` 上 clean 重测时 `pnpm install` 失败，报错找不到 `apps/docs/node_modules/nuxt/bin/nuxt.mjs`，并连带 `build:packages` / docs `prebuild` 全 exit 1——该结论仍作为 F20「不可构建」的历史实证保留。R55 在同一设置、但**当前 main** 上：`pnpm install` **exit 0**（51.7s），`pnpm --filter @repro/docs build` **exit 0** 且日志含 **Build complete**；`Test-Path apps/docs/node_modules/nuxt/bin/nuxt.mjs` 仍为 **False**，根侧 `node_modules/nuxt/bin/nuxt.mjs` 为 **True**；安装布局为 **HardLink**，`.pnpm` 下子目录数为 **0**（hoisted 扁平形态）。
 - **契约与合并纪律**：`tests/baseline-safety.test.mjs` 仍匹配 `nodeLinker: hoisted` → **预期判违**；实验分支**不得合并**入 control（见 [failure-catalog F20](./../failure-catalog.md) ✝️ 2026-12-03 订正节）。
 - **范围局限（刻意未做 Vercel）**：本实验只验证本地 install 布局与 node-server 构建链，**未部署 Vercel**、未跑 NFT/trace 闭包——因此**不能**把「本地 build 全绿」当作 PR #27 / F16 类「Vercel 生产缺包」的修复证据；若要做 hoisted 与 NFT 的因果链，须单独开部署额度实验。
-- **证据**：[R55.md](./R55.md)、[evidence/2026-12-03-r55-node-linker-hoisted.md](../../../evidence/2026-12-03-r55-node-linker-hoisted.md)。
-- ✝️ **2026-12-05**：`.worktrees/r55` 已删除。未提交的 `nodeLinker: hoisted` 没有合入 main。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
+- **证据**：[R55.md](./R55.md)、[evidence/26-1203-r55-node-linker-hoisted.md](../../../evidence/26-1203-r55-node-linker-hoisted.md)。
+- ✝️ **2026-12-05**：`.worktrees/r55` 已删除。未提交的 `nodeLinker: hoisted` 没有合入 main。见 [evidence/26-1205-worktree-retirement.md](../../../evidence/26-1205-worktree-retirement.md)。
 
 ## 39. shamefully-hoist 仍是 Junction，且契约看不到 .npmrc（R56）
 
@@ -441,8 +441,8 @@
 - **构建**：首次长等待未捕获 Build complete 信号后，**前台续跑** docs build **exit 0** 且 **Build complete**。**未部署 Vercel**。
 - **契约盲区**：`tests/baseline-safety.test.mjs` 只对 `pnpm-workspace.yaml` 做字面子串匹配，**不读取 `.npmrc`** → 根目录 `shamefully-hoist=true` **不会**被现有契约拒绝（exit 0 属预期）；若要把 `.npmrc` hoist 类开关纳入基线纪律，须单独改契约（本实验未做）。
 - **合并评价**：不改变 isolated linker 的形态结论，亦无 Vercel 缺包实证 → **不合并**（见 [BRANCH-MERGE-EVALUATION §2](./BRANCH-MERGE-EVALUATION.md) `r56-shamefully-hoist` 行）。
-- **证据**：[R56.md](./R56.md)、[evidence/2026-12-03-r56-shamefully-hoist.md](../../../evidence/2026-12-03-r56-shamefully-hoist.md)。
-- ✝️ **2026-12-05**：`.worktrees/r56` 已删除。未跟踪的 `shamefully-hoist=true` 没有合入 main。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
+- **证据**：[R56.md](./R56.md)、[evidence/26-1203-r56-shamefully-hoist.md](../../../evidence/26-1203-r56-shamefully-hoist.md)。
+- ✝️ **2026-12-05**：`.worktrees/r56` 已删除。未跟踪的 `shamefully-hoist=true` 没有合入 main。见 [evidence/26-1205-worktree-retirement.md](../../../evidence/26-1205-worktree-retirement.md)。
 
 ## 40. `buildDir: ".nuxt"` 让 Nuxt 4.6.3 的内容库回到 5 条并在本地 query 返回 11927 字节（R57）
 
@@ -453,8 +453,8 @@
 - **发现 3**：本地 `GET /api/_content/query` 为 200 / 11927 字节，含「指南」。
 - **发现 4**：本仓 Nuxt 3 的 `apps/docs/nuxt.config.ts` 没有 `noExternal`、`appManifest: false` 和那组 alias。生产同路径也是 11927 字节。Nuxt 3 不是靠那串 hack 才有内容。
 - **发现 5**：eams-component-lib 的 `packages/vue-element-cui-nuxt/nuxt.config.ts` 与 SmallAliceWeb 的 `packages/ai-vue-doc/nuxt.config.ts` 都用 `buildDir: ".nuxt"` 挡住 Nuxt 4.6 的 buildDir 迁移。两边文档站是 Nuxt 4.6.4。本仓这一行加在 4.6.3 现场，内容库恢复。它们的 inline / `trace: false` 不在本条变量里。
-- **证据**：[R57.md](./R57.md)、[evidence/2026-12-03-r57-builddir-dot-nuxt.md](../../../evidence/2026-12-03-r57-builddir-dot-nuxt.md)。
-- ✝️ **2026-12-05**：`.worktrees/r57` 已删除。删除前检出的是已进入 main 的 `experiment/r58-nuxt4-production-align` @ `492e652`。`buildDir: ".nuxt"` 在 main 上。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
+- **证据**：[R57.md](./R57.md)、[evidence/26-1203-r57-builddir-dot-nuxt.md](../../../evidence/26-1203-r57-builddir-dot-nuxt.md)。
+- ✝️ **2026-12-05**：`.worktrees/r57` 已删除。删除前检出的是已进入 main 的 `experiment/r58-nuxt4-production-align` @ `492e652`。`buildDir: ".nuxt"` 在 main 上。见 [evidence/26-1205-worktree-retirement.md](../../../evidence/26-1205-worktree-retirement.md)。
 
 ## 41. Nuxt 4 文档站生产对齐已在 main（R58）
 
@@ -464,4 +464,4 @@
 - **配置**：`apps/docs/nuxt.config.ts` 固定 `buildDir: ".nuxt"`。Cloudflare 预设名同时认 `cloudflare-module` 与 `cloudflare_module`。Windows 且非该 Cloudflare 分支时 `nitro.externals.trace` 为 `false`；其余环境 inline `element-plus`、`@popperjs/core`、`@sxzz/popperjs-es`。
 - **合入说明**：`bc0c017` 写明 Vercel 与 Cloudflare 预览的页面和内容接口都已通过。本条没有在 2026-12-05 重跑这些请求。
 - **版本文件**：`experiment.json` 在 `bc0c017` 上还在，HEAD 上已经没有。现行版本只认 `experiments/control.json`。`a09c6ee` 把控制组契约改到这个 Nuxt 4 快照。
-- **证据**：[R58.md](./R58.md)、[evidence/2026-12-05-r58-nuxt4-production-align.md](../../../evidence/2026-12-05-r58-nuxt4-production-align.md)。
+- **证据**：[R58.md](./R58.md)、[evidence/26-1205-r58-nuxt4-production-align.md](../../../evidence/26-1205-r58-nuxt4-production-align.md)。

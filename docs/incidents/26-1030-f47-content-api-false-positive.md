@@ -89,7 +89,7 @@
 - `.github/workflows/ci.yaml`：删除两条打 dev-only URL 的 smoke step（原 `ci.yaml:90-94`），换为内容级探针。
 - 规格订正：`docs/task-artifacts/acceptance-gates.md` G4、`docs/task-artifacts/failure-catalog.md` F29 —— 原文把 dev 路径写成硬性契约，是规格缺陷本身。
 
-**另一条独立修复（CI 防回归）**：新增 `tests/build-idempotency.test.mjs`，断言 `packages/shared-core` 的 `build` / `typecheck` 脚本必须含 `--incremental false`（详见同目录 `2026-10-30-vercel-shared-core-incremental-no-emit.md`）。
+**另一条独立修复（CI 防回归）**：新增 `tests/build-idempotency.test.mjs`，断言 `packages/shared-core` 的 `build` / `typecheck` 脚本必须含 `--incremental false`（详见同目录 `26-1030-vercel-shared-core-incremental-no-emit.md`）。
 
 ## 5. 验证方式
 

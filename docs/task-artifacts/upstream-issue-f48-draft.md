@@ -100,5 +100,5 @@ prefixStorage itemKey validation rejects non-empty physical keys when base is se
 
 - 故障条目：`docs/task-artifacts/failure-catalog.md` **F48**；横向发现 FINDINGS **#32 / #33 / #34**
 - 单变量档案：R46（归因）/ R46b（钉对照）/ R48 / R49 / R50（规避）/ R51（renderer 字节级对比）
-- 字节级证据：`evidence/2026-10-30-r46-nitro-2135-attribution.md`、`evidence/2026-10-31-r48-r50-r46-mitigation-directions.md`、`evidence/2026-10-31-r51-axis-a-renderer-byte-diff.md`
+- 字节级证据：`evidence/26-1030-r46-nitro-2135-attribution.md`、`evidence/26-1031-r48-r50-r46-mitigation-directions.md`、`evidence/26-1031-r51-axis-a-renderer-byte-diff.md`
 - 实验分支（全部推送备份）：`experiment/r46-nitro-2135-bump` / `r48-pin-unstorage-1175` / `r49-content-2141-nitro-2135` / `r50-payload-extraction-off`

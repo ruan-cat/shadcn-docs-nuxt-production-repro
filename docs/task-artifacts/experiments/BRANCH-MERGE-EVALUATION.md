@@ -6,7 +6,7 @@
 >
 > **最近更新**：2026-12-05（工作树退场，分支未删。此前：2026-11-08 交叉复核审计补登记 §2 三行 `r52` / `r53` / `r54` + r49 / r50 两行 G12 ✝️ 注记；2026-10-30 首次建账：覆盖全部本地 `experiment/*` 分支——`git branch --list 'experiment/*'` 实测计数，原写「26」有误；2026-10-30 同日删除两个上游旧分支后为 **23** 个：25 − 2 = 23，删除依据见 §3.1.1）
 >
-> ✝️ **2026-12-05**：`.worktrees/r22`、`r32`、`r55`、`r56`、`r57` 已删除。表内「分支现场在工作树」是删除前的位置。实验分支保留。见 [evidence/2026-12-05-worktree-retirement.md](../../../evidence/2026-12-05-worktree-retirement.md)。
+> ✝️ **2026-12-05**：`.worktrees/r22`、`r32`、`r55`、`r56`、`r57` 已删除。表内「分支现场在工作树」是删除前的位置。实验分支保留。见 [evidence/26-1205-worktree-retirement.md](../../../evidence/26-1205-worktree-retirement.md)。
 
 ---
 
@@ -124,7 +124,7 @@
 > - **结论：保留分支。** 处置方式是 §3.1「**只取档案、不得带入 `pnpm-workspace.yaml`**」，不是删除。「关闭 PR ≠ 删除分支」在本仓是既定纪律。
 >
 > 若要减枝，唯一可安全删除的是**上游旧分支** `experiment/r18-targeted-public-hoist`(`d319177`) / `experiment/r19-node-linker-hoisted`(`916c0cb`)——它们 🔴、前提已被证伪、基线是 2026-08-28 旧 main（不含 F47 修复），结论已被 retry 分支完整替代。但这是**独立的证据归档决策**。→ **已执行（2026-10-30，用户授权）**：两个上游旧分支已从**本地与远端**删除（本地 `git branch -D`、远端 `git push origin --delete`）；删除前已核对三条依据——①二者 🔴、前提已被证伪；②基线是 2026-08-28 旧 main（不含 F47 修复）；③结论已被 retry 分支完整替代，且终版档案已于 2026-10-30 并入 main。**注意：本节的两个 retry 分支不受影响，仍保留。**
-> ⚠️ **删除前发现并已处置的唯一证据风险**：两个旧分支里各带**只此一份**的实验证据归档——`evidence/2026-08-29-r15-element-plus-popper-alias.md`（R15 复现 F17，361 行）与 `evidence/2026-08-29-r18-targeted-public-hoist-insufficient.md`（R18 首轮 insufficient，362 行）——**main 与两个 retry 分支都没有副本**。若直接删分支 = 销毁唯一证据载体。故执行顺序为「**先移植两份归档入 main → 再删分支**」；移植后的落位与索引见 [evidence/README.md](../../../evidence/README.md)。**（该移植已于 2026-10-30 完成，两份归档现存于 main → 证据唯一性风险已消解。）**
+> ⚠️ **删除前发现并已处置的唯一证据风险**：两个旧分支里各带**只此一份**的实验证据归档——`evidence/26-0829-r15-element-plus-popper-alias.md`（R15 复现 F17，361 行）与 `evidence/26-0829-r18-targeted-public-hoist-insufficient.md`（R18 首轮 insufficient，362 行）——**main 与两个 retry 分支都没有副本**。若直接删分支 = 销毁唯一证据载体。故执行顺序为「**先移植两份归档入 main → 再删分支**」；移植后的落位与索引见 [evidence/README.md](../../../evidence/README.md)。**（该移植已于 2026-10-30 完成，两份归档现存于 main → 证据唯一性风险已消解。）**
 
 ### 3.2 🔴 不可合并：故障复现型（R02 / R03 / R04 / R15）
 

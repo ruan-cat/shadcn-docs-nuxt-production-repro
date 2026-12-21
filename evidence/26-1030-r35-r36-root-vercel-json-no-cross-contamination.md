@@ -3,7 +3,7 @@
 - 日期：2026-10-30
 - 环境：Windows 10.0.19045 / Node v22.23.1 / pnpm 10.33.0 / Vercel CLI 58.11.0
 - 关联故障：F38（[failure-catalog](../docs/task-artifacts/failure-catalog.md)）/ F39
-- 前置：R34（部署 control，只读核验，见 [2026-10-30-r34-vercel-control-readonly.md](./2026-10-30-r34-vercel-control-readonly.md)）
+- 前置：R34（部署 control，只读核验，见 [26-1030-r34-vercel-control-readonly.md](./26-1030-r34-vercel-control-readonly.md)）
 - **部署额度消耗：0**（本轮零新增部署；`vercel deploy --dry` 与 `vercel pull` 均不创建部署）
 
 ## 结论摘要

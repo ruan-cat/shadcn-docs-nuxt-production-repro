@@ -1,7 +1,7 @@
 # 2026-10-30 Vercel 生产构建失败事故：根因定位、hotfix 与生产级复验
 
 > 性质：生产故障事故记录 + 修复验证（非故障实验）。触发：用户报告「vercel 部署出现故障了，main 主分支出现故障了」。
-> 事故档案（方法论层）：`docs/incidents/2026-10-30-vercel-shared-core-incremental-no-emit.md`。
+> 事故档案（方法论层）：`docs/incidents/26-1030-vercel-shared-core-incremental-no-emit.md`。
 
 ## 1. 故障现象与第一失败门
 
@@ -50,7 +50,7 @@
 
 ## 5. 有效修复（职责分离，不动 tsconfig 的 incremental）
 
-`packages/shared-core/tsconfig.json` 的 `incremental` 保留 —— 它服务 tsserver/IDE 内存优化（来源见 `docs/reports/2026-10-17-init-skills-audit-and-apply.md` §3.1）；构建层用 CLI 覆盖实现幂等：
+`packages/shared-core/tsconfig.json` 的 `incremental` 保留 —— 它服务 tsserver/IDE 内存优化（来源见 `docs/reports/26-1017-init-skills-audit-and-apply.md` §3.1）；构建层用 CLI 覆盖实现幂等：
 
 - `packages/shared-core/package.json`：`build` → `tsc -p tsconfig.json --incremental false`；`typecheck` → `tsc -p tsconfig.json --noEmit --incremental false`
 - 根 `package.json` `clean`：补 `packages/**/node_modules/.cache` → `pnpm clean` 真正等价于冷构建

@@ -1,6 +1,6 @@
 # 标准复现 SOP 与自检流程
 
-背景与污染态对照见 [总检报告 §3.2–3.3](../../reports/2026-10-17-branch-pr-fault-reproduction-audit.md)。以下流程适用于当前 Nuxt 4 control，Nuxt 3 实验见 [历史归档](../archive/nuxt3-program/README.md)。实验台账门见 [experiment-ledger-sop](../../../.agents/skills/experiment-ledger-sop/SKILL.md)。
+背景与污染态对照见 [总检报告 §3.2–3.3](../../reports/26-1017-branch-pr-fault-reproduction-audit.md)。以下流程适用于当前 Nuxt 4 control，Nuxt 3 实验见 [历史归档](../archive/nuxt3-program/README.md)。实验台账门见 [experiment-ledger-sop](../../../.agents/skills/experiment-ledger-sop/SKILL.md)。
 
 ## 环境前提
 

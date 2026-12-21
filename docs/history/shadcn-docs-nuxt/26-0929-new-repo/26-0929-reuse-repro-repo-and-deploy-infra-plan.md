@@ -14,7 +14,7 @@
   - Vercel（`use-vercel-deploy-in-monorepo` 全局技能，用户授权"可以稍微靠后一点"）；
   - Cloudflare Workers（本地 wrangler CLI 有完整权限）。
 
-任务文档工件地址：本目录（工作区 `docs\shadcn-docs-nuxt\2026-9-29-new-repo`）。
+任务文档工件地址：本目录（工作区 `docs\shadcn-docs-nuxt\26-0929-new-repo`）。
 
 ## 2. 复用决策（gh cli 检索结果）
 
@@ -77,7 +77,7 @@
 - [x] 本地验证门禁：frozen install 36.2s / 16 项测试全绿 / vue-tsc exit 0 / probe:ui / nuxt prepare exit 0（G0-G3）
 - [x] Cloudflare 流水线：apps/docs/wrangler.jsonc + deploy-cloudflare.yaml（push main 触发、凭据缺失 GITHUB_ENV 守门优雅跳过）
 - [x] 本地 CF 全链路验证：CF preset 构建 exit 0（Windows 默认堆）→ `--dry-run` exit 0（202 资产、ASSETS 绑定）→ workerd 冒烟 → **F47 复现并登记**（Content API 200 + 404 shell 假阳性，预渲染页正常）
-- [x] 仓库文档与 evidence：failure-catalog F47、status-matrix F47 行、experiment-matrix D08、progress 2026-09-29 接力核对（PR #1 已合并等滞后修正）、evidence/2026-09-29-scss-ui-cloudflare-worker-baseline.md、README 架构与部署章节
+- [x] 仓库文档与 evidence：failure-catalog F47、status-matrix F47 行、experiment-matrix D08、progress 2026-09-29 接力核对（PR #1 已合并等滞后修正）、evidence/26-0929-scss-ui-cloudflare-worker-baseline.md、README 架构与部署章节
 - [x] 提交推送：三笔中文规范提交 `f0ff510`（feat ui）/ `a849527`（ci docs）/ `a740604`（docs F47+接力核对）已推 main（`d3fb147..a740604`）
 - [x] CI 远端验证：基线 CI run `36591332103` ✓（三 job 全绿：Linux 生产构建+artifact smoke、Windows 解析+独立 API、契约探针——SCSS 改动通过跨平台控制链）；部署 workflow run `36591331875` ✓（1m30s，注解确认守门步骤实际执行「未配置 secret 本次跳过」，main 保持绿色）
 - [x] memorix / auto-memory 沉淀：CLI long-term 记忆 `5607876b`；本地记忆 shadcn-docs-nuxt-repro-repo-state、shadcn-docs-nuxt-verification-discipline
