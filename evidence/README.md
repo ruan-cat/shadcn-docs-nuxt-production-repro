@@ -12,7 +12,7 @@
 建议命名：
 
 ```text
-YYYY-MM-DD-rXX-实验名称.md
+YY-MMDD-rXX-实验名称.md
 ```
 
 ## 归档索引（2026-10-30 建立）
