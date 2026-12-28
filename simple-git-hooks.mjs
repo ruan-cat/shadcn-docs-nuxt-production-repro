@@ -13,7 +13,7 @@ export default {
 	 * @see https://juejin.cn/post/7381372081915166739#heading-8
 	 * @see https://fabric.modyqyw.top/zh-Hans/guide/git/commitlint.html#%E6%95%B4%E5%90%88-simple-git-hooks
 	 */
-	"pre-commit": "pnpm exec lint-staged",
+	"pre-commit": "node scripts/check-links.mjs && pnpm exec lint-staged",
 	"commit-msg": 'pnpm exec commitlint --edit "${1}"',
 
 	/**
