@@ -483,3 +483,9 @@ Dot 云端 Linux 合成实验固定 Node 24.24.0 探测，分别用 24.24.0 和 
 2026-12-31 Dot Linux 对 eams-component-lib@`c5529ec` 的一次原始构建因 Umami DNS 阻塞。单独在 NET2 受信任代理环境成功生成原件。搬运前 `.func` 有 0 个链接，物理 `@sxzz/popperjs-es` 存在，`@popperjs/core` 别名缺失。首页和 Table 页落到同一函数，请求均返回 500。
 
 原件已失败，停止复制归因，未跑矩阵或部署。该结论仅覆盖本次输入，不外推其他历史月份。见 [F53](../failure-catalog.md)、[R61](./R61.md) 和[证据摘要](../../../evidence/26-1231-r61-eams.md)。
+
+## 45. 错误探针会误判 eams 真实消费者（R62）
+
+2026-12-31 Dot Linux 复核 eams 的 8 月 `d22d89a` 和 4 月 `1b7778f`。8 月产物 21 条内部相对链接完好，真实 CJS `entities/decode` 7.0.1 成功，额外 ESM 探针报 ENOENT。4 月产物 13 条内部相对链接完好，受测 VueUse 请求版本正确。
+
+两份原件在搬运前的真实 SSR 均缺 `@popperjs/core`，首页和表格返回 500。历史原错误本轮未复现，原件先失败，未测搬运或部署。见 [F54](../failure-catalog.md)、[R62](./R62.md) 和[证据摘要](../../../evidence/26-1231-r62-eams-history.md)。

@@ -472,3 +472,8 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 
 - 签名：入口可调用且没有链接，SSR 执行 Element Plus 的导入时却报找不到 @popperjs/core。直接读取 @sxzz/popperjs-es 正常不能证明消费者能按逻辑包名加载。
 - 边界：与 F52 的复制后断链不同，故障出现时还未调用搬运脚本。仅凭本次调查不能判定别名在哪个上游步骤丢失，也未判定内联列表最小集合。见 [R61](experiments/R61.md)、[FINDINGS #44](experiments/FINDINGS.md)。
+
+## F54：探针走错模块条件，误把额外检查的首错当成实际故障
+
+- 8 月函数里对 `entities/decode` 的额外 ESM 导入报 `ENOENT`，实际编译器走 CJS 并成功加载 7.0.1。4 月安装树中存在三代 VueUse，但产物中只观测到其中两代。按包是否存在或另一种模块条件推断，会误判消费者。
+- 先记录父文件、实际请求、条件、目标版本与导出，再单列补充探测和真实 SSR 首错。两份原件中的 Popper 故障归 F53。F54 只记录诊断方法的反例。见 [R62](experiments/R62.md)、[FINDINGS #45](experiments/FINDINGS.md)。
