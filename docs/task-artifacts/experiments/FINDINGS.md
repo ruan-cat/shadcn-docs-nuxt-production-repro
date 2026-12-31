@@ -477,3 +477,9 @@ Dot 云端 Linux 合成实验固定 Node 24.24.0 探测，分别用 24.24.0 和 
 2026-12-31 在 Dot Linux 对 notes 的 `eda7dba` / `6049688` 各测 24 格，固定 Node 24.24.0 运行。A1/A2 使用 4.26.0 CLI，A3 原生保留原文。旧版默认复制在两种复制版本下均出现隐藏源后缺包，A3 均通过。恢复版产物零链接，未复现该问题。
 
 本轮只测冷导入，未发业务请求，未进行 Vercel 部署。见 [F52](../failure-catalog.md)、[R60](./R60.md) 和[证据摘要](../../../evidence/26-1231-r60-notes.md)。
+
+## 44. eams 搬运前原件已缺 @popperjs/core 别名（R61）
+
+2026-12-31 Dot Linux 对 eams-component-lib@`c5529ec` 的一次原始构建因 Umami DNS 阻塞。单独在 NET2 受信任代理环境成功生成原件。搬运前 `.func` 有 0 个链接，物理 `@sxzz/popperjs-es` 存在，`@popperjs/core` 别名缺失。首页和 Table 页落到同一函数，请求均返回 500。
+
+原件已失败，停止复制归因，未跑矩阵或部署。该结论仅覆盖本次输入，不外推其他历史月份。见 [F53](../failure-catalog.md)、[R61](./R61.md) 和[证据摘要](../../../evidence/26-1231-r61-eams.md)。

@@ -14,7 +14,7 @@ memorix resume "<任务关键词>" --refresh never
 
 ## 1. 当前快照（2026-12-31）
 
-- 本仓保存跨项目实验记录。[R60](experiments/R60.md) 补充了 notes 的历史函数冷导入。[R59](experiments/R59.md) 是独立 Linux 合成基线，不是本仓应用的 CI 或线上验证。
+- 本仓保存跨项目实验记录。[R61](experiments/R61.md) 记录 eams 在搬运前已缺失逻辑别名的反例。[R60](experiments/R60.md) 补充了 notes 的历史函数冷导入。[R59](experiments/R59.md) 是独立 Linux 合成基线，不是本仓应用的 CI 或线上验证。
 - 生产文档站已在 Vercel 与 Cloudflare 提供服务。Cloudflare 生产脚本 `shadcn-docs-nuxt-production-repro-docs` 与 `shadcn-docs-nuxt-production-repro-api` 仍在。预览脚本 `shadcn-docs-nuxt-production-repro-docs-r58` 已于 2026-12-05 删除。
 
 - `main` 是 Nuxt 4 生产基线。精确版本只认 `experiments/control.json`。文档站 H3 仍是 v1，补丁号以该文件为准。API 仍是独立 Nitro 3。

@@ -467,3 +467,8 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 
 - 在 notes 旧输入中，真实工具 4.26.0 默认搬运后，源可见可导入，隐藏源后同时缺少分页插件与 mimic-fn，恢复后又能加载。F51 的合成样本可静默退回错版，本例解析会直接失败。
 - 仅适用于 [R60](experiments/R60.md) 的历史输入与导入路径。恢复版实测已改变外部依赖图，不能用它论证旧工具已修复。见 [FINDINGS #43](experiments/FINDINGS.md)。
+
+## F53：函数原件丢失逻辑别名，实体包仍存在
+
+- 签名：入口可调用且没有链接，SSR 执行 Element Plus 的导入时却报找不到 @popperjs/core。直接读取 @sxzz/popperjs-es 正常不能证明消费者能按逻辑包名加载。
+- 边界：与 F52 的复制后断链不同，故障出现时还未调用搬运脚本。仅凭本次调查不能判定别名在哪个上游步骤丢失，也未判定内联列表最小集合。见 [R61](experiments/R61.md)、[FINDINGS #44](experiments/FINDINGS.md)。
