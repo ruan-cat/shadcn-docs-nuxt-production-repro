@@ -451,3 +451,9 @@
 固定 Node 24.24.0 探测，复制分别使用 24.24.0、26.15.1。三夹具 × 两版本 × 四策略 × 三状态共 72 项，69 项退出零，51 项通过含共享实例的严格检查。A1 隐藏源后 G1 退出零但两个消费者都退回顶层错版 9.9.9，A3 为 18/18。
 
 本轮未跑 CI、Nuxt 应用或发布 CLI，不外推生产。分支 `task-closure-evidence-7f12624e` 仅归档合成证据，尚未合并。见 [R59](./experiments/R59.md)、[FINDINGS #42](./experiments/FINDINGS.md) 和[证据摘要](../../evidence/26-1231-r59-closure-pilot.md)。
+
+## 2026-12-31 R60：Dot Linux 真实 notes 产物冷导入
+
+notes `eda7dba` / `6049688` 各测 24 格，固定 Node 24.24.0 运行。A1/A2 使用 4.26.0 CLI，A3 原生保留原文。旧版默认复制在两种复制版本下均出现隐藏源后缺包，A3 均通过；恢复版零链接，未复现该问题。
+
+本轮仅测冷导入，未发业务请求，未进行 Vercel 部署。见 [R60](./experiments/R60.md)、[FINDINGS #43](./experiments/FINDINGS.md) 和[证据摘要](../../evidence/26-1231-r60-notes.md)。
