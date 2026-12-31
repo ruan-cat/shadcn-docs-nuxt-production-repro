@@ -8,7 +8,7 @@
 
 ## 维护与恢复
 
-[Archify 源稿](26-1231-vercel-closure.archify) 保留本次输入的原始字节。编辑时将副本命名为 `candidate.archify.md`，通过 Archify 生成单文件报告。用 gzip 压缩生成的 HTML 后将 Base64 文本替换到页面中 id 为 archive 的脚本块。归档版本无需构建。
+[Archify 源稿](26-1231-vercel-closure.archify) 保留全部内容，Git 按仓库约定统一为 LF。HTML 解压后与原件逐字节一致。编辑时将副本命名为 `candidate.archify.md`，通过 Archify 生成单文件报告。用 gzip 压缩生成的 HTML 后将 Base64 文本替换到页面中 id 为 archive 的脚本块。归档版本无需构建。
 
 在本目录运行以下 Node.js 命令可还原本次生成的未压缩 HTML，已存在的同名文件会受保护。
 
