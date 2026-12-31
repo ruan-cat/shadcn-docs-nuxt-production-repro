@@ -445,3 +445,9 @@
 
 - [x] **R55 / R56（2026-12-03）**：在工作树里分别测了 `nodeLinker: hoisted` 与根 `.npmrc` 的 `shamefully-hoist=true`。两者本地构建都通过。随后各做了一次 Vercel 预览部署（READY，首页标记 7 处）；`/api/_content/query` 在两个预览上都是 `[]`，生产同路径是 11927 字节。见 FINDINGS #38 / #39。
 - [x] **R57（2026-12-03）**：在 Nuxt 4.6.3 现场 `7714f5d` 只加 `buildDir: ".nuxt"`。补上 `build:packages` 后 docs build exit 0，bundled content 5 条，本地 query 200 / 11927 字节。本仓 Nuxt 3 配置里没有那串 noExternal / alias hack。见 FINDINGS #40。
+
+## 2026-12-31 R59：Dot Linux 合成闭包试点
+
+固定 Node 24.24.0 探测，复制分别使用 24.24.0、26.15.1。三夹具 × 两版本 × 四策略 × 三状态共 72 项，69 项退出零，51 项通过含共享实例的严格检查。A1 隐藏源后 G1 退出零但两个消费者都退回顶层错版 9.9.9，A3 为 18/18。
+
+本轮未跑 CI、Nuxt 应用或发布 CLI，不外推生产。分支 `task-closure-evidence-7f12624e` 仅归档合成证据，尚未合并。见 [R59](./experiments/R59.md)、[FINDINGS #42](./experiments/FINDINGS.md) 和[证据摘要](../../evidence/26-1231-r59-closure-pilot.md)。

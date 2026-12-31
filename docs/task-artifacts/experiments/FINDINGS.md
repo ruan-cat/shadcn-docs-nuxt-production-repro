@@ -465,3 +465,9 @@
 - **合入说明**：`bc0c017` 写明 Vercel 与 Cloudflare 预览的页面和内容接口都已通过。本条没有在 2026-12-05 重跑这些请求。
 - **版本文件**：`experiment.json` 在 `bc0c017` 上还在，HEAD 上已经没有。现行版本只认 `experiments/control.json`。`a09c6ee` 把控制组契约改到这个 Nuxt 4 快照。
 - **证据**：[R58.md](./R58.md)、[evidence/26-1205-r58-nuxt4-production-align.md](../../../evidence/26-1205-r58-nuxt4-production-align.md)。
+
+## 42. 默认复制后源目录离线可能退回顶层错版（R59）
+
+Dot 云端 Linux 合成实验固定 Node 24.24.0 探测，分别用 24.24.0 和 26.15.1 复制。三夹具 × 两版本 × 四策略 × 三状态共 72 项，69 项退出零，51 项通过含共享实例的严格检查。A1 隐藏源后 G1 退出码为 0，但两个消费者均解析到顶层错版 9.9.9。A3 为 18/18。
+
+该结果仅适用于合成矩阵，未跑 CI、Nuxt 应用或发布 CLI，不据此外推生产。见 [F51](../failure-catalog.md)、[R59](./R59.md) 和[原始摘要](../../../evidence/26-1231-r59-closure-pilot.md)。

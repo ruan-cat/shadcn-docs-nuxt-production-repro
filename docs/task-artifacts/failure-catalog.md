@@ -456,3 +456,9 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 - ✝️ **2026-12-03 R57**：在 `7714f5d` 上只加 `buildDir: ".nuxt"` 后，bundled content 回到 5 条，本地 `/api/_content/query` 为 200 / 11927 字节。内容缓存写在 `.nuxt/content-cache`，没有再出现 `node_modules/.cache/nuxt/.nuxt`。见 [R57.md](experiments/R57.md) / [FINDINGS #40](experiments/FINDINGS.md)。
 - ✝️ **2026-12-05 R58**：该行已在 main 的 `apps/docs/nuxt.config.ts`，合入提交 `bc0c017`。见 [R58.md](experiments/R58.md) / [FINDINGS #41](experiments/FINDINGS.md)。上游是否已修，本条不声称。
 - ✝️ **2026-12-05**：R54 结论已作为 #36792 增补发出：[issuecomment-7421951062](https://github.com/nuxt/nuxt/issues/36792#issuecomment-7421951062)。
+
+## F51：搬运后模块解析静默回退到错误版本
+
+- 签名：默认逐项同步复制后，源可见时两个消费者版本正确但路径落在源树。隐藏源时进程仍退出 0，两个消费者都得到顶层 9.9.9，恢复后读回 1.0.0 和 2.0.0。
+- 归因边界：F41 关注原件的平台差异，本项在同一 Linux 输入上对照复制方式。只验证了合成机制。没有证明所有历史缺包均由此引起。
+- 核查：保留实际导入者、解析路径及模块身份。对照 [R59](experiments/R59.md) 和 [FINDINGS #42](experiments/FINDINGS.md)。
