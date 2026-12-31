@@ -1,0 +1,280 @@
+# 924 个文件都在，为什么函数还会缺包？ {#vercel-closure}
+
+在贡献站旧版的 Linux 产物中，默认搬运把 **12 条相对链接全部改成指向旧目录的绝对链接**。隐藏源目录后，文件还在副本里，函数却去旧地址找它们。[](source:report)
+
+- **最有力的证据**　不动副本，只把源目录藏起来，路由就从通过变成失败。把源目录放回来，又通过了。
+- **最值得先试的改动**　让复制保留相对链接原文。两版 Node 的对照均通过，单独升级 Node 仍会断链。
+- **尚待证明**　eams 的三轮缺包有没有同一个原因？先复现 11 月的旧提交，再决定能撤哪些补丁。
+- **按问题阅读**　[断链路径](block:move)　[版本对照](block:versions)　[2–8 月](block:first-half)　[8–12 月](block:second-half)　[八仓清单](block:repos)
+
+@answer scope="2026 年 2—12 月 · 事故回看与研究计划 · 12 月 31 日整理" span=12
+@meta locale=zh-CN style=editorial
+@source report title="公共工具调查报告 · 同一份产物的八组对照" url=https://github.com/ruan-cat/monorepo/blob/ae43f2d68a006753f862158ce357d57a3a606810/docs/reports/26-1231-vercel-output-symlinks.md#L98-L162
+@source history title="历史版本、旧事故和反例" url=https://github.com/ruan-cat/monorepo/blob/ae43f2d68a006753f862158ce357d57a3a606810/docs/reports/26-1231-vercel-output-symlinks.md#L251-L305
+@source copy title="公共工具 · 逐项复制目录" url=https://github.com/ruan-cat/monorepo/blob/ae43f2d68a006753f862158ce357d57a3a606810/packages/utils/src/node-esm/scripts/move-vercel-output-to-root/index.ts#L133-L145
+@source nitro title="Nitro 2.13.4 · 多版本包和相对链接" url=https://github.com/nitrojs/nitro/blob/039b841669cd0641e54b443cba875b6552b24e05/src/rollup/plugins/externals.ts#L353-L458
+@source site title="贡献站事故记录 · 两个生产错误与恢复结果" url=https://github.com/ruan-cat/notes/blob/1fde74c25c6e2fef5d72b37be3de13e600eb5be0/docs/incidents/26-1230-contributions-runtime-closure.md
+@source cases title="贡献站 · 产物隔离与线上接口检查" url=https://github.com/ruan-cat/notes/blob/1fde74c25c6e2fef5d72b37be3de13e600eb5be0/docs/my-pull-requests/scripts/check-contributions.mjs
+@source api title="SmallAliceWeb · 旧 API 的函数链接调查" url=https://github.com/ruan-cat/SmallAliceWeb/blob/397f8598b5f219036034709336b87269fbd78cc9/reports/26-0810-vercel-output-move-script-design-review.md
+@source memory title="SmallAliceWeb · 内联 UI 库的内存代价" url=https://github.com/ruan-cat/SmallAliceWeb/blob/397f8598b5f219036034709336b87269fbd78cc9/reports/26-0801-nuxt-content-monorepo-build-fragility-incident-errata-26-0819.md
+@source eams title="eams · 11 月回顾与临时部署措施" url=https://github.com/ruan-cat/eams-component-lib/blob/ed17a596e54f4b795f8da13f1a7ff3562d955b52/docs/reports/26-1111-up/26-1111-nuxt4-dependency-upgrade.md#L218-L334
+@source origin title="公共命令引入 · ea08f632" url=https://github.com/ruan-cat/monorepo/commit/ea08f632a605b4f1299f4c95be846ea80e95a75a
+@source early title="早期 Nitro 与 Vite 实验 · 搬运脚本" url=https://github.com/ruan-cat/2026-2-25-try-nitro-vite-in-vercel/commit/360ed72
+@source rootcfg title="11comm · 静态应用输出目录事故" url=https://github.com/ruan-cat/11comm/blob/461a3a088d19adebdffe64a809b1ef7884d796ed/docs/incidents/26-0709-vercel-monorepo-root-config-pollution.md
+@source r22 title="R22 · Linux 关闭追踪" url=https://github.com/ruan-cat/shadcn-docs-nuxt-production-repro/blob/ce61432681114ae1d2c48abf55fca6322ea9f443/docs/task-artifacts/experiments/R22.md
+@source r46 title="R46 · 构建阶段版本变化" url=https://github.com/ruan-cat/shadcn-docs-nuxt-production-repro/blob/ce61432681114ae1d2c48abf55fca6322ea9f443/docs/task-artifacts/experiments/R46.md
+@source r52 title="R52 · Content 快照错位" url=https://github.com/ruan-cat/shadcn-docs-nuxt-production-repro/blob/ce61432681114ae1d2c48abf55fca6322ea9f443/docs/task-artifacts/experiments/R52.md
+@source r53 title="R53 · 跨平台链接结构" url=https://github.com/ruan-cat/shadcn-docs-nuxt-production-repro/blob/ce61432681114ae1d2c48abf55fca6322ea9f443/docs/task-artifacts/experiments/R53.md
+
+## 部署显示 Ready，哪里先出错了？ {#call}
+
+@sequence id=request title="12 月 30 日 · 贡献列表的一次请求"
+| actor page | 浏览器 | frontend |
+| actor edge | Vercel | cloud |
+| actor route | 贡献路由 | backend |
+| actor dep | 模块解析器 | database |
+| phase | 首页能看见 |
+| page | edge | 请求首页 |
+| edge | page | 200 · 页面框架 | return |
+| phase | 列表仍然空白 |
+| page | edge | 查询贡献记录 |
+| edge | route | 加载服务端代码 |
+| route | dep | 加载分页插件 | emphasis |
+| dep | route | 找不到模块 | return |
+| route | edge | 路由加载失败 |
+| edge | page | 500 · 无法加载用户活动 | return |
+
+@steps
+| show | 浏览器 | 筛选框和按钮都在。失败的是贡献数据请求，默认查询和包含自己仓库的查询均返回 500。 | request | page |
+| ready | Vercel | GitHub Actions 已通过，平台也已就绪。它们没有替用户执行这个请求。 | request | edge |
+| enter | 贡献路由 | 从请求对应的函数日志找到首次导入错误，执行还没走到 GitHub 用户查询。 | request | route |
+| missing | 模块解析器 | 第一层缺分页插件。解决它后，又露出 dotenvx 间接依赖缺失。两个导入者都要查。 | request | dep |
+
+## 为什么修了两次才恢复？ {#business span=6}
+
+| 当时的提交 | 线上观察与局限 |
+| --- | --- |
+| `eda7dba` | `octokit` 找不到 `@octokit/plugin-paginate-rest`。保留这个旧版做复现。 |
+| `ecd5f8e` | 正则内联后，Linux 路由仍约 5.71 kB。无缓存重建仍报错。 |
+| `612d373` | 改按包名内联后，路由约 155 kB。此时 `dotenvx → conf → debounce-fn` 又找不到 `mimic-fn`。 |
+| `6049688` | 仅在读取本地环境文件时加载 dotenvx。两种查询都返回 200。{good:业务恢复} |
+| `1fde74c` | 将仓库外导入及部署后接口检查纳入自动验收。[](source:cases) |
+
+当时 `ruan-cat` 的默认列表有 10 条，含自己仓库时有 33 条。数量会变，不要写成固定断言。[](source:site)
+
+## 同名包已经存在，为什么还找不到？ {#version span=6}
+
+这里的依赖闭包指函数离开构建机后，每个调用方仍能找到正确的依赖及其下游。它与 JavaScript 的词法闭包无关。
+
+@facts
+| 函数顶层 | 能解析到分页插件 15.0.0。 |
+| 从 octokit 出发 | 需要 14.0.0。Nitro 把不同版本放在 `node_modules/.nitro`，再用链接指路。[](source:nitro) |
+| 从 debounce-fn 出发 | 需要 `mimic-fn@3.1.0`。目标文件已经在副本里，路径却指回了源。[](source:report) |
+
+以 `debounce-fn/node_modules/mimic-fn` 为例，第二行省略了构建机路径前缀。
+
+```text title="同一条链接，两个落点"
+原件     ../../.nitro/mimic-fn@3.1.0
+默认复制  <源目录>/.nitro/mimic-fn@3.1.0
+保留原文  ../../.nitro/mimic-fn@3.1.0
+```
+
+## 一次复制，为什么能在本地通过？ {#mechanism}
+
+@workflow id=move title="同一份子包输出 · 两条复制路径"
+| role backend | 构建与复制 |
+| role external | 依赖源目录 |
+| role frontend | 副本内解析 |
+| raw | 子包生成产物 | backend | source:nitro |
+| root | 复制到仓库根 | backend | source:copy |
+| back | 指回旧目录 | external |
+| local | 保持相对路径 | frontend |
+| broken | 源隐藏后失败 | external |
+| intact | 源隐藏后通过 | frontend |
+| raw > root | |
+| root > back | 默认 |
+| root > local | 保留原文 | emphasis |
+| back > broken | |
+| local > intact | | emphasis |
+
+@steps
+| input | 子包生成产物 | 历史管线在仓库根构建，Nuxt 却在子包写出 .vercel/output。最终读者是 Vercel，Vitest 负责测试。 | move | raw |
+| transfer | 复制到仓库根 | move-vercel-output-to-root 逐项调用 fs.cpSync。源目录仍留在原处，错误链接暂时也能用。 | move | root |
+| wrong | 指回旧目录 | 默认模式的 12 条链接变为绝对路径。此时只比较普通文件，缺失、增加和内容差异均为零。 | move | back |
+| hide | 源隐藏后失败 | 在仓库外用新进程导入真实路由，隔开祖先 node_modules。还原源目录后，无需重建就恢复。 | move | broken |
+| relative | 保持相对路径 | 原件中的目标都在同一棵树内。层级保持不变时，原来的相对地址仍能指向副本内部。 | move | local |
+| pass | 源隐藏后通过 | 还要从每个导入者核实版本和真实路径。原件若已有绝对路径，照抄仍会出错。 | move | intact |
+
+## 换 Node 能解决吗？ {#matrix span=6}
+
+@prose id=versions
+| **默认复制仍会失败。** Linux 只构建一次，随后分别用两版 Node 复制。表内数字是隐藏源后的断链数。[](source:report) |
+
+| 策略 | Node 24.24.0 | Node 26.15.1 |
+| --- | --- | --- |
+| A0 `cp -a` | 0，保留 12 条 | 0，保留 12 条 |
+| A1 工具默认 | 12 {bad:失败} | 12 {bad:失败} |
+| A2 `--dereference` | 12 {bad:失败} | 0，全部实体化 |
+| A3 保留原文 | 0 {good:通过} | 0 {good:通过} |
+
+8 组在源可见和恢复时均能导入。隐藏时有 3 组失败。A3 是原生 `verbatimSymlinks: true` 对照，现有 CLI 未提供这个开关。
+
+唯一增加文件的是 26.15.1 的 A2。962 − 924 = 38 个文件，13,345,418 − 13,241,872 = 103,546 字节。
+
+## 怎样排除框架干扰？ {#probe span=6}
+
+最小样本只保留两个消费者。各自必须返回预期版本。每种环境按默认、显式解引用、保留原文、原生解引用的顺序读取。[](source:report)
+
+| Linux 进程 | 4 种策略下各自解析正确的消费者数 |
+| --- | --- |
+| 预装 24.24.0 | 0/2　·　0/2　·　2/2　·　0/2 |
+| 官方 24.24.0 | 0/2　·　0/2　·　2/2　·　0/2 |
+| 官方 26.15.1 | 0/2　·　2/2　·　2/2　·　2/2 |
+
+```mermaid title="真实路由在副本内加载的文件数 · Node 26.15.1 历史探针"
+xychart-beta
+  x-axis ["原样", "默认失败", "解引用", "保留原文"]
+  y-axis "文件数" 0 --> 500
+  bar "已加载" [478, 87, 478, 478]
+```
+
+87 是遇到首错时已记录的文件数。不能据此推算缺了多少文件。
+
+## 回到最初，为什么会有这次搬运？ {#history-a span=12}
+
+@timeline id=first-half title="2026 年 2–8 月 · 从目录识别到链接失效"
+| lane tool | 搬运工具 |
+| lane app | 应用故障 |
+| feb | 2026-02-25T00:00:00Z | Nitro 手工搬运 | tool | action |
+| mar | 2026-03-12T00:00:00Z | 公共脚本诞生 | tool | change |
+| adopt | 2026-03-16T00:00:00Z | 贡献站接入 | app | change |
+| apr | 2026-04-10T00:00:00Z | VueUse 缺失 | app | alert |
+| july | 2026-07-09T00:00:00Z | H5 目录错位 | app | alert |
+| aug | 2026-08-10T00:00:00Z | 函数链接失效 | app | alert |
+| flag | 2026-08-10T00:01:00Z | 增加解引用 | tool | action |
+| mem | 2026-08-20T00:00:00Z | 文档构建降耗 | app | recovery |
+
+时间轴按日整理。同日事件仅示意先后，图中的时分没有取证意义。
+
+| 日期与项目 | 发生了什么 | 对今天的提示 |
+| --- | --- | --- |
+| 02.25–26 · 早期 Nitro | 手工复制产物，尝试调整 `compatibilityDate`。旧脚本留在 `360ed72` 附近。[](source:early) | 先确认早期产物本身能否搬走。 |
+| 03.12–16 · 公共工具 | `ea08f632` 把分散脚本收进公共命令。贡献站 `0b7cc8ad` 接入。[](source:origin) | 解决输出目录识别，也引入了一次复制。 |
+| 04.10 · eams | 多版本 VueUse 在 SSR 侧缺包。`159fabd` 调整 `noExternal` 后恢复。[](source:history) | 还不知道当时的原件能否独立运行。 |
+| 07.09 · 11comm | H5 找不到静态输出，报 `STATIC_BUILD_NO_OUT_DIR`。[](source:rootcfg) | 先查根配置，别把目录错误算作运行时缺包。 |
+| 08.10 · SmallAliceWeb | 旧 API 的多个 `.func` 原本共用 `__server.func`。复制后指回子包。公共脚本 `d0de2f59` 增加解引用。[](source:api) | 这是函数入口之间的链接。贡献站断在函数内部的依赖之间。 |
+| 08.12–20 · 两个反例 | 工具包曾漏声明 `yaml`。文档站尝试内联 Element Plus 又触及内存上限。[](source:memory) | 先查发布清单和构建内存。没有产物时谈不上复制损坏。 |
+
+## 后来为何总要再补一个包？ {#history-b span=12}
+
+@timeline id=second-half title="2026 年 8–12 月 · 从连续补丁到单变量复现"
+| lane incident | 线上症状 |
+| lane research | 验证与修复 |
+| ent | 2026-08-31T00:00:00Z | entities 缺失 | incident | alert |
+| sept | 2026-09-01T00:00:00Z | 七次请求验证 | research | recovery |
+| trace | 2026-10-30T00:00:00Z | 追踪与版本 | research | action |
+| paths | 2026-10-31T00:00:00Z | 跨平台链接 | research | action |
+| pop | 2026-11-12T00:00:00Z | Popper 缺失 | incident | alert |
+| node | 2026-12-26T00:00:00Z | 解引用测试失败 | research | alert |
+| octo | 2026-12-30T00:00:00Z | 贡献接口 500 | incident | alert |
+| dot | 2026-12-31T00:00:00Z | 隐藏源可复现 | research | recovery |
+
+| 日期与项目 | 当时怎样处理 | 今天该用哪个证据 |
+| --- | --- | --- |
+| 08.31–09.01 · eams | `entities/decode`、VueUse、Popper 接连暴露。多轮调整依赖、别名和 SSR 配置。归档记录了 7 个 HTTP 请求。[](source:history) | `306d316` 是发布快照。回到 `27cb1ae` 之前的 `d22d89a`。 |
+| 10.30–31 · 实验仓 | 把追踪、存储校验、内容快照和跨平台链接拆为不同实验。[](source:r53) | 保留原件数据。能构建、能启动、能返回正确内容是三件事。 |
+| 11.11–12 · eams | 云端先后报 `ufo`、`hookable`、Popper。临时使用预构建。`6d99df1` 内联 UI 链后恢复 Git 集成，`eb1c5f5` 移除临时流程。[](source:eams) | 优先重跑 `c5529ec`。同一份输出只换复制方式，核对错误栈。 |
+| 12.26 · 公共工具 | Node 24.24.0 上 9 项有 1 项失败。旧入口和新入口都失败。[](source:history) | 执行器迁移不足以解释这个差异。 |
+| 12.30–31 · notes | 先恢复业务，再从修复前的 `eda7dba` 重建一次。默认副本在隔离后重现相同缺包。[](source:report) | 构建用 Node 24.24.0、pnpm 12.4.1、Nitro 2.13.4。复制用 utils 4.26.0。 |
+
+@callout level=warning title="哪些结论还不能写进事故定论？"
+| 旧部署的完整文件树未留存。受控实验解释了两条缺包路径，无法排除当次生产还有其他因素。 |
+| eams 的三个旧锁文件匹配 utils 4.25.0。复制选项相似，仍需对当时的输入、Node 和平台逐一复现。 |
+| 本页复核了报告表格和历史提交，未重新执行云端实验。探针原始 JSON 没有随报告入库。 |
+
+## 实验仓的四组记录各能排除什么？ {#lab span=6}
+
+| 可复用记录 | 要排除的另一种解释 |
+| --- | --- |
+| [R22](source:r22) · 追踪 | Linux 关闭追踪后构建仍绿，独立服务清单和复制层却未生成。先判原件。 |
+| [R46](source:r46) · 构建 | Nitro 2.13.4 升到 2.13.5 的对照暴露 `unstorage` 键名校验。错误发生在构建中。 |
+| [R52](source:r52) · 内容 | Nuxt 4 改写 `buildDir`，预热位置与快照位置错开。接口还要检查是否读到目标文章。 |
+| [R53](source:r53) · 平台 | 同一个 `css-tree` 目标，Linux 样本是相对链接，Windows 样本带构建机绝对路径。 |
+
+R53 最适合增加搬运前后对照。Windows 目录联接单做小样本，避免误判 Linux 生产行为。
+
+## 什么情况下才能删补丁？ {#retire span=6}
+
+| 补丁改变了什么 | 撤掉前必须排除什么 |
+| --- | --- |
+| `vite.ssr.noExternal` 改变由谁处理 SSR 模块 | 模块转换或 ESM 与 CJS 导出问题仍然存在。 |
+| `nitro.externals.inline` 把模块并入服务端包 | 原始文件追踪没有收齐输入，或运行时动态导入仍需外部文件。 |
+| `overrides` 可能减少版本分支 | 不同消费者确实需要不同主版本或子路径。统一后可能静默加载错误版本。 |
+
+先冻结可用版本。新搬运方式通过后，每次只撤一条，另建一组产物。若失败，恢复它并重测。保留有业务理由的补丁。[](source:history)
+
+@callout level=open-question title="首个值得推翻的假设"
+| 如果 eams 11 月原件已经缺 Popper，只改复制就救不回来。先找原件出错的位置，再讨论内联清单。 |
+
+## 八仓怎样分工，谁负责最终修复？ {#scope span=12}
+
+@prose id=repos
+| **[monorepo](https://github.com/ruan-cat/monorepo/tree/dev/packages/utils/src/node-esm/scripts/move-vercel-output-to-root) 维护公共命令和回归契约。** 八个仓库提供输入和反例。实验仓集中保存可复跑的 Markdown 记录。下表是后续范围，本轮未启动。 |
+
+| 仓库与入口 | 第一项实验 | 怎样判断结果 |
+| --- | --- | --- |
+| [notes](https://github.com/ruan-cat/notes/tree/dev/docs/my-pull-requests) · 贡献站 | 对照 `eda7dba` 和已修复的 `6049688`。两份源码各自冻结，分开比较。 | 隔离路由加载，验证两条依赖的版本。线上检查账号和 PR 数组。 |
+| [eams-component-lib](https://github.com/ruan-cat/eams-component-lib/tree/dev/packages/vue-element-cui-nuxt) · 组件文档 | 先 11 月 `c5529ec`，再 8 月 `d22d89a` 和 4 月 `1b7778f`。 | 首页、表格页、Content 都要能读。比对失败时的首个导入者和错误栈。 |
+| [shadcn-docs-nuxt-production-repro](https://github.com/ruan-cat/shadcn-docs-nuxt-production-repro) · 主实验场 | 先复用 R53，再用 R22、R46、R52 对照。Nuxt 3 与 4 分组。 | 保留正反结果，记录包版本、锁文件、启动命令、链接清单和内容样例。 |
+| [SmallAliceWeb](https://github.com/ruan-cat/SmallAliceWeb/tree/dev/packages/ai-vue-doc) · 两个子包 | 文档站比较 `9c3a3ce` 前后。另找 8 月旧版 `ai-rag-api`。 | 文档记录峰值内存和真实渲染。API 检查每个函数入口最终指向。 |
+| [早期 Nitro + Vite](https://github.com/ruan-cat/2026-2-25-try-nitro-vite-in-vercel) · 手工脚本 | 对照 `scripts/move-output.ts` 与公共命令。 | 识别公共工具出现前已有的问题。旧版本装不上就标为受阻。 |
+| [11comm](https://github.com/ruan-cat/11comm/tree/dev/apps/api) · 三个应用 | Nitro 3 API 检查只读响应。`apps/admin` 和 `apps/app` 只做静态回归。 | 数据字段符合契约。两个静态应用各自读取正确目录和资源。 |
+| [独立 Nitro 入门仓](https://github.com/ruan-cat/learn-nitro-starter-with-vercel/tree/dev) · 精简 API | 去掉 Nuxt UI 干扰，在实验目录模拟复制。 | 记录原生预设和路由结果。没有链接时标记无触发条件。 |
+| [common](https://github.com/ruan-cat/common/tree/dev) · Docus | 抽查 `site` 的预渲染页面、搜索索引、资源和交互。 | 独立报告 Workers 与 Vercel 的结果。搜索慢本身无法证明断链。 |
+
+版本按历史锁文件取值，逐项登记 H3 v1/v2、Nitro 2/3、Nuxt 3/4、Docus 和 shadcn-docs-nuxt。后者的 2.0–2.2 属于候选范围。先核实可安装版本，缺少的版本单列，不替换历史样本。
+
+## 下一轮怎样给故障定性？ {#triage}
+
+@workflow id=check title="按首次失败的位置分流"
+| role backend | 验证步骤 |
+| role external | 先排查原件 |
+| role cloud | 核实搬运 |
+| role frontend | 比对线上 |
+| first | 原件独立通过? | backend |
+| build | 查构建与追踪 | external |
+| isolated | 隐藏源后通过? | backend |
+| copied | 查断链与版本 | cloud |
+| remote | 查平台与内容 | frontend |
+| first > build | 否 |
+| first > isolated | 是 | emphasis |
+| isolated > copied | 否 | emphasis |
+| isolated > remote | 是 |
+
+@steps
+| original | 原件独立通过? | 先清点原始链接。隔离方法也要保真，防止测试自身改写链接。每次在新进程从真实调用方加载。 | check | first |
+| generation | 查构建与追踪 | 先分清安装失败、内存超限、包未声明、H3 导出不匹配或文件追踪遗漏。检查 traceInclude 和 traceOptions。 | check | build |
+| sealed | 隐藏源后通过? | 每份输入只构建一次。分别跑 A0 到 A3，按可见、隐藏、恢复的顺序执行。三阶段均不重装依赖。 | check | isolated |
+| edges | 查断链与版本 | 比较链接原文、真实路径和包身份。默认组失败、保真组通过且恢复源可逆，才进一步核对历史栈。 | check | copied |
+| web | 查平台与内容 | 将部署绑定到同一提交。核实根目录、函数预设、实际 Node 和响应正文，最后看浏览器渲染。 | check | remote |
+
+## 长任务如何续接？ {#resume span=6}
+
+@facts
+| 主线 | 新副本能否独立运行？只改复制，能否让旧故障消失？这些证据允许撤去哪一条补丁？ |
+| 调度 | 待确认启动后，Dot 云电脑内由 Astra 负责克隆、冻结安装、构建与浏览器复验。大任务错峰，复用同一产物。 |
+| 变量 | Linux 主测 24.24.0 与 26.15.1。Node 22 只做历史对照。分开记录构建、复制和函数运行时的版本。 |
+| 记录 | 建议由公共仓的 OpenSpec 跟踪决策和待办。实验仓按轮提交 Markdown，附脱敏证据和可回查的提交号。 |
+| 暂停 | 交接时写下已证实的结论、反例、还缺的证据和下一条最小实验。无需定时任务。 |
+
+## 怎样才算过关？ {#accept span=6}
+
+- [ ] 本地隔离。临时目录位于仓库外，隐藏源后没有意外读到父级依赖。版本符合每个消费者的预期。
+- [ ] 预览环境。核对部署提交，保存浏览器截图、关键请求和实际正文。受保护页面单列阻塞。
+- [ ] 生产环境。获准后验收只读请求。贡献接口 `/api/contributions?includeOwnRepos=true` 返回 200，用户名为 `ruan-cat`，PR 数组与条目结构正确。
+- [ ] 核对页面内容。切换筛选后，列表跟随接口结果变化。文档能打开目标文章，API 未误返 HTML。
+- [ ] 回归检查。保留显式解引用能力。单列绝对链接、越界链接、嵌套链接、Windows 目录联接和纯静态目录的结果。
+
+@callout level=note title="审阅原点"
+| 本页是 12 月 31 日的调查快照。勾选仅辅助阅读。公共工具尚未因此发版，整体升级 Node 也没有列为前置条件。 |
+
