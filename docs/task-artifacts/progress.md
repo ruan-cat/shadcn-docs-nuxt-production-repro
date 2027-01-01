@@ -469,3 +469,7 @@ eams-component-lib@`c5529ec` 的一次原始构建因 Umami DNS 阻塞，单独 
 8 月 `d22d89a` 的 21 条内部相对链接完好，真实 CJS `entities/decode` 7.0.1 成功，额外 ESM 探针 ENOENT。4 月 `1b7778f` 的 13 条内部相对链接完好，受测 VueUse 请求版本正确。
 
 两份搬运前真实 SSR 均缺 `@popperjs/core`，首页和表格返回 500。历史原错误本轮未复现，未测搬运或部署。分支 `task-closure-evidence-7f12624e` 仅归档证据，尚未合并。见 [R62](./experiments/R62.md)、[FINDINGS #45](./experiments/FINDINGS.md) 和[证据摘要](../../evidence/26-1231-r62-eams-history.md)。
+
+## 2027-01-01 R63 · H2 双产物和 Content 验收
+
+[历史复核](../../evidence/27-0101-r63-history.md) 保留 R53、R22、R46/R46b 和 R52/R54 的不同证据。[实测](../../evidence/27-0101-r63-lab.md) 先记录 tsx IPC 和 Turbo 子任务 DNS 失败，再从同一份 Nuxt 4 输入直接构建两种原件。隔离后 3 组各通过 13 项内容断言，另验页面与独立 API。浏览器正文可读，SVG 破图及控制台异常单列。未部署。见 [R63](experiments/R63.md) 和 [FINDINGS #46](experiments/FINDINGS.md)。

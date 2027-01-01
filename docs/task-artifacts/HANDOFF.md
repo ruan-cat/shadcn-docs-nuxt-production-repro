@@ -12,9 +12,9 @@ memorix resume "<任务关键词>" --refresh never
 - `--refresh never` 必带（默认 auto 触发 codegraph → Node OOM exit 134）。
 - 新实验从 `experiments/control.json` 的 Nuxt 4 快照出发。不要从 `pr-roadmap.md` 或 `experiment-matrix.md` 的「待实验」行开工。
 
-## 1. 当前快照（2026-12-31）
+## 1. 当前快照（2027-01-01）
 
-- 本仓保存跨项目实验记录。[R62](experiments/R62.md) 分开核对 eams 的 8 月编译器和 4 月 VueUse 请求。两份原件与 [11 月 R61](experiments/R61.md) 均在搬运前缺 Popper 逻辑入口。作为对照，[R60](experiments/R60.md) 在 notes 原件通过后观察到搬运断链，[R59](experiments/R59.md) 是独立 Linux 合成基线。
+- 本仓保存实验记录。[R63](experiments/R63.md) 确认两种 Linux 原件均保留两代 entities，隐藏源后三组内容验收通过。搬运后断链见 [R60](experiments/R60.md)，原件缺别名见 [R61](experiments/R61.md) 和 [R62](experiments/R62.md)。
 - 生产文档站已在 Vercel 与 Cloudflare 提供服务。Cloudflare 生产脚本 `shadcn-docs-nuxt-production-repro-docs` 与 `shadcn-docs-nuxt-production-repro-api` 仍在。预览脚本 `shadcn-docs-nuxt-production-repro-docs-r58` 已于 2026-12-05 删除。
 
 - `main` 是 Nuxt 4 生产基线。精确版本只认 `experiments/control.json`。文档站 H3 仍是 v1，补丁号以该文件为准。API 仍是独立 Nitro 3。
@@ -29,6 +29,8 @@ memorix resume "<任务关键词>" --refresh never
 - 隔离区 `D:\code\ruan-cat\_repro-nm-quarantine` 里的目录不要擅自删除。
 
 ## 2. 开放项
+
+- [R63 浏览器补证](../../evidence/27-0101-r63-lab.md) 仅在 standalone 上观察到同源 SVG 返回 text/plain 且无法显示，以及 Nuxt E7001/E7003。若另行排查，分别验证响应类型和实际 payload URL，不重跑已验收的内容矩阵。
 
 后续真实项目复现从 [公共仓任务入口](https://github.com/ruan-cat/monorepo/blob/task-vercel-closure-plan-b7552312/openspec/changes/26-1231-vercel-output-dependency-closure/handoff.md) 核对进度。本仓只接收对应轮次证据，不重复排队。不要将 R59 的合成结果签为消费仓通过。
 

@@ -313,6 +313,8 @@ Docs 与 Nitro API 需要不同 Build Command / Output Directory；根配置可�
 
 ## F41：Vercel preset + Windows 本地与 Vercel Linux 的行为不同
 
+**2027-01-01 补证。** [R63](experiments/R63.md) 在同一份 Linux 源码上区分 standalone 与 Vercel 原件。后者实际保留两代 entities 的相对链接。R53 的 Windows 绝对路径仅证明历史布局差异，跨机运行须另验。
+
 同一 `nuxi/nitro build --preset vercel`，底层路径、file tracing、symlink 行为仍可能因操作系统不同而差异。
 
 ## F42：构建顺序可能改变可见状态
@@ -351,6 +353,8 @@ Nuxt、Nitro、H3、Content、shadcn-docs-nuxt、OG Image 应按世代组合审�
 最终仓库要能形成一张逐层加压表：官方风格最小 docs 能工作；每增加一个真实生产因素（workspace、UI、API、Vercel、Windows、fresh resolution）都记录首次出现的不稳定边界。
 
 ## F47：Nuxt Content v2 运行时 API 在 vercel / cloudflare_module preset 下失效并以 200 假阳性呈现（2026-09-29 登记，2026-09-30 Vercel 对照升级）
+
+**2027-01-01 补证。** [R63](experiments/R63.md) 对 Vercel 函数直连和静态文件优先的适配器各测 13 项。三页可由静态文件命中，函数必须再单独测。四个不支持的 API 路径要求 404 且非 HTML，缺页只要求 404。
 
 > ⚠️ **2026-10-30 根因订正（第二层）**：本条标题与下述矩阵沿用**原始登记措辞**，保留不改写；但第二层根因**与 preset 无关**，preset 维度结论**已作废**。真实成因是**验收契约写错了 URL**——请求了 content v2 的 dev-only canonical 路径（`/api/_content/cache.json`、`/api/_content/search`），生产构建里它们根本不是路由，落到上游 layer 的 catch-all 被渲染成「200 + HTML 404 shell」。矩阵的真实含义是「canonical URL 在任何 preset 都不是路由」。**订正全文见本节末「2026-10-30 根因订正（第二层）」小节**，横向发现见 [FINDINGS #19](./experiments/FINDINGS.md)。
 
@@ -447,6 +451,8 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 **契约守卫**：`tests/probe-guard.test.mjs` 锁定两道门**及其调用点**（`await isPortOccupied(port)` / `LISTENING_PATTERN.exec(log)` / `await waitForServer(base, child, serverLog)`）——只查函数名存在会退化成恒真式，首轮已实测踩坑并修正为「检查调用点」。**红绿差分自证**：绿态 probe exit 0 / 13/13 PASS；红态（cmd 包装 env 起 stale standalone）probe **exit 1** 明确拒绝；拆掉 `isPortOccupied` 调用点后契约 `not ok 3`，装回后 19/19 PASS。**家族纪律**：「变量 touching 哪条路由，哪条路由就要有专属断言」的探针纪律同族（F47/F49，见 [R50.md](experiments/R50.md) 遗留节）；编号占用声明见 [R52.md](experiments/R52.md) 复现自检清单（「F49 已被探针端口占用」）。
 
 ## F50：Nuxt 4 把 nitro 主 bundle 的 buildDir 改写到 `node_modules/.cache/nuxt/.nuxt`，content v2 的预热目录随之错位 ⇒ `_snapshot` 读空 ⇒ 生产内容库为空（2026-10-31 登记；**本仓已复现**，R52 verified）
+
+**2027-01-01 复核。** [R52 与 R54 的证据边界](../../evidence/27-0101-r63-history.md) 以同进程写读、磁盘和最终快照区分实例。旧 workerd 解释已被 PID 记录推翻。当前控制组固定 `buildDir`，按实际快照和正文复验。
 
 `@nuxt/content` 的 `build:before` 预热钩子把 source 原文写入 `resolve(nuxt.options.buildDir, "content-cache")`（`cache:content:parsed:*`），nitro 主 bundle 的 `_snapshot`（`buildProduction` 内、rollup 之前）按 `bundledStorage.push("/cache/content")` 把该挂载快照进产物 serverAssets。**Nuxt 3 恒 `buildDir = .nuxt`，预热/回写/快照三步同目录**；**Nuxt 4 把主 bundle 实例的 buildDir 改写为 `node_modules/.cache/nuxt/.nuxt`** ⇒ base 随实例错位 ⇒ `_snapshot` 读空目录 ⇒ bundled 零条 ⇒ 生产运行时 `cache:content:parsed` 无数据 ⇒ **Content API 全空集合（构建全绿的假象）**。
 

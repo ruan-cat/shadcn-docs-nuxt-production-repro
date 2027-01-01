@@ -1,0 +1,50 @@
+sample,source,path,status,content_type,bytes,sha256,json_parseable,array_length,visible_marker_matches
+A-hidden,standalone,/,200,text/html;charset=utf-8,37362,92fb3f22ddee5c3eca5cd0c9e678659bd736852b1340ff6434d9265c015a6ec8,false,,0
+A-hidden,standalone,/guide/baseline,200,text/html;charset=utf-8,51889,02a2e0223324cfd1165058a23ee379fa287d41d57e2c0e1aac31522eba9610ea,false,,2
+A-hidden,standalone,/guide/failure-domains,200,text/html;charset=utf-8,42385,291edb8bf10073a9a99ca9821fafe7fcf91f2804176746dbfaff2848f43e449b,false,,2
+A-hidden,standalone,/api/_content/query/index.md/eyJ3aGVyZSI6W3siX3BhdGgiOiIvZ3VpZGUifV19,200,application/json,2183,52856dcbdfdf8dd6b7bc70d417389a30890dedddfd6a78ec1df12d467fd52fc6,true,1,0
+A-hidden,standalone,/api/_content/query/index.md,400,application/json,519,556f99cd0cea65d454d4cc32260e24839bef19482c6066a3c8c5660938201125,true,,0
+A-hidden,standalone,/api/_content/query,200,application/json,11927,304d75e6d8e5eb08877e8dcb359f40748f3a8f19920637e8deaf50d28fa0c5d6,true,4,0
+A-hidden,standalone,/api/_content/cache.1798785795566.json,200,application/json,12243,42518eb891cf40860e40be6d0b9645b2c28cabdf06c36df995ffe76ba40a2764,true,,0
+A-hidden,standalone,/api/_content/search-1798785795566,200,text/plain; charset=utf-8,6977,64a9e7e1dc0dfef980513701bb2dcbbec953c20c7ab107cc39d64eafbf83fca7,true,,0
+A-hidden,standalone,/api/_content/navigation/index.md/eyJ3aGVyZSI6W3siX3BhdGgiOiIvZ3VpZGUifV19,200,application/json,86,84103bb2c35921151fc1a697b363f46a5dac2b3102c1ecb5f02317551f4516f2,true,1,0
+A-hidden,standalone,/api/_content/navigation/index.md,200,application/json,86,84103bb2c35921151fc1a697b363f46a5dac2b3102c1ecb5f02317551f4516f2,true,1,0
+A-hidden,standalone,/api/_content/navigation,200,application/json,244,9dcc6df4f130bb8b8baf84ba36e35e72103e6df3fc0a4d49de030cacd09b796c,true,2,0
+A-hidden,standalone,/api/_content/cache.json,404,application/json,224,39fb014ecd729f53bd26435ee62bb01c53a0d49dc90b754a45b90ee3266de145,true,,0
+A-hidden,standalone,/api/_content/search,404,application/json,216,c793b121eae06990e423f65e4ca7f475f50677670be3faeabc213b619fa84809,true,,0
+A-hidden,standalone,/api/_content,404,application/json,202,b443ce1615f13875665fdf2fce93886a26c05886e99230cdf14a97611087a219,true,,0
+A-hidden,standalone,/api/_content/,404,application/json,204,fc63e216614da4c064d8a32e4a3db2048655ee5b074ffc6b28056476b716a5e2,true,,0
+A-hidden,standalone,/no-such-page-xyz,404,text/html;charset=utf-8,25893,f2a36050158d424df0fe6f0a91a946a7b5de925a240f13e73f7b40fa36f91c71,false,,0
+api-hidden,api,/v1/health,200,application/json;charset=UTF-8,85,a3ec9db0d467d572166d01e4ba6692694a77bd53b95e2240b9aa5070eb1b400e,true,,0
+B-direct,B-original-func,/,200,text/html;charset=utf-8,37507,1dd2cef7e4fcfa5761d315243f6bcd4a018cdcd316b1e7f15c1a3597ab133d1a,false,,0
+B-direct,B-original-func,/guide/baseline,200,text/html;charset=utf-8,52005,dfaec9ae4ce436dc76336b5ac7dfa4398ba4f8fe28d62d687e15a505d98a8e5a,false,,2
+B-direct,B-original-func,/guide/failure-domains,200,text/html;charset=utf-8,42488,7e6a12f883ecf970803760a75f1b6ff94039407c0f4797e2ca0b063ff1b7af43,false,,2
+B-direct,B-original-func,/api/_content/query/index.md/eyJ3aGVyZSI6W3siX3BhdGgiOiIvZ3VpZGUifV19,200,application/json,2183,52856dcbdfdf8dd6b7bc70d417389a30890dedddfd6a78ec1df12d467fd52fc6,true,1,0
+B-direct,B-original-func,/api/_content/query/index.md,400,application/json,519,61f51fde70eac255582b047a76decb1d002c63b19d52ea15a730b17ed091ca2d,true,,0
+B-direct,B-original-func,/api/_content/query,200,application/json,11927,304d75e6d8e5eb08877e8dcb359f40748f3a8f19920637e8deaf50d28fa0c5d6,true,4,0
+B-direct,B-original-func,/api/_content/cache.1798785686998.json,200,application/json,12243,ab4f74cb8c4d5701ac62a02c13075b1654b9817a524fd8f1023302a28974d7e2,true,,0
+B-direct,B-original-func,/api/_content/search-1798785686998,200,text/plain; charset=utf-8,6977,64a9e7e1dc0dfef980513701bb2dcbbec953c20c7ab107cc39d64eafbf83fca7,true,,0
+B-direct,B-original-func,/api/_content/navigation/index.md/eyJ3aGVyZSI6W3siX3BhdGgiOiIvZ3VpZGUifV19,200,application/json,86,84103bb2c35921151fc1a697b363f46a5dac2b3102c1ecb5f02317551f4516f2,true,1,0
+B-direct,B-original-func,/api/_content/navigation/index.md,200,application/json,86,84103bb2c35921151fc1a697b363f46a5dac2b3102c1ecb5f02317551f4516f2,true,1,0
+B-direct,B-original-func,/api/_content/navigation,200,application/json,244,9dcc6df4f130bb8b8baf84ba36e35e72103e6df3fc0a4d49de030cacd09b796c,true,2,0
+B-direct,B-original-func,/api/_content/cache.json,404,application/json,224,7b7434313ef94e05cabbcf54174cf59c29c5854e276d47e3d48846ff1a00b316,true,,0
+B-direct,B-original-func,/api/_content/search,404,application/json,216,9f57df0f3a8b74c948d5fc7696a3c24b7f8b91a19853dfa0ead4d40b539f980b,true,,0
+B-direct,B-original-func,/api/_content,404,application/json,202,3d0037935fa0d0a32784d9e21839040df42106d5b2c752c62f50bfb54aceb88e,true,,0
+B-direct,B-original-func,/api/_content/,404,application/json,204,afb2aa77a063716e190a477fd5eb1996c6154b08b8e07150d3ce979cce3adc57,true,,0
+B-direct,B-original-func,/no-such-page-xyz,404,text/html;charset=utf-8,25893,868d9e7819f65486f1346e0b3c44aa7af221d39e007b9a5808fd159f4d5c10b0,false,,0
+B-assets,B-original-static,/,200,text/html; charset=utf-8,37362,b3b050d5072c4015e929b5a02f66dc1eefeaf7167d1a51374cc2be9987da2bd0,false,,0
+B-assets,B-original-static,/guide/baseline,200,text/html; charset=utf-8,51889,1dbb3b3894f418064d7b81e87647e1d0d29d82c2dec79c2cb276814d49eee8f4,false,,2
+B-assets,B-original-static,/guide/failure-domains,200,text/html; charset=utf-8,42385,453ab847f2d47d017a01c8370589f0915728cece4dff3c3192fd28c4c07bcd04,false,,2
+B-assets,B-original-func,/api/_content/query/index.md/eyJ3aGVyZSI6W3siX3BhdGgiOiIvZ3VpZGUifV19,200,application/json,2183,52856dcbdfdf8dd6b7bc70d417389a30890dedddfd6a78ec1df12d467fd52fc6,true,1,0
+B-assets,B-original-func,/api/_content/query/index.md,400,application/json,519,bc5afb8f6c0c94fcba026bf644673b0318bf4ad706ac975b6c06d416c009bb0e,true,,0
+B-assets,B-original-func,/api/_content/query,200,application/json,11927,304d75e6d8e5eb08877e8dcb359f40748f3a8f19920637e8deaf50d28fa0c5d6,true,4,0
+B-assets,B-original-func,/api/_content/cache.1798785686998.json,200,application/json,12243,22ffc54d050baf79082322dd2f6376580c440148879a8ede14d3601243c5a219,true,,0
+B-assets,B-original-func,/api/_content/search-1798785686998,200,text/plain; charset=utf-8,6977,64a9e7e1dc0dfef980513701bb2dcbbec953c20c7ab107cc39d64eafbf83fca7,true,,0
+B-assets,B-original-func,/api/_content/navigation/index.md/eyJ3aGVyZSI6W3siX3BhdGgiOiIvZ3VpZGUifV19,200,application/json,86,84103bb2c35921151fc1a697b363f46a5dac2b3102c1ecb5f02317551f4516f2,true,1,0
+B-assets,B-original-func,/api/_content/navigation/index.md,200,application/json,86,84103bb2c35921151fc1a697b363f46a5dac2b3102c1ecb5f02317551f4516f2,true,1,0
+B-assets,B-original-func,/api/_content/navigation,200,application/json,244,9dcc6df4f130bb8b8baf84ba36e35e72103e6df3fc0a4d49de030cacd09b796c,true,2,0
+B-assets,B-original-func,/api/_content/cache.json,404,application/json,224,b51a4a8f223d2bd4f9776eeec20002bb3a217f14b9453ffebb38b372eabe5720,true,,0
+B-assets,B-original-func,/api/_content/search,404,application/json,216,375ed35da716152ba75ef05d6b2826a1b57d4a659d8db85af17e80be7496aeb7,true,,0
+B-assets,B-original-func,/api/_content,404,application/json,202,24f1b75246c98450a6741e2bd561abba8882c502e757ed5e2276740f5e02e09d,true,,0
+B-assets,B-original-func,/api/_content/,404,application/json,204,9f278a0ec27bd0229c34254491d528706133b164785b3853e339deec84efea7e,true,,0
+B-assets,B-original-func,/no-such-page-xyz,404,text/html;charset=utf-8,25893,d47b4e9d465fa091b12a7ae2f195a53fbc6bb0de3377f09fd806c94fe6eff3c9,false,,0

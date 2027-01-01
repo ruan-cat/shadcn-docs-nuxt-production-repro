@@ -489,3 +489,7 @@ Dot 云端 Linux 合成实验固定 Node 24.24.0 探测，分别用 24.24.0 和 
 2026-12-31 Dot Linux 复核 eams 的 8 月 `d22d89a` 和 4 月 `1b7778f`。8 月产物 21 条内部相对链接完好，真实 CJS `entities/decode` 7.0.1 成功，额外 ESM 探针报 ENOENT。4 月产物 13 条内部相对链接完好，受测 VueUse 请求版本正确。
 
 两份原件在搬运前的真实 SSR 均缺 `@popperjs/core`，首页和表格返回 500。历史原错误本轮未复现，原件先失败，未测搬运或部署。见 [F54](../failure-catalog.md)、[R62](./R62.md) 和[证据摘要](../../../evidence/26-1231-r62-eams-history.md)。
+
+## 46. Dot Linux 历史实验与 Vercel 原件复核（R63）
+
+2027-01-01 在 Dot Linux `ce614326` 上以 H2 复核 R53、R22、R46、R52（R54 订正），保留 buildDir 和三项内联。Vercel 原件有 4 条相对链、5 个 Content 键，隐藏源后直连函数与静态优先各 13/13。standalone 浏览器另有破图和控制台异常，未评价搬运或线上部署。沿用 F41、F47、F50，不新增故障号。见 [R63](./R63.md)、[历史复核](../../../evidence/27-0101-r63-history.md)和[实验记录](../../../evidence/27-0101-r63-lab.md)。
