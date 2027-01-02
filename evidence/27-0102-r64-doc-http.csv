@@ -1,0 +1,11 @@
+input,commit,path,status,content_type,bytes,sha256,checked,semantic_pass
+before,afaca224ae7e1f2a34219f75d3dc85f46964e2cb,/,200,text/html;charset=utf-8,657245,2533827080f0ebc72a59f4c73c01658a823aa560f46d716975c8d364809ef938,anchors=2,True
+before,afaca224ae7e1f2a34219f75d3dc85f46964e2cb,/components/ai-chat,200,text/html;charset=utf-8,710690,93383d76f0232f734b8b055e8ee03916383f334e9120d57dde4a9e67c7481fc7,anchors=2,True
+before,afaca224ae7e1f2a34219f75d3dc85f46964e2cb,/api/_content/search-1798850975928,200,text/plain; charset=utf-8,10859,de4d96c690b5a9f1e3a88c6b91cc9f93dceaea25ad76cd97affc9e1c186d6850,search=17,True
+before,afaca224ae7e1f2a34219f75d3dc85f46964e2cb,/api/_content/cache.1798850975928.json,200,application/json,38161,c182ae40906873245d6910aa9e20414b1ebee816cc5ec619d7abc48da4a7f451,cache=4,True
+before,afaca224ae7e1f2a34219f75d3dc85f46964e2cb,/vc-h3-known-missing-9c3a3ce,200,text/html;charset=utf-8,653611,dc3f755963bea005dc7ea73cb5311b4a0a6a1168ac7de5403279f501dbf45283,missing page,False
+after,9c3a3ce2235015de43e99a2accaebbaf2965dcc1,/,500,text/html;charset=UTF-8,4360,a6c5c9ccdf694243f089427b67cf1dacd0c02950cf9b25b458f9f6854e90bd44,anchors=0,False
+after,9c3a3ce2235015de43e99a2accaebbaf2965dcc1,/components/ai-chat,500,text/html;charset=UTF-8,4360,a6c5c9ccdf694243f089427b67cf1dacd0c02950cf9b25b458f9f6854e90bd44,anchors=0,False
+after,9c3a3ce2235015de43e99a2accaebbaf2965dcc1,/api/_content/search-1798850294863,200,text/plain; charset=utf-8,10859,de4d96c690b5a9f1e3a88c6b91cc9f93dceaea25ad76cd97affc9e1c186d6850,search=17,True
+after,9c3a3ce2235015de43e99a2accaebbaf2965dcc1,/api/_content/cache.1798850294863.json,200,application/json,38160,a0cae85b73356218717b7a1e51fbf9bdc51e3f07ab8dc48747e53cdb68cba3a3,cache=4,True
+after,9c3a3ce2235015de43e99a2accaebbaf2965dcc1,/vc-h3-known-missing-9c3a3ce,500,text/html;charset=UTF-8,4360,a6c5c9ccdf694243f089427b67cf1dacd0c02950cf9b25b458f9f6854e90bd44,missing page,False

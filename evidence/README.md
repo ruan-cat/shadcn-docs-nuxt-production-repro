@@ -56,6 +56,9 @@ YY-MMDD-rXX-实验名称.md
 | `27-0102-r64-api-gate.md`                                    | R64：API 首错与纯函数合同                                                                                 | ✅ 现行                                        |
 | `27-0102-r64-api-matrix.md`                                  | R64：API J 诊断搬运与 HTTP 矩阵                                                                           | ✅ 现行                                        |
 | `27-0102-r64-doc-history.md`                                 | R64：文档站历史证据                                                                                       | ✅ 现行                                        |
+| `27-0102-r64-doc-after.md`                                   | R64：文档站后版构建与 Popper 解析                                                                         | ✅ 现行                                        |
+| `27-0102-r64-doc-compare.md`                                 | R64：文档站前后版保真隔离对照                                                                             | ✅ 现行                                        |
+| `27-0102-r64-doc-http.csv`                                   | R64：文档站前后版逐请求 HTTP 记录                                                                         | ✅ 现行                                        |
 | `27-0102-r64-candidates.md`                                  | R64：实验候选台账                                                                                         | ✅ 现行                                        |
 | `27-0102-r64-entries.csv`                                    | R64：150 个函数入口逐项记录                                                                               | ✅ 现行                                        |
 | `27-0102-r64-groups.csv`                                     | R64：30 组复制状态与独立性                                                                                | ✅ 现行                                        |

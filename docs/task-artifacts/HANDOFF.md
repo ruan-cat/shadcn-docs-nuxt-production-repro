@@ -14,7 +14,7 @@ memorix resume "<任务关键词>" --refresh never
 
 ## 1. 当前快照（2027-01-02）
 
-- [R64](experiments/R64.md) 的 Linux API 诊断发现 F55。隐藏源后共享函数仍可加载，四个路由别名共失败 20 次。文档站已串行启动，先核实在途进程和回执，再单独验收。
+- [R64](experiments/R64.md) 的 Linux API 诊断发现 F55。隐藏源后共享函数仍可加载，四个路由别名共失败 20 次。文档站四包隔离 HTTP 前版 4/5（缺页软 404），后版 2/5（静态命中，三页缺 Popper）。阶段调查完成，业务故障仍在，前版浏览器点击和刷新成功，另见 Logo 404。
 
 - 本仓保存实验记录。[R63](experiments/R63.md) 确认两种 Linux 原件均保留两代 entities，隐藏源后三组内容验收通过。搬运后断链见 [R60](experiments/R60.md)，原件缺别名见 [R61](experiments/R61.md) 和 [R62](experiments/R62.md)。
 - 生产文档站已在 Vercel 与 Cloudflare 提供服务。Cloudflare 生产脚本 `shadcn-docs-nuxt-production-repro-docs` 与 `shadcn-docs-nuxt-production-repro-api` 仍在。预览脚本 `shadcn-docs-nuxt-production-repro-docs-r58` 已于 2026-12-05 删除。
