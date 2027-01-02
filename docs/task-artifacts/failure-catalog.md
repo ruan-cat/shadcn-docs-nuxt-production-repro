@@ -483,3 +483,8 @@ R45 首轮冒烟的假 FAIL 暴露 `probes/content-smoke.ts` 的 `waitForServer`
 
 - 8 月函数里对 `entities/decode` 的额外 ESM 导入报 `ENOENT`，实际编译器走 CJS 并成功加载 7.0.1。4 月安装树中存在三代 VueUse，但产物中只观测到其中两代。按包是否存在或另一种模块条件推断，会误判消费者。
 - 先记录父文件、实际请求、条件、目标版本与导出，再单列补充探测和真实 SSR 首错。两份原件中的 Popper 故障归 F53。F54 只记录诊断方法的反例。见 [R62](experiments/R62.md)、[FINDINGS #45](experiments/FINDINGS.md)。
+
+## F55：共享函数可载，路由目录链接仍指回构建源
+
+- 签名：共享的 `__server.func` 可独立加载，路由 `.func` 别名却指向源目录。隐藏源后路由入口报 `ERR_MODULE_NOT_FOUND`，恢复源后又可加载。
+- 边界：与 F52 的运行时依赖解析缺失分开，故障发生在路由目录链接落点。R64 的 J 诊断中 20 次失败均为别名入口断链，25 次副本只读 GET 返回 503 `RAG_NOT_CONFIGURED`，未验证真实业务或线上部署。见 [R64](experiments/R64.md)、[FINDINGS #47](experiments/FINDINGS.md)。

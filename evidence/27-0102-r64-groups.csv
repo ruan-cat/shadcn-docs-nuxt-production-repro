@@ -1,0 +1,31 @@
+group,copy_rc,natural,identity,independent,compliance,func_count,cold_ok,identity_func,indep_func,missing_func,file_bytes,files,dirs,links,broken,known_outlinks,abslinks,http,http_rc,http_rag
+node24-cp-a/visible,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node24-cp-a/hidden,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node24-cp-a/restored,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node24-old-default/visible,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node24-old-default/hidden,0,False,False,False,False,5,1,1,1,4,560050,21,11,4,4,0,4,,,
+node24-old-default/restored,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node24-new-default/visible,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node24-new-default/hidden,0,False,False,False,False,5,1,1,1,4,560050,21,11,4,4,0,4,,,
+node24-new-default/restored,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node24-new-deref/visible,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node24-new-deref/hidden,0,False,False,False,False,5,1,1,1,4,560050,21,11,4,4,0,4,,,
+node24-new-deref/restored,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node24-native-verbatim/visible,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node24-native-verbatim/hidden,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node24-native-verbatim/restored,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-cp-a/visible,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-cp-a/hidden,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-cp-a/restored,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-old-default/visible,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node26-old-default/hidden,0,False,False,False,False,5,1,1,1,4,560050,21,11,4,4,0,4,,,
+node26-old-default/restored,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node26-new-default/visible,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node26-new-default/hidden,0,False,False,False,False,5,1,1,1,4,560050,21,11,4,4,0,4,,,
+node26-new-default/restored,0,True,True,False,False,5,5,5,1,0,560050,21,11,4,0,4,4,HTTP/1.1 503 Service Unavailable,0,True
+node26-new-deref/visible,0,True,True,True,True,5,5,5,5,0,2795706,97,39,0,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-new-deref/hidden,0,True,True,True,True,5,5,5,5,0,2795706,97,39,0,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-new-deref/restored,0,True,True,True,True,5,5,5,5,0,2795706,97,39,0,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-native-verbatim/visible,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-native-verbatim/hidden,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
+node26-native-verbatim/restored,0,True,True,True,True,5,5,5,5,0,560050,21,11,4,0,0,0,HTTP/1.1 503 Service Unavailable,0,True
